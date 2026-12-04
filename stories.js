@@ -198,7 +198,7 @@ export const stories = {
 
   lecturer: {
     kicker: "Teaching · DIU", title: "Lecturer, Department of Information Technology & Management",
-    dates: "Sep 2026 – Present", place: "Daffodil International University, Dhaka", cover: "img/r5/covers/lecturer.jpg",
+    dates: "Sep 2026 – Present", place: "Daffodil International University, Dhaka", cover: "img/diu-presenting.jpg",
     stats: [["4", "courses in Fall 2026"], ["3", "ITM podcasts"], ["120 h", "TEFL, with Distinction"], ["30", "students in my free course"]],
     lead: `In September 2026 I joined the ${L.itm} at ${L.diu} as a Lecturer, the same department where I had just completed my BSc with a CGPA of 3.91.`,
     sections: [
@@ -217,7 +217,7 @@ export const stories = {
     ],
     facts: [["Department", "Information Technology & Management"], ["Faculty", "Science and Information Technology"], ["Courses", "4 in Fall 2026"], ["Media", "3 ITM podcasts, department promo video"]],
     photos: [
-      { h: "Teaching and talks", list: ["img/g-speak-diu-seminar.jpg", "img/diu-podcast.jpg", "img/g2/diu-itm-podcast-panel.jpg"] },
+      { h: "Teaching and talks", list: ["img/diu-presenting.jpg", "img/g-speak-diu-seminar.jpg", "img/diu-podcast.jpg", "img/g2/diu-itm-podcast-panel.jpg"] },
       { h: "Certificate", list: ["img/cert-tefl.jpg"] }
     ],
     links: [["Department of ITM, DIU", "https://daffodilvarsity.edu.bd/department/itm"], ["Teacher Record (TEFL)", "https://www.teacherrecord.com"]],
@@ -318,7 +318,7 @@ export const stories = {
 
   diu: {
     kicker: "Education · Bangladesh", title: "BSc in Information Technology & Management",
-    dates: "Jul 2022 – Aug 2026", place: "Daffodil International University, Dhaka", cover: "img/diu-presenting.jpg",
+    dates: "Jul 2022 – Aug 2026", place: "Daffodil International University, Dhaka", cover: "img/g2/diu-research-presentation.jpg",
     stats: [["3.91", "CGPA of 4.00"], ["47", "courses"], ["136", "DIU credits"], ["36", "A+ grades"], ["300+", "tests, exams and presentations"], ["8+", "international accomplishments"]],
     lead: `I studied Information Technology & Management at ${L.diu} on an 85% merit tuition waiver, held every semester, while working, travelling on exchanges and running Odommo '19. The ${L.itm} later hired me as a Lecturer.`,
     sections: [

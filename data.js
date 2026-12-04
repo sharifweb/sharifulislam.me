@@ -66,10 +66,10 @@ export const iam = [
 export const highlights = [
   { slug: "cop30", img: "img/r5/covers/hod.jpg", tag: "Climate policy", title: "Head of Delegation, Bangladesh, COP30 Simulation", text: "One of 130 delegates from 47 countries, chosen from 2,300+ applicants. My green-jobs education paper ranked in the top 10. Cairo, Oct 2025." },
   { slug: "erasmus-sweden", img: "img/r5/covers/erasmus.jpg", tag: "Erasmus+", title: "Erasmus+ exchange semester, Mälardalen University", text: "Fully funded KA171 credit mobility in Västerås, Sweden: 30 ECTS, all credits transferred to my DIU degree. Jan to Jun 2024." },
-  { slug: "iris", img: "img/iris/street-drama.jpg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
+  { slug: "iris", img: "img/iris-prize.svg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
   { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "U.S. Department of State exchange, UMBC", text: "One of a 10-member team from Bangladesh, fully funded. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
   { slug: "asef", img: "img/asef-netrokona-1.jpg", tag: "ASEF", title: "ASEF Young Leaders Summit 2026", text: "Selected as 1 of 100 from 3,600+ applicants. Then led a funded leadership workshop for 26 young people, 17 of them Indigenous, in Netrokona." },
-  { slug: "lecturer", img: "img/r5/covers/lecturer.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
+  { slug: "lecturer", img: "img/diu-presenting.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
 ];
 
 // y0/y1: years the role covers (for the year filter)
@@ -403,18 +403,18 @@ export const orgInfo = {
   geist: ["GEIST Foundation", "https://geistfoundation.org/umbc-exchange-program/"],
   nasa: ["NASA", "https://www.nasa.gov/goddard/"],
   bue: ["The British University in Egypt", "https://www.bue.edu.eg/"],
-  undp: ["UNDP Egypt", "https://www.undp.org/egypt"],
+  undp: ["UNDP Egypt", "https://www.undp.org/egypt", "img/logos/undp.png"],
   unfccc: ["UNFCCC", "https://unfccc.int/"],
   acu: ["Ahram Canadian University", "https://www.acu.edu.eg/"],
-  asef: ["Asia-Europe Foundation", "https://asef.org/"],
+  asef: ["Asia-Europe Foundation", "https://asef.org/", "img/logos/asef.png"],
   frse: ["FRSE, Erasmus+ National Agency of Poland", "https://www.frse.org.pl/en"],
   aspire: ["Aspire Institute", "https://www.aspireleaders.org/"],
-  taf: ["The Asia Foundation", "https://asiafoundation.org/"],
-  actionaid: ["ActionAid Bangladesh", "https://www.actionaidbd.org/"],
+  taf: ["The Asia Foundation", "https://asiafoundation.org/", "img/logos/taf.png"],
+  actionaid: ["ActionAid Bangladesh", "https://www.actionaidbd.org/", "img/logos/actionaid.png"],
   tenms: ["10 Minute School", "https://10minuteschool.com/"],
   beige: ["Beige Corporation", "https://beige.app/"],
   fredocloud: ["FredoCloud", "https://fredocloud.com/"],
-  odommo: ["Odommo '19 Youth Foundation", "https://www.facebook.com/odommo.19"],
+  odommo: ["Odommo '19 Youth Foundation", "https://www.facebook.com/odommo.19", "img/logos/odommo.png"],
   ujk: ["Jan Kochanowski University", "https://ujk.edu.pl/"],
   asecu: ["ASECU", "https://asecu.gr/2nd-asecu-youth-winter-school/"],
   kopernik: ["Nicolaus Copernicus Academy", "https://akademiakopernikanska.gov.pl/"],
@@ -424,10 +424,10 @@ export const orgInfo = {
   uthm: ["Universiti Tun Hussein Onn Malaysia", "https://www.uthm.edu.my/"],
   jaago: ["JAAGO Foundation", "https://jaago.com.bd/"],
   vbd: ["Volunteer for Bangladesh", "https://vbd.com.bd/"],
-  iris: ["The Iris Project", "https://researchinschools.org/"],
+  iris: ["The Iris Project", "https://researchinschools.org/", "img/logos/iris.png"],
   hult: ["Hult Prize", "https://www.hultprize.org/"],
   rokomari: ["Rokomari", "https://www.rokomari.com/"]
 };
 
 // Organisations in the moving logo strip
-export const orgs = ["diu", "erasmus", "mdu", "usdos", "umbc", "bue", "undp", "unfccc", "asef", "frse", "aspire", "taf", "actionaid", "tenms", "beige", "ujk", "usue", "uthm", "jaago", "iris"];
+export const orgs = ["diu", "erasmus", "eu", "mdu", "usdos", "usembassy", "umbc", "geist", "nasa", "bue", "undp", "unfccc", "acu", "asef", "frse", "aspire", "taf", "actionaid", "iris", "tenms", "beige", "fredocloud", "ujk", "asecu", "salto", "usue", "uthm", "hult", "jaago", "vbd", "rokomari", "odommo"];
