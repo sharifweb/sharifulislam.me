@@ -192,8 +192,13 @@ $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert")
 $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
 /* ---------- volunteering, skills, languages ---------- */
-$("#volList").innerHTML = volunteering.map(v =>
-  `<article class="card rv"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`).join("");
+const volCard = v =>
+  `<article class="card rv"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
+{ // two columns balanced by text length, so short cards don't leave big gaps
+  const cols = [[], []], h = [0, 0];
+  volunteering.forEach(v => { const w = 160 + (v.role + v.org + (v.x || "")).length + (v.list || []).reduce((n, i) => n + i.length + 40, 0); const i = h[0] <= h[1] ? 0 : 1; cols[i].push(v); h[i] += w; });
+  $("#volList").innerHTML = cols.map(c => `<div class="vol-col">${c.map(volCard).join("")}</div>`).join("");
+}
 $("#skillList").innerHTML = skills.map(s => `<article class="card rv"><h3>${esc(s.g)}</h3><ul class="tags">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
 $("#langs").innerHTML = languages.map(l => `<div class="card lang rv" style="--p:${l.p}%"><b>${esc(l.l)}</b><small>${esc(l.v)}</small><div class="bar"><i></i></div></div>`).join("");
 

@@ -11,8 +11,9 @@
  },
  {
   "key": "mdu",
-  "wiki": "Mälardalen University",
-  "site": "https://www.mdu.se/"
+  "site": "https://www.mdu.se/",
+  "file": "MDU logotyp.png",
+  "api": "https://sv.wikipedia.org/w/api.php"
  },
  {
   "key": "umbc",
@@ -61,7 +62,8 @@
  },
  {
   "key": "frse",
-  "site": "https://www.frse.org.pl/"
+  "site": "https://www.frse.org.pl/",
+  "file": "FRSE logo.jpg"
  },
  {
   "key": "aspire",
@@ -80,12 +82,10 @@
   "site": "https://ujk.edu.pl/"
  },
  {
-  "key": "asecu",
-  "site": "https://asecu.gr/"
+  "key": "asecu"
  },
  {
-  "key": "kopernik",
-  "site": "https://akademiakopernikanska.gov.pl/"
+  "key": "kopernik"
  },
  {
   "key": "salto",
@@ -117,10 +117,16 @@
  },
  {
   "key": "hult",
-  "site": "https://www.hultprize.org/"
+  "site": "https://www.hultprize.org/",
+  "file": "Hult Prize Foundation.png"
  },
  {
   "key": "rokomari",
   "site": "https://www.rokomari.com/"
+ },
+ {
+  "key": "actionaid",
+  "file": "Actionaid logo.svg",
+  "site": "https://www.actionaidbd.org/"
  }
 ]

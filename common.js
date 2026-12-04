@@ -82,5 +82,5 @@ export function logoTile(info, key, name) {
   return `<span class="lg-tile" data-logo="${esc(key)}" title="${esc(o[0])}">${esc(initials(name || o[0]))}</span>`;
 }
 export function logoChips(info, keys) {
-  return keys.filter(k => info[k]).map(k => `<a class="lg-chip" href="${info[k][1]}" target="_blank" rel="noopener" title="${esc(info[k][0])}"><span class="lg-img" data-logo="${esc(k)}"></span><span class="lg-name">${esc(info[k][0])}</span></a>`).join("");
+  return keys.filter(k => info[k]).map(k => `<a class="lg-chip" ${info[k][1] ? `href="${info[k][1]}" target="_blank" rel="noopener"` : ""} title="${esc(info[k][0])}"><span class="lg-img" data-logo="${esc(k)}"></span><span class="lg-name">${esc(info[k][0])}</span></a>`).join("");
 }

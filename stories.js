@@ -425,7 +425,7 @@ export const stories = {
     facts: [["Programme", "SSC, Science"], ["Result", "GPA 5.00 / 5.00"], ["Years", "2014 – 2019"]],
     photos: [{ h: "School years and Odommo's first days", list: ["img/od-blanket-2018.jpg", "img/od-y2018-street-school.jpg"] }],
     links: [],
-    orgs: ["odommo"]
+    orgs: ["school", "odommo"]
   },
 
   "efyl-warsaw": {

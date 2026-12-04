@@ -16,8 +16,8 @@ async function get(url, ms = 15000) {
   finally { clearTimeout(t); }
 }
 const json = async u => (await get(u)).json();
-async function commonsThumb(file) {
-  const j = await json(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=360&titles=File:${encodeURIComponent(file)}`);
+async function commonsThumb(file, api = "https://commons.wikimedia.org/w/api.php") {
+  const j = await json(`${api}?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=360&titles=File:${encodeURIComponent(file)}`);
   const info = Object.values(j.query.pages)[0].imageinfo; if (!info) throw new Error("no file");
   return info[0].thumburl || info[0].url;
 }
@@ -54,7 +54,8 @@ async function run() {
   }
   for (const o of ORGS) {
     const tries = [];
-    if (o.file) tries.push(() => commonsThumb(o.file));
+    if (o.url) tries.push(async () => o.url);
+    if (o.file) tries.push(() => commonsThumb(o.file, o.api));
     if (o.wiki) tries.push(() => wikidataLogo(o.wiki));
     if (o.site) tries.push(() => siteIcon(o.site), async () => gFavicon(o.site));
     let done = false;

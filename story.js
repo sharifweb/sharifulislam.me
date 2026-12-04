@@ -7,12 +7,13 @@ const slug = new URLSearchParams(location.search).get("s") || "";
 const NEW = 'target="_blank" rel="noopener"';
 const root = $("#story");
 
-const hero = (kicker, title, meta, cover) => `
+const hero = (kicker, title, meta, cover, orgs = []) => `
   <section class="story-hero${cover ? " has-cover" : ""}">${cover ? `<div class="sh-bg" style="background-image:url('${cover}')"></div>` : ""}<div class="wrap">
     <p class="crumb"><a href="./">← Md. Shariful Islam</a></p>
     <p class="kicker light">${esc(kicker)}</p>
     <h1>${esc(title)}</h1>
     <div class="story-meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join("")}</div>
+    ${orgs.length ? `<div class="sh-logos">${orgs.filter(k => orgInfo[k]).map(k => `<a ${orgInfo[k][1] ? `href="${orgInfo[k][1]}" ${NEW}` : ""} title="${esc(orgInfo[k][0])}"><span class="lg-img" data-logo="${esc(k)}">${esc(orgInfo[k][0].split(/\s+/).map(w => w[0]).join("").slice(0, 3))}</span></a>`).join("")}</div>` : ""}
   </div></section>`;
 
 const statsRow = s => s && s.length ? `<div class="enums story-stats">${s.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : "";
@@ -75,7 +76,7 @@ async function page({ kicker, title, meta, cover, lead, stats, sections, body, f
   document.title = `${title} | Md. Shariful Islam`;
   let groups = photoGroups(photos, title);
   const draw = () => {
-    root.innerHTML = hero(kicker, title, meta, cover) +
+    root.innerHTML = hero(kicker, title, meta, cover, orgs || []) +
       `<div class="wrap">${statsRow(stats)}
       <div class="story"><div class="story-body">
         ${lead ? `<p class="lead">${lead}</p>` : ""}
@@ -148,7 +149,7 @@ function render() {
     const items = odommoArchive[y].filter(i => (i.img || i.keep) && i.link && !SKIP.test(i.t + " " + i.x));
     document.title = `Odommo '19 in ${y} | Md. Shariful Islam`;
     const pics = items.filter(i => i.img).map(i => ({ img: i.img, c: `${i.t} (${i.d})` }));
-    root.innerHTML = hero("Odommo '19 Youth Foundation", `Odommo '19 in ${y}`, [card ? card.c : ""]) +
+    root.innerHTML = hero("Odommo '19 Youth Foundation", `Odommo '19 in ${y}`, [card ? card.c : ""], "", ["odommo"]) +
       `<div class="wrap"><div class="story"><div class="story-body">
         <h2 class="top-ev">Top events in this year</h2>
         ${items.map(i => `<article class="ev${i.img ? "" : " noimg"}"><div>

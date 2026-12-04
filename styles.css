@@ -333,7 +333,7 @@ p { margin: 0 0 1em; }
 .cert small { color: var(--muted); font-size: .78rem; }
 
 /* volunteering */
-.vol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.vol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
 .vol article { padding: 18px 20px; }
 .vol h3 { font-size: 1.02rem; }
 .vol .org { font-size: .86rem; color: var(--muted); margin: 2px 0 8px; }
@@ -543,3 +543,20 @@ p { margin: 0 0 1em; }
   .hero, .sec.navy { background: #fff !important; color: #000 !important; }
   .rv { opacity: 1 !important; transform: none !important; }
 }
+
+/* hover lift for content cards */
+.vol .card.rv, .certs .cert.rv, .research .rs.rv, .admissions .adm.rv { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
+.vol .card.rv:hover, .certs .cert.rv:hover, .research .rs.rv:hover, .admissions .adm.rv:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal); }
+.certs .cert img { transition: transform .4s ease; }
+.certs .cert:hover img { transform: scale(1.04); }
+.research .rs:hover h3, .vol .card:hover h3 { color: var(--teal); }
+.honors li { transition: background .2s ease, padding .2s ease, box-shadow .2s ease; border-radius: 10px; }
+.honors li:hover { background: var(--surface); box-shadow: var(--shadow); padding-left: 14px; padding-right: 14px; }
+.honors li:hover .y { color: var(--link); }
+.vol-col { display: flex; flex-direction: column; gap: 16px; }
+
+.sh-logos { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 56px; }
+.sh-logos a { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); text-decoration: none; transition: transform .2s ease; }
+.sh-logos a:hover { transform: translateY(-3px); }
+.sh-logos .lg-img { display: grid; place-items: center; width: 50px; height: 50px; font: 700 .8rem var(--sans); color: #3b1a73; }
+.sh-logos .lg-img img { max-width: 50px; max-height: 50px; object-fit: contain; }

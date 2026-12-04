@@ -156,7 +156,7 @@ export const education = [
   { school: "Universiti Tun Hussein Onn Malaysia", logo: "uthm", url: "https://www.uthm.edu.my/", degree: "Virtual credit mobility, Entrepreneurship", dates: "Mar 2023 – Jul 2023", grade: "Full scholarship", story: "uthm",
     points: ["Entrepreneurship course, 2 credits; team project Docu_Helper, a document-services business plan"] },
   { school: "Shahid Syed Nazrul Islam College, Mymensingh", degree: "Higher Secondary Certificate, Science", dates: "2019 – 2021", grade: "GPA 5.00 / 5.00", story: "college", points: ["Debating Club and English Club member; organiser of Rag Day 2021 for the science group"] },
-  { school: "Gafargaon Islamia Govt. High School", degree: "Secondary School Certificate, Science", dates: "2014 – 2019", grade: "GPA 5.00 / 5.00", story: "school",
+  { school: "Gafargaon Islamia Govt. High School", logo: "school", degree: "Secondary School Certificate, Science", dates: "2014 – 2019", grade: "GPA 5.00 / 5.00", story: "school",
     points: ["Co-founded Odommo '19 here in class 10", "Organised an Hour of Code session with the headmaster's permission for students of class 1 to 10 (Dec 2018)", "JSC Government Scholarship (Talent Pool) 2016, 10th position in Gafargaon Upazila"] }
 ];
 
@@ -165,7 +165,7 @@ export const journeys = [
   { slug: "hungary", country: "Hungary", city: "Hollókő", year: "May – Jun 2024", img: "img/r5/covers/hungary.jpg", title: "Sustainable Mindset, Erasmus+ training course", host: "Erasmus+ (Youthpass)", text: "Ten days of non-formal learning on sustainability, circular living and facilitation with youth workers from across Europe." },
   { slug: "efyl-warsaw", country: "Poland", city: "Warsaw", year: "Apr 2024", img: "img/warsaw-team.jpg", title: "European Forum of Young Leaders", host: "FRSE, Polish National Agency for Erasmus+", text: "Selected from 558 applications, fully funded. Our team presented 'Different cultures, same roots' in the Dialogue Zone." },
   { slug: "asecu-kielce", country: "Poland", city: "Kielce", year: "Mar 2024", img: "img/asecu-collage.jpg", title: "2nd ASECU Youth Winter School", host: "Jan Kochanowski University & Nicolaus Copernicus Academy", text: "A week on cross-national cooperation in the Three Seas region, with a group project and a stage presentation." },
-  { slug: "erasmus-sweden", country: "Sweden", city: "Västerås", year: "Jan – Jun 2024", img: "img/r5/covers/erasmus.jpg", title: "Erasmus+ exchange semester, Mälardalen University", host: "European Commission (Erasmus+ KA171)", text: "30 ECTS in AI, cloud platforms, international business and Swedish, plus campus volunteering at the career fair." },
+  { slug: "erasmus-sweden", country: "Sweden", city: "Västerås", year: "Jan – Jun 2024", img: "img/r5/story/erasmus-sweden/mdu-entrance.jpg", title: "Erasmus+ exchange semester, Mälardalen University", host: "European Commission (Erasmus+ KA171)", text: "30 ECTS in AI, cloud platforms, international business and Swedish, plus campus volunteering at the career fair." },
   { slug: "umbc", country: "USA", city: "Baltimore, Maryland", year: "Jul – Aug 2023", img: "img/r5/covers/umbc.jpg", title: "UMBC summer exchange (GEIST)", host: "U.S. Department of State, U.S. Embassy Dhaka", text: "Intensive English, American studies and leadership; visits to NASA Goddard and Washington, D.C." }
 ];
 
@@ -410,7 +410,7 @@ export const orgInfo = {
   frse: ["FRSE, Erasmus+ National Agency of Poland", "https://www.frse.org.pl/en"],
   aspire: ["Aspire Institute", "https://www.aspireleaders.org/"],
   taf: ["The Asia Foundation", "https://asiafoundation.org/", "img/logos/taf.png"],
-  actionaid: ["ActionAid Bangladesh", "https://www.actionaidbd.org/", "img/logos/actionaid.png"],
+  actionaid: ["ActionAid Bangladesh", "https://www.actionaidbd.org/"],
   tenms: ["10 Minute School", "https://10minuteschool.com/"],
   beige: ["Beige Corporation", "https://beige.app/"],
   fredocloud: ["FredoCloud", "https://fredocloud.com/"],
@@ -426,7 +426,8 @@ export const orgInfo = {
   vbd: ["Volunteer for Bangladesh", "https://vbd.com.bd/"],
   iris: ["The Iris Project", "https://researchinschools.org/", "img/logos/iris.png"],
   hult: ["Hult Prize", "https://www.hultprize.org/"],
-  rokomari: ["Rokomari", "https://www.rokomari.com/"]
+  rokomari: ["Rokomari", "https://www.rokomari.com/"],
+  school: ["Gafargaon Islamia Govt. High School", "", "img/logos/school.png"]
 };
 
 // Organisations in the moving logo strip
