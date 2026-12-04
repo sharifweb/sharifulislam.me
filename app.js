@@ -112,7 +112,6 @@ html($("#honorList"), honors.map(h => `
     <div><div class="ht">${esc(h.title)}</div><div class="hb">${esc(h.by)}</div>${h.note ? `<div class="hn">${esc(h.note)}</div>` : ""}</div></li>`).join(""));
 const ledger = rows => rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 html($("#schReceived"), ledger(scholarships.received));
-html($("#schOffers"), ledger(scholarships.offers));
 
 /* certificates */
 html($("#certs"), certs.map((c, i) => `
@@ -135,11 +134,12 @@ html($("#langs"), languages.map(l => `
   <div class="lang"><div class="top"><b>${esc(l.l)}</b><span>${esc(l.v)}</span></div><div class="bar"><i style="--w:${l.p}%"></i></div></div>`).join(""));
 
 /* gallery */
-const cats = [["all", "All"], ["academic", "Academic"], ["global", "Abroad"], ["climate", "Climate & policy"], ["odommo", "Odommo '19 & youth work"]];
-html($("#galFilters"), cats.map(([k, l], i) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join(""));
+const cats = [["all", "All"], ["stage", "On stage & speaking"], ["awards", "Awards & competitions"], ["community", "Volunteering & community"], ["workshops", "Workshops & teamwork"], ["classroom", "Teaching & classroom"], ["abroad", "Abroad"], ["climate", "Climate & policy"]];
+const catLabel = Object.fromEntries(cats);
+html($("#galFilters"), cats.map(([k, l], i) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${i === 0}">${l}<sup>${k === "all" ? gallery.length : gallery.filter(g => g.cat === k).length}</sup></button>`).join(""));
 html($("#galleryGrid"), gallery.map((g, i) => `
   <button class="g-item" type="button" data-cat="${g.cat}" data-lb="gallery" data-i="${i}">
-    <img src="${g.img}" alt="${esc(g.c)}" loading="lazy"><span>${esc(g.c)}</span>
+    <img src="${g.img}" alt="${esc(g.c)}" loading="lazy"><em class="g-tag">${esc(catLabel[g.cat])}</em><span>${esc(g.c)}</span>
   </button>`).join(""));
 $("#galFilters").addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if (!b) return;

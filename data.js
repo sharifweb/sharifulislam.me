@@ -31,7 +31,7 @@ export const profile = {
 
 export const stats = [
   { n: 3.91, dec: 2, suffix: "", label: "Final CGPA, BSc ITM", note: "out of 4.00, DIU 2026" },
-  { n: 340, pre: "$", suffix: "K+", label: "Scholarships & offers", note: "received and offered, 2021 to 2024" },
+  { n: 20, suffix: "", label: "Honours & awards", note: "national and international, 2016 to 2026" },
   { n: 14, suffix: "", label: "Countries set foot in", note: "Bangladesh, USA, Egypt and 11 in Europe" },
   { n: 12, suffix: "+", label: "International programmes", note: "6 in person, the rest virtual" },
   { n: 300, suffix: "+", label: "Volunteers at Odommo '19", note: "across 7 districts" },
@@ -269,19 +269,11 @@ export const honors = [
 
 export const scholarships = {
   received: [
-    ["Erasmus+ KA171 stipend and travel, Sweden", "EUR 5,260 + tuition waived"],
-    ["DIU 85% merit tuition waiver, BSc ITM", "BDT 399,500"],
-    ["UMBC GEIST exchange, U.S. Department of State", "USD 3,300 + airfare"],
+    ["Erasmus+ KA171 stipend and travel, Sweden", "Tuition, stipend and travel"],
+    ["DIU 85% merit tuition waiver, BSc ITM", "Every semester"],
+    ["UMBC GEIST exchange, U.S. Department of State", "Programme and airfare"],
     ["COP30 Simulation, Cairo", "Fully funded"],
     ["European Forum of Young Leaders, Warsaw", "Travel and stay funded"]
-  ],
-  offers: [
-    ["Alfred University, USA: Dean's Scholarship", "USD 23,000 a year"],
-    ["Duquesne University, USA: Libermann + Supplemental Award", "USD 20,000 a year"],
-    ["University of Maine, USA: International Presidential Scholarship", "USD 15,000 a year"],
-    ["NYU Shanghai: merit scholarship", "USD 54,900 (year 1)"],
-    ["Saint Louis University Madrid: Iñigo Merit Scholarship", "EUR 4,600 a semester"],
-    ["DIU 'The Next Startup', Bachelor of Entrepreneurship", "90%, BDT 312,120"]
   ]
 };
 
@@ -336,43 +328,59 @@ export const languages = [
   { l: "Japanese", v: "Elementary", p: 15 }
 ];
 
-// cat: academic | global | climate | odommo
+// cat: stage | awards | community | workshops | classroom | abroad | climate
 export const gallery = [
-  { img: "img/cop30-speaking.jpg", cat: "climate", c: "Speaking at the COP30 Simulation, Cairo, Oct 2025" },
-  { img: "img/cop30-bue.jpg", cat: "climate", c: "At The British University in Egypt, COP30 Simulation" },
-  { img: "img/cop30-odommo-flag.jpg", cat: "odommo", c: "Carrying the Odommo '19 flag to COP30, Cairo" },
-  { img: "img/cop30-group.jpg", cat: "climate", c: "Delegates on stage, COP30 Simulation" },
-  { img: "img/mdu-international-week.jpg", cat: "global", c: "International Week, Mälardalen University, May 2024" },
-  { img: "img/warsaw-banner.jpg", cat: "global", c: "European Forum of Young Leaders, Warsaw, Apr 2024" },
-  { img: "img/umbc-podium.jpg", cat: "global", c: "Speaking at the UMBC Welcome Day, Jul 2023" },
-  { img: "img/umbc-nasa.jpg", cat: "global", c: "With the UMBC cohort at NASA Goddard, Aug 2023" },
-  { img: "img/paris.jpg", cat: "global", c: "Paris, during the Erasmus+ semester, 2024" },
-  { img: "img/diu-thesis.jpg", cat: "academic", c: "My bound BSc thesis, Roof-to-Grid, Jun 2026" },
-  { img: "img/diu-presenting.jpg", cat: "academic", c: "Presenting a marketing project at DIU, 2023" },
-  { img: "img/diu-hult.jpg", cat: "academic", c: "Hult Prize OnCampus at DIU, Feb 2023" },
-  { img: "img/portrait-diu.jpg", cat: "academic", c: "Daffodil Smart City campus, 2025" },
-  { img: "img/asef-netrokona-2.jpg", cat: "climate", c: "ASEFYLS multiplier workshop, Birishiri, Netrokona, Oct 2026" },
-  { img: "img/asef-online.jpg", cat: "climate", c: "ASEFYLS 2026 online capacity training" },
-  { img: "img/od-exhibition.jpg", cat: "odommo", c: "Planet vs Plastic exhibition, Mymensingh, Apr 2026" },
-  { img: "img/od-street-drama.jpg", cat: "odommo", c: "Street drama against single-use plastic" },
-  { img: "img/od-library-van.jpg", cat: "odommo", c: "Odommo '19 mobile library on its rounds, 2023" },
-  { img: "img/od-bandarban-library.jpg", cat: "odommo", c: "New library at Paomang Shishu Sadan, Bandarban, 2023" },
-  { img: "img/od-blanket-2018.jpg", cat: "odommo", c: "Odommo '19's first winter blanket drive, Dec 2018" },
-  { img: "img/iyds-card.jpg", cat: "odommo", c: "IYDS executive member card, 2020" },
-  { img: "img/cop30-podium.jpg", cat: "climate", c: "Presenting my policy paper, COP30 Simulation, Cairo" },
+  { img: "img/cop30-podium.jpg", cat: "stage", c: "Presenting my policy paper, COP30 Simulation, Oct 2025" },
+  { img: "img/g-speak-diu-seminar.jpg", cat: "stage", c: "Talking with students in the DIU seminar hall, Feb 2025" },
+  { img: "img/g-speak-10ms.jpg", cat: "stage", c: "At the podium, 10 Minute School office, Jun 2023" },
+  { img: "img/umbc-podium.jpg", cat: "stage", c: "Speaking at the UMBC Welcome Day, Jul 2023" },
+  { img: "img/g-speak-odommo-stage.jpg", cat: "stage", c: "On stage for Odommo '19, Nov 2021" },
+  { img: "img/cop30-speaking.jpg", cat: "stage", c: "Head of Delegation, Bangladesh, COP30 Simulation" },
+  { img: "img/g-speak-rokomari.jpg", cat: "stage", c: "Speaking at a Rokomari Book Club event, Oct 2021" },
+  { img: "img/asecu-collage.jpg", cat: "stage", c: "2nd ASECU Youth Winter School, Kielce, Mar 2024" },
+  { img: "img/g-speak-college.jpg", cat: "stage", c: "Speaking at my college farewell, Mar 2022" },
+  { img: "img/diu-podcast.jpg", cat: "stage", c: "Hosting the ITM Podcast with the DIU Media Lab" },
+  { img: "img/g-award-video.jpg", cat: "awards", c: "Team Bird's Eye, 2nd runner-up, ITM Video Content Exhibition, DIU, 2023" },
+  { img: "img/g-award-savoy.jpg", cat: "awards", c: "Runner-up, Savoy ITM Business Case Competition, DIU Job Utshob, Dec 2022" },
+  { img: "img/g-award-umbc.jpg", cat: "awards", c: "Receiving my certificate of completion at UMBC, Aug 2023" },
+  { img: "img/diu-hult.jpg", cat: "awards", c: "Hult Prize OnCampus at DIU, Feb 2023" },
+  { img: "img/g-award-ovijatrik.jpg", cat: "awards", c: "Presenting an Odommo '19 crest to the Ovijatrik Foundation, Apr 2022" },
+  { img: "img/g-vol-tree.jpg", cat: "community", c: "Tree planting with school students" },
+  { img: "img/g-vol-flood-boat.jpg", cat: "community", c: "Crossing a flooded river on an Odommo '19 relief trip, Jun 2022" },
+  { img: "img/g-vol-climate-session.jpg", cat: "community", c: "Leading an Odommo '19 climate awareness session for students" },
+  { img: "img/od-exhibition.jpg", cat: "community", c: "Planet vs Plastic exhibition, Mymensingh, Apr 2026" },
+  { img: "img/od-street-drama.jpg", cat: "community", c: "Street drama against single-use plastic" },
+  { img: "img/od-library-van.jpg", cat: "community", c: "Odommo '19 mobile library on its rounds, 2023" },
+  { img: "img/od-bandarban-library.jpg", cat: "community", c: "New library at Paomang Shishu Sadan, Bandarban, 2023" },
+  { img: "img/od-blanket-2018.jpg", cat: "community", c: "Odommo '19's first winter blanket drive, Dec 2018" },
+  { img: "img/od-climate-art.jpg", cat: "community", c: "Climate art competition for children" },
+  { img: "img/od-tea-stall.jpg", cat: "community", c: "A model plastic-free tea stall" },
+  { img: "img/od-y2025-run4climate.jpg", cat: "community", c: "Run4Climate 2025" },
+  { img: "img/iyds-card.jpg", cat: "community", c: "IYDS executive member card, 2020" },
+  { img: "img/g-work-warsaw-flipchart.jpg", cat: "workshops", c: "\"12 Ideas to Voice Your Vision\", European Forum of Young Leaders, Warsaw, Apr 2024" },
+  { img: "img/warsaw-team.jpg", cat: "workshops", c: "Our Dialogue Zone team presenting, Warsaw, Apr 2024" },
+  { img: "img/g-work-hungary-print.jpg", cat: "workshops", c: "Screen printing workshop, Sustainable Mindset course, Hungary, May 2024" },
+  { img: "img/g-work-hungary-promise.jpg", cat: "workshops", c: "My sustainability promise, Hollókő, Hungary, May 2024" },
+  { img: "img/hungary-collage.jpg", cat: "workshops", c: "Sustainable Mindset training course, Hollókő, Hungary" },
+  { img: "img/asef-netrokona-2.jpg", cat: "workshops", c: "ASEFYLS multiplier workshop, Birishiri, Netrokona, Oct 2026" },
+  { img: "img/asef-netrokona-1.jpg", cat: "workshops", c: "Rising Voices workshop participants, Birishiri, Netrokona" },
+  { img: "img/asef-online.jpg", cat: "workshops", c: "ASEFYLS 2026 online capacity training" },
+  { img: "img/g-teach-lecture-hall.jpg", cat: "classroom", c: "With my students in a DIU lecture hall, Jun 2026" },
+  { img: "img/diu-presenting.jpg", cat: "classroom", c: "Presenting \"Impact of TikTok on Advertising\" at DIU, May 2023" },
+  { img: "img/diu-thesis.jpg", cat: "classroom", c: "My bound BSc thesis, Roof-to-Grid, Jun 2026" },
+  { img: "img/portrait-diu.jpg", cat: "classroom", c: "Daffodil Smart City campus, 2025" },
+  { img: "img/mdu-international-week.jpg", cat: "abroad", c: "International Week, Mälardalen University, May 2024" },
+  { img: "img/warsaw-banner.jpg", cat: "abroad", c: "European Forum of Young Leaders, Warsaw, Apr 2024" },
+  { img: "img/umbc-nasa.jpg", cat: "abroad", c: "With the UMBC cohort at NASA Goddard, Aug 2023" },
+  { img: "img/sweden-odommo-flag.jpg", cat: "abroad", c: "The Odommo '19 flag in Västerås, Sweden, 2024" },
+  { img: "img/umbc-summer.jpg", cat: "abroad", c: "Summer at UMBC, Baltimore, 2023" },
+  { img: "img/paris.jpg", cat: "abroad", c: "Paris, during the Erasmus+ semester, 2024" },
   { img: "img/cop30-bd-flag.jpg", cat: "climate", c: "With the Bangladesh flag at the COP30 Simulation" },
-  { img: "img/sweden-odommo-flag.jpg", cat: "global", c: "The Odommo '19 flag in Västerås, Sweden, 2024" },
-  { img: "img/warsaw-team.jpg", cat: "global", c: "Our Dialogue Zone team, European Forum of Young Leaders, Warsaw" },
-  { img: "img/asecu-collage.jpg", cat: "global", c: "2nd ASECU Youth Winter School, Kielce, Mar 2024" },
-  { img: "img/hungary-collage.jpg", cat: "global", c: "Sustainable Mindset training course, Hollókő, Hungary" },
-  { img: "img/umbc-summer.jpg", cat: "global", c: "Summer at UMBC, Baltimore, 2023" },
-  { img: "img/diu-podcast.jpg", cat: "academic", c: "Hosting the ITM Podcast with the DIU Media Lab" },
-  { img: "img/asef-netrokona-1.jpg", cat: "climate", c: "Rising Voices workshop participants, Birishiri, Netrokona" },
-  { img: "img/od-climate-art.jpg", cat: "odommo", c: "Climate art competition for children" },
-  { img: "img/od-tea-stall.jpg", cat: "odommo", c: "A model plastic-free tea stall" },
-  { img: "img/od-climate-strike-2025.jpg", cat: "odommo", c: "Global Climate Strike 2025" },
-  { img: "img/od-y2024-lcoy.jpg", cat: "odommo", c: "LCOY Bangladesh 2024" },
-  { img: "img/od-y2025-run4climate.jpg", cat: "odommo", c: "Run4Climate 2025" }
+  { img: "img/cop30-odommo-flag.jpg", cat: "climate", c: "Carrying the Odommo '19 flag to COP30" },
+  { img: "img/cop30-bue.jpg", cat: "climate", c: "At The British University in Egypt, COP30 Simulation" },
+  { img: "img/cop30-group.jpg", cat: "climate", c: "Delegates on stage, COP30 Simulation" },
+  { img: "img/od-climate-strike-2025.jpg", cat: "climate", c: "Global Climate Strike 2025" },
+  { img: "img/od-y2024-lcoy.jpg", cat: "climate", c: "LCOY Bangladesh 2024" }
 ];
 
 // Places for the travel map. kind: programme (arc from Dhaka) | visit
