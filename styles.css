@@ -560,3 +560,13 @@ p { margin: 0 0 1em; }
 .sh-logos a:hover { transform: translateY(-3px); }
 .sh-logos .lg-img { display: grid; place-items: center; width: 50px; height: 50px; font: 700 .8rem var(--sans); color: #3b1a73; }
 .sh-logos .lg-img img { max-width: 50px; max-height: 50px; object-fit: contain; }
+/* hover: experience, education, journeys, projects, years */
+.tl .card.rv, .tl .card, .edu .card.rv, .jr.rv, .prog.rv, .yr.rv { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
+.tl .card:hover, .edu .card.rv:hover, .prog.rv:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal); }
+.tl .card:hover h3, .edu .card:hover h3, .prog:hover h4 { color: var(--teal); }
+.jr.rv:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(0,0,0,.35); border-color: rgba(205,182,255,.55); }
+.jr img, .prog img { transition: transform .45s ease; }
+.jr:hover img, .prog:hover img { transform: scale(1.05); }
+.jr { overflow: hidden; }
+.yr.rv:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(18,6,42,.35); }
+.yr:hover img { transform: scale(1.08); }
