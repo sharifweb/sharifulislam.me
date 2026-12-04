@@ -63,7 +63,7 @@ function mergeGroups(groups, extra) {
 function galleryHtml(groups) {
   if (!groups.length) return "";
   let n = 0;
-  return `<section class="st-photos"><h2>Photos</h2>${groups.filter(g => g.items.length).map(g => `<div class="ph-group"><h3>${esc(g.h)} <span>${g.items.length}</span></h3><div class="story-photos">${g.items.map(it => `<button class="ph" type="button" data-i="${n++}" aria-label="Open photo"><img src="${it.img}" alt="${esc(it.c)}" loading="lazy"></button>`).join("")}</div></div>`).join("")}</section>`;
+  return `<section class="st-photos"><h2>Photos</h2>${groups.filter(g => g.items.length).map(g => `<div class="ph-group">${g.h ? `<h3>${esc(g.h)} <span>${g.items.length}</span></h3>` : ""}<div class="story-photos">${g.items.map(it => `<button class="ph" type="button" data-i="${n++}" aria-label="Open photo"><img src="${it.img}" alt="${esc(it.c)}" loading="lazy"></button>`).join("")}</div></div>`).join("")}</section>`;
 }
 
 function bindPhotos(groups) {
@@ -71,7 +71,7 @@ function bindPhotos(groups) {
   $$(".story-photos .ph").forEach(b => b.addEventListener("click", () => openLightbox(list, +b.dataset.i)));
 }
 
-async function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys, orgs, next }) {
+async function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys, orgs, next, flat }) {
   document.title = `${title} | Md. Shariful Islam`;
   let groups = photoGroups(photos, title);
   const draw = () => {
@@ -90,7 +90,9 @@ async function page({ kicker, title, meta, cover, lead, stats, sections, body, f
   };
   draw();
   const extra = await extraPhotos(photoKeys || []);
-  if (extra.length) { groups = mergeGroups(groups, extra); draw(); }
+  if (extra.length) groups = mergeGroups(groups, extra);
+  if (flat && groups.length) groups = [{ h: "", items: groups.flatMap(g => g.items) }];
+  if (extra.length || flat) draw();
 }
 
 const TRAVEL_IMG = { France: ["img/paris.jpg"] };

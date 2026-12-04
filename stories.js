@@ -197,6 +197,7 @@ export const stories = {
   },
 
   lecturer: {
+    flat: true,
     kicker: "Teaching · DIU", title: "Lecturer, Department of Information Technology & Management",
     dates: "Sep 2026 – Present", place: "Daffodil International University, Dhaka", cover: "img/diu-presenting.jpg",
     stats: [["4", "courses in Fall 2026"], ["3", "ITM podcasts"], ["120 h", "TEFL, with Distinction"], ["30", "students in my free course"]],
