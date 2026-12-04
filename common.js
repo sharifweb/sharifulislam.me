@@ -69,7 +69,7 @@ export function applyLogos(info, root = document) {
     $$("[data-logo]", root).forEach(el => {
       const k = el.dataset.logo, src = (info[k] && info[k][2]) || logos[k];
       if (!src || el.classList.contains("has-img")) return;
-      const img = new Image(); img.alt = info[k] ? info[k][0] : ""; img.loading = "lazy";
+      const img = new Image(); img.alt = info[k] ? info[k][0] : ""; img.decoding = "async";
       img.onload = () => { el.textContent = ""; el.appendChild(img); el.classList.add("has-img"); };
       img.src = src;
     });
