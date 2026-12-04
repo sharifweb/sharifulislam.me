@@ -1,20 +1,18 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# sharifulislam.me
 
-# Run and deploy your AI Studio app
+Personal portfolio of Md. Shariful Islam. Plain HTML, CSS and JavaScript, built with Vite and deployed on Vercel.
 
-This contains everything you need to run your app locally.
+## Edit the content
+All text lives in `data.js`. Change an entry there and every section updates. Photos and certificates are in `public/img/` (web-sized copies; originals are in Google Drive).
 
-View your app in AI Studio: https://ai.studio/apps/5fc723bb-9ab9-424f-8c0f-6988b3f74500
+## Run locally
+```
+npm install
+npm run dev
+```
 
-## Run Locally
+## Deploy
+Vercel builds with `npm run build` and serves `dist/`. Pushing to `main` redeploys the live site.
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Features
+Light and dark mode (follows the device, remembers the choice), scroll progress bar, active section in the menu, reveal and count-up animations (switched off for people who prefer reduced motion), filterable experience timeline and gallery, keyboard lightbox for photos and certificates, copy-email button, and a print layout that turns the page into a CV.

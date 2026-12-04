@@ -1,13 +1,326 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Md. Shariful Islam — Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Shariful Islam | Lecturer, Operations Professional, Climate & Youth Leader</title>
+<meta name="description" content="Md. Shariful Islam: Lecturer in Information Technology & Management at Daffodil International University, Erasmus+ exchange scholar, COP30 Simulation Head of Delegation for Bangladesh, and Co-founder & Chairman of Odommo '19.">
+<meta name="author" content="Md. Shariful Islam">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Md. Shariful Islam | Portfolio">
+<meta property="og:description" content="Lecturer at DIU · Erasmus+ exchange scholar · COP30 Head of Delegation, Bangladesh · Co-founder & Chairman, Odommo '19">
+<meta property="og:image" content="https://www.sharifulislam.me/img/portrait-formal.jpg">
+<meta property="og:url" content="https://www.sharifulislam.me/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#006a4e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006a4e'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23e03a3e'/%3E%3Ctext x='30' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23fff' text-anchor='middle'%3ESI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Md. Shariful Islam",
+  "jobTitle": "Lecturer, Information Technology & Management",
+  "worksFor": { "@type": "CollegeOrUniversity", "name": "Daffodil International University" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Daffodil International University" },
+    { "@type": "CollegeOrUniversity", "name": "Mälardalen University" },
+    { "@type": "CollegeOrUniversity", "name": "University of Maryland, Baltimore County" }
+  ],
+  "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+  "url": "https://www.sharifulislam.me/",
+  "image": "https://www.sharifulislam.me/img/portrait-formal.jpg",
+  "sameAs": [
+    "https://www.linkedin.com/in/sharif-link",
+    "https://scholar.google.com/citations?user=Bl_d9EEAAAAJ",
+    "https://github.com/sharifweb",
+    "https://www.facebook.com/name.sharif"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="mono">SI</span><span class="brand-name">Shariful Islam</span>
+    </a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#global">Global</a>
+      <a href="#odommo">Odommo '19</a>
+      <a href="#research">Research</a>
+      <a href="#honors">Honours</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://www.linkedin.com/in/sharif-link" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Light / dark">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span><span id="heroLocation"></span></p>
+        <h1 id="heroName"></h1>
+        <p class="rotator">
+          <span class="rot-label">I am a</span>
+          <span class="rot-word" id="rotWord" aria-live="polite"></span>
+        </p>
+        <p class="lede" id="heroLede"></p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn ghost" id="cvBtn" href="#" download>Download my CV</a>
+          <a class="btn ghost" href="#book">Book a time with me</a>
+        </div>
+        <ul class="social" id="heroLinks"></ul>
+      </div>
+      <figure class="hero-photo">
+        <div class="photo-frame">
+          <img src="img/portrait-formal.jpg" alt="Portrait of Md. Shariful Islam" width="800" height="1000" fetchpriority="high">
+        </div>
+        <figcaption class="badge b1"><strong>COP30</strong><span>Head of Delegation, Bangladesh</span></figcaption>
+        <figcaption class="badge b2"><strong>Erasmus+</strong><span>Exchange scholar, Sweden</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="stats" id="stats"></ul>
+      <p class="explore-label">Explore</p>
+      <nav class="explore" aria-label="Quick links">
+        <a href="#experience"><span>💼</span>Experience<i>↗</i></a>
+        <a href="#education"><span>🎓</span>Education<i>↗</i></a>
+        <a href="#global"><span>🌍</span>Global journey<i>↗</i></a>
+        <a href="#odommo"><span>🌱</span>Odommo '19<i>↗</i></a>
+        <a href="#research"><span>📄</span>Research<i>↗</i></a>
+        <a href="#honors"><span>🏆</span>Honours<i>↗</i></a>
+        <a href="#certificates"><span>📜</span>Certificates<i>↗</i></a>
+        <a href="#gallery"><span>📷</span>Gallery<i>↗</i></a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Organisations I have studied, worked or been selected with">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">01 · About</p><h2>Teacher, operator, organiser</h2></header>
+      <div class="about-grid">
+        <div class="about-text reveal" id="aboutText"></div>
+        <aside class="facts reveal" id="facts" aria-label="Quick facts"></aside>
+      </div>
+      <div class="highlights" id="highlights"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="experience">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">02 · Experience</p><h2>Where I have worked</h2>
+        <p class="sub">Teaching at university, running remote operations for a US company, growing an EdTech affiliate network, and leading a youth non-profit since school.</p></header>
+      <div class="chips" id="expFilters" role="group" aria-label="Filter experience"></div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="education">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">03 · Education</p><h2>Study at home and abroad</h2></header>
+      <div class="edu" id="edu"></div>
+    </div>
+  </section>
+
+  <section class="sec dark-band" id="global">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">04 · Global journey</p><h2>Programmes that took me abroad</h2>
+        <p class="sub">Every trip below was a selected, funded programme. Each one is a stamp in the passport.</p></header>
+      <figure class="map reveal" id="mapFig">
+        <svg id="worldMap" role="img" aria-label="Map of the places my programmes took me, with routes from Dhaka"></svg>
+        <figcaption class="map-legend">
+          <span><i class="lg home"></i>Home, Dhaka</span>
+          <span><i class="lg prog"></i>Funded programme</span>
+          <span><i class="lg visit"></i>Visited during the Erasmus+ semester</span>
+        </figcaption>
+      </figure>
+      <div class="journeys" id="journeys"></div>
+      <div class="global-foot">
+        <div class="reveal">
+          <h3>Virtual mobility and online programmes</h3>
+          <ul class="tick" id="virtual"></ul>
+        </div>
+        <div class="reveal">
+          <h3>Countries I have set foot in</h3>
+          <ul class="country-tags" id="countries"></ul>
+          <p class="fine">Belgium was a transit stop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="odommo">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">05 · Odommo '19</p><h2>A youth movement started in class 10</h2></header>
+      <div class="od-top">
+        <p class="od-intro reveal" id="odIntro"></p>
+        <ul class="od-stats reveal" id="odStats"></ul>
+      </div>
+      <div class="programmes" id="programmes"></div>
+      <div class="film-head reveal">
+        <h3>Odommo '19, year by year</h3>
+        <div class="film-ctrl">
+          <button class="icon-btn" type="button" id="filmPrev" aria-label="Scroll back">‹</button>
+          <button class="icon-btn" type="button" id="filmNext" aria-label="Scroll forward">›</button>
+        </div>
+      </div>
+      <div class="film" id="film" tabindex="0" aria-label="Odommo '19 photos by year"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="research">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">06 · Research & writing</p><h2>Papers, thesis and a book</h2></header>
+      <div class="research" id="researchList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="honors">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">07 · Honours & scholarships</p><h2>Recognition along the way</h2></header>
+      <div class="honors-grid">
+        <ol class="honors" id="honorList"></ol>
+        <div class="money reveal">
+          <h3>Scholarships received</h3>
+          <dl class="ledger" id="schReceived"></dl>
+          <h3>Scholarship offers</h3>
+          <dl class="ledger" id="schOffers"></dl>
+          <p class="fine">Together, received funding and offers are worth more than USD 340,000. Offers I did not take up are listed as offers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="certificates">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">08 · Certificates</p><h2>Selected certificates</h2>
+        <p class="sub">Click any certificate to view it full size.</p></header>
+      <div class="certs" id="certs"></div>
+      <p class="fine center" id="otherCerts"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">09 · Projects & volunteering</p><h2>Things I built and causes I served</h2></header>
+      <div class="projects" id="projectList"></div>
+      <h3 class="mini-head reveal">Volunteering</h3>
+      <div class="vol" id="volList"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="skills">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">10 · Skills</p><h2>What I bring</h2></header>
+      <div class="skills" id="skillList"></div>
+      <div class="langs reveal" id="langs"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker">11 · Gallery</p><h2>Moments from the road</h2></header>
+      <div class="chips" id="galFilters" role="group" aria-label="Filter gallery"></div>
+      <div class="masonry" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="contact-in reveal">
+        <p class="kicker">12 · Contact</p>
+        <h2>Let's talk</h2>
+        <p class="sub" id="seeking"></p>
+      </div>
+      <div class="contact-cards">
+        <article class="cc reveal" id="book">
+          <div class="cc-ico" aria-hidden="true">📅</div>
+          <h3>Book a time with me</h3>
+          <p id="bookText">Pick a free 30-minute slot. It goes straight into my calendar with a Google Meet link.</p>
+          <a class="btn primary" id="bookBtn" href="#" target="_blank" rel="noopener">See available times</a>
+        </article>
+        <article class="cc reveal">
+          <div class="cc-ico" aria-hidden="true">✉️</div>
+          <h3>Write to me</h3>
+          <p class="mail-text" id="mailText"></p>
+          <div class="cc-row">
+            <a class="btn primary" id="mailBtn" href="#">Email me</a>
+            <button class="btn ghost" id="copyBtn" type="button">Copy</button>
+          </div>
+        </article>
+        <article class="cc reveal">
+          <div class="cc-ico" aria-hidden="true">📄</div>
+          <h3>My CV</h3>
+          <p>My full CV as a PDF: education, experience, international programmes, research and awards.</p>
+          <div class="cc-row">
+            <a class="btn primary" id="cvBtn2" href="#" download>Download PDF</a>
+            <button class="btn ghost" id="printBtn" type="button">Print this page</button>
+          </div>
+        </article>
+      </div>
+      <ul class="social center" id="footLinks"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year"></span> Md. Shariful Islam</span>
+    <ul class="foot-icons" id="footIcons"></ul>
+    <span class="fine">Built with plain HTML, CSS and JavaScript. Every figure on this page is verified.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next">›</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
