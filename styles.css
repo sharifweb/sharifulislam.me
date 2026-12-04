@@ -93,7 +93,7 @@ p { margin: 0 0 1em; }
 .badge:hover { border-color: var(--sun); box-shadow: 0 12px 34px rgba(244,182,63,.28); }
 .badge b { font-weight: 600; font-size: .9rem; color: var(--sun); }
 .badge span { font-size: .76rem; color: rgba(255,255,255,.8); }
-.badge:nth-child(1) { left: -6%; top: 34%; }
+.badge:nth-child(1) { left: -6%; top: 47%; }
 .badge:nth-child(2) { right: -4%; bottom: 12%; animation-delay: -3s; }
 @keyframes bob { 50% { transform: translateY(-9px); } }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -545,11 +545,11 @@ p { margin: 0 0 1em; }
 }
 
 /* hover lift for content cards */
-.vol .card.rv, .certs .cert.rv, .research .rs.rv, .admissions .adm.rv { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
-.vol .card.rv:hover, .certs .cert.rv:hover, .research .rs.rv:hover, .admissions .adm.rv:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal); }
+.iam .card.rv, .vol .card.rv, .certs .cert.rv, .research .rs.rv, .admissions .adm.rv { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .6s ease; }
+.iam .card.rv:hover, .vol .card.rv:hover, .certs .cert.rv:hover, .research .rs.rv:hover, .admissions .adm.rv:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal); }
 .certs .cert img { transition: transform .4s ease; }
 .certs .cert:hover img { transform: scale(1.04); }
-.research .rs:hover h3, .vol .card:hover h3 { color: var(--teal); }
+.research .rs:hover h3, .vol .card:hover h3, .iam .card:hover h4 { color: var(--teal); }
 .honors li { transition: background .2s ease, padding .2s ease, box-shadow .2s ease; border-radius: 10px; }
 .honors li:hover { background: var(--surface); box-shadow: var(--shadow); padding-left: 14px; padding-right: 14px; }
 .honors li:hover .y { color: var(--link); }

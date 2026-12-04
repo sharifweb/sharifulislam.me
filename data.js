@@ -69,7 +69,7 @@ export const highlights = [
   { slug: "iris", img: "img/iris-prize.svg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
   { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "U.S. Department of State exchange, UMBC", text: "One of a 10-member team from Bangladesh, fully funded. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
   { slug: "asef", img: "img/asef-netrokona-1.jpg", tag: "ASEF", title: "ASEF Young Leaders Summit 2026", text: "Selected as 1 of 100 from 3,600+ applicants. Then led a funded leadership workshop for 26 young people, 17 of them Indigenous, in Netrokona." },
-  { slug: "lecturer", img: "img/diu-presenting.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
+  { slug: "lecturer", img: "img/g-speak-diu-seminar.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
 ];
 
 // y0/y1: years the role covers (for the year filter)
@@ -135,8 +135,8 @@ export const experience = [
 
 export const education = [
   { school: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00 · 85% merit tuition waiver", story: "diu",
-    nums: [["47", "courses"], ["136", "DIU credits"], ["36", "A+ grades"], ["300+", "tests, exams and presentations"]],
     points: [
+      "Completed 47 courses and 136 credits, with A+ in 36 of them, across 300+ tests, exams and presentations",
       "Major courses: Production and Operation Management, Project Management, Management Information System, Research Methodology, Human Resource Management, Business and Web Analytics, Principles of Marketing, Entrepreneurship in IT, Database Management System, and more",
       "Four years of working alongside my studies, with 8+ international accomplishments along the way",
       "Co-founded the ITM Academic Mentorship Program (Spring 2026); Hult Prize DIU 2023 finalist; Case Study Competition 2025 Champion"
@@ -355,7 +355,6 @@ export const languages = [
 
 // Only photos with me clearly in them. cat: stage | campus | awards | community | workshops | abroad | climate
 export const gallery = [
-  { img: "img/cop30-podium.jpg", cat: "stage", c: "Presenting my policy paper, COP30 Simulation, Cairo, Oct 2025" },
   { img: "img/cop30-speaking.jpg", cat: "stage", c: "Head of Delegation, Bangladesh, COP30 Simulation" },
   { img: "img/g-speak-10ms.jpg", cat: "stage", c: "At the podium, 10 Minute School office, Jun 2023" },
   { img: "img/umbc-podium.jpg", cat: "stage", c: "Speaking at the UMBC Welcome Day, Jul 2023" },
@@ -368,7 +367,6 @@ export const gallery = [
   { img: "img/g-award-savoy.jpg", cat: "awards", c: "Runner-up, Savoy ITM Business Case Competition, DIU Job Utshob, Dec 2022" },
   { img: "img/g-award-umbc.jpg", cat: "awards", c: "Receiving my certificate of completion at UMBC, Aug 2023" },
   { img: "img/diu-hult.jpg", cat: "awards", c: "Hult Prize OnCampus at DIU (Redesign Fashion), Feb 2023" },
-  { img: "img/g-vol-relief.jpg", cat: "community", c: "Packing food relief during the first COVID-19 lockdown, Apr 2020" },
   { img: "img/g-vol-tree.jpg", cat: "community", c: "Tree planting with school students" },
   { img: "img/g-work-warsaw-flipchart.jpg", cat: "workshops", c: "\"12 Ideas to Voice Your Vision\", European Forum of Young Leaders, Warsaw, Apr 2024" },
   { img: "img/warsaw-team.jpg", cat: "workshops", c: "Our Dialogue Zone team presenting, Warsaw, Apr 2024" },
