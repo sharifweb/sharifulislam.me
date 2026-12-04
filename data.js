@@ -25,7 +25,7 @@ export const profile = {
   ],
   cv: "cv/Md-Shariful-Islam-CV.pdf",
   // Paste the Google Calendar appointment-schedule booking link here. Leave "" to fall back to email.
-  booking: "",
+  booking: "https://calendar.app.google/aAoPhmFcK2L9e26W6",
   seeking: "Preparing for a fully funded Master's degree (2027 intake) in business, operations or sustainability management."
 };
 
