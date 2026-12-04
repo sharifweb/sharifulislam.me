@@ -124,11 +124,11 @@ $("#edu").innerHTML = education.map(e =>
   });
   places.forEach((p, i) => {
     const [x, y] = xy(p);
-    pins += `<circle class="pin ${p.kind}" data-c="${esc(p.c)}" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.kind === "visit" ? 4 : 5.5}" tabindex="0" role="button" aria-label="${esc(p.c)}"><title>${esc(p.n)}, ${esc(p.c)}</title></circle>`;
+    pins += `<circle class="pin ${p.kind}" data-c="${esc(p.c)}" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.kind === "visit" ? 4 : 5.5}" tabindex="0" role="button" aria-label="${esc(p.c)}"><title>${esc(p.c)}</title></circle>`;
   });
-  [["Dhaka", 8, 16], ["Baltimore", -30, -12], ["Västerås", -22, -12], ["Cairo", -12, 20], ["Warsaw", 9, -4], ["Hollókő", 9, 14]].forEach(([n, dx, dy]) => {
+  [["Dhaka", 8, 16], ["Baltimore", -14, -12], ["Västerås", -20, -12], ["Cairo", -12, 20], ["Warsaw", 9, -4], ["Hollókő", 9, 14]].forEach(([n, dx, dy]) => {
     const p = places.find(q => q.n === n); if (!p) return; const [x, y] = xy(p);
-    labels += `<text class="lbl" x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}">${esc(n)}</text>`;
+    labels += `<text class="lbl" x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}">${esc(p.c)}</text>`;
   });
   svg.innerHTML = `<path class="dots" d="${DOTS}"/><g>${arcs}</g>${pins}${labels}`;
   $$(".arc", svg).forEach(a => a.style.setProperty("--len", Math.ceil(a.getTotalLength())));
@@ -177,8 +177,13 @@ $("#honorList").innerHTML = honors.map(h => {
   const inner = `<b>${esc(h.title)}</b><small>${esc(h.by)}${h.note ? " · " + esc(h.note) : ""}</small>`;
   return `<li><span class="y">${esc(h.year)}</span><div>${h.slug ? `<a href="${storyUrl(h.slug)}" ${NEW}>${inner}</a>` : inner}</div></li>`;
 }).join("");
-$("#admissions").innerHTML = admissions.map(a =>
-  `<article class="card adm rv"><h4><span class="flag" data-flag="${a.f}"></span>${esc(a.c)}</h4><ul>${a.u.map(([u, url, prog, sch]) => `<li><a href="${url}" ${NEW}>${esc(u)}</a><span>${esc(prog)}</span><em>${esc(sch)}</em></li>`).join("")}</ul></article>`).join("");
+const admCard = a =>
+  `<article class="card adm rv"><h4><span class="flag" data-flag="${a.f}"></span>${esc(a.c)}</h4><ul>${a.u.map(([u, url, prog, sch]) => `<li><a href="${url}" ${NEW}>${esc(u)}</a><span>${esc(prog)}</span><em>${esc(sch)}</em></li>`).join("")}</ul></article>`;
+{ // three balanced columns: the biggest list alone, the rest shared by height
+  const cols = [[], [], []], h = [0, 0, 0];
+  [...admissions].sort((a, b) => b.u.length - a.u.length).forEach(a => { const i = h.indexOf(Math.min(...h)); cols[i].push(a); h[i] += a.u.length + 1; });
+  $("#admissions").innerHTML = cols.map(c => `<div class="adm-col">${c.map(admCard).join("")}</div>`).join("");
+}
 
 /* ---------- certificates ---------- */
 $("#certs").innerHTML = certs.map((c, i) =>

@@ -315,7 +315,8 @@ p { margin: 0 0 1em; }
 .honors small { color: var(--muted); font-size: .84rem; }
 .honors a { text-decoration: none; color: inherit; }
 .honors a b::after { content: " ↗"; color: var(--link); font-size: .85em; }
-.admissions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.admissions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.adm-col { display: flex; flex-direction: column; gap: 16px; }
 .adm { padding: 18px 20px; }
 .adm h4 { font: 600 1rem var(--serif); margin: 0 0 8px; }
 .adm ul { list-style: none; padding: 0; margin: 0; }

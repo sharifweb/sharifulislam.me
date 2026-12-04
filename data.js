@@ -283,10 +283,10 @@ export const admissions = [
     ["Duquesne University", "https://www.duq.edu/", "Undergraduate admission, Fall 2022", "USD 20,000 scholarship"],
     ["Edinboro University of Pennsylvania", "https://www.pennwest.edu/", "Undergraduate admission, Fall 2021", "Highlander Housing Award"],
     ["Miami University, Ohio", "https://miamioh.edu/", "ACE programme admission", "Financial aid offer"] ] },
-  { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
   { c: "China", f: "cn", u: [
     ["New York University Shanghai", "https://shanghai.nyu.edu/", "Class of 2026", "USD 54,800 scholarship"],
     ["Sichuan University", "https://en.scu.edu.cn/", "Software Engineering", "Full scholarship"] ] },
+  { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
   { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction"]] },
   { c: "India", f: "in", u: [
     ["Brainware University", "https://www.brainwareuniversity.ac.in/", "B.Tech in Computer Science & Engineering", "Full scholarship"],
