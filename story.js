@@ -145,20 +145,20 @@ function render() {
   if (m && odommoArchive[m[1]]) {
     const y = m[1], card = odommoYears.find(o => o.y === y);
     const SKIP = /recruit|council|election|committee (formed|takes)|form launched|registration form|best volunteer|bangabandhu|mujib|junior team|advisory board/i;
-    const items = odommoArchive[y].filter(i => i.img && i.link && !SKIP.test(i.t + " " + i.x));
+    const items = odommoArchive[y].filter(i => (i.img || i.keep) && i.link && !SKIP.test(i.t + " " + i.x));
     document.title = `Odommo '19 in ${y} | Md. Shariful Islam`;
-    const pics = items.map(i => ({ img: i.img, c: `${i.t} (${i.d})` }));
+    const pics = items.filter(i => i.img).map(i => ({ img: i.img, c: `${i.t} (${i.d})` }));
     root.innerHTML = hero("Odommo '19 Youth Foundation", `Odommo '19 in ${y}`, [card ? card.c : ""]) +
       `<div class="wrap"><div class="story"><div class="story-body">
         <h2 class="top-ev">Top events in this year</h2>
-        ${items.map(i => `<article class="ev"><div>
+        ${items.map(i => `<article class="ev${i.img ? "" : " noimg"}"><div>
           <p class="meta"><b>${esc(i.k)}</b> · ${esc(i.d)}${i.place ? " · " + esc(i.place) : ""}</p>
           <h3>${esc(i.t)}</h3>${i.bn ? `<p class="fine bn" lang="bn">${esc(i.bn)}</p>` : ""}
           <p>${esc(i.x)}</p>
           ${i.nums.length ? `<ul class="nums">${i.nums.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("")}</ul>` : ""}
           ${i.partners ? `<p class="partners">Partners: ${esc(i.partners)}</p>` : ""}
           <p><a href="${i.link}" ${NEW}>Original post ↗</a></p>
-        </div><img src="${i.img}" alt="" loading="lazy" data-src="${i.img}"></article>`).join("")}
+        </div>${i.img ? `<img src="${i.img}" alt="" loading="lazy" data-src="${i.img}">` : ""}</article>`).join("")}
       </div><aside>
         <div class="card"><h3>Other years</h3><div class="year-nav">${odommoYears.map(o => `<a href="${storyUrl("odommo-" + o.y)}" class="${o.y === y ? "on" : ""}">${o.y}</a>`).join("")}</div></div>
         <div class="card"><h3>About Odommo '19</h3><p style="margin:0"><a href="${storyUrl("odommo")}">The full Odommo '19 story →</a></p></div>
