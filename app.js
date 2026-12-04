@@ -1,10 +1,10 @@
 import {
   profile, stats, about, facts, iam, highlights, experience, education, journeys, virtualPrograms,
   countries, places, odommo, odommoYears, research, honors, admissions, certs, otherCerts,
-  volunteering, skills, languages, gallery, orgs
+  volunteering, skills, languages, gallery, orgs, orgInfo
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
-import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal } from "./common.js";
+import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
 
 const NEW = 'target="_blank" rel="noopener"';
 
@@ -31,7 +31,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
 
 /* ---------- stats ---------- */
 $("#stats").innerHTML = stats.map(s =>
-  `<li><b data-n="${s.n}" data-dec="${s.dec || 0}" data-suf="${esc(s.suffix)}">${s.dec ? s.n.toFixed(s.dec) : s.n.toLocaleString("en-US")}${esc(s.suffix)}</b><span>${esc(s.label)}</span><small>${esc(s.note)}</small></li>`).join("");
+  `<li><b data-n="${s.n}" data-dec="${s.dec || 0}" data-suf="${esc(s.suffix)}">${s.dec ? s.n.toFixed(s.dec) : s.n.toLocaleString("en-US")}${esc(s.suffix)}</b><span>${esc(s.label)}</span><small>${s.noteHtml || esc(s.note)}</small></li>`).join("");
 (() => {
   const nums = $$("#stats b");
   const run = b => {
@@ -64,11 +64,11 @@ $("#exploreGrid").innerHTML = EXPLORE.map(([id, t, d], i) =>
   `<a href="#${id}" data-explore><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 
 /* ---------- ticker ---------- */
-const tick = orgs.map(o => `<span>${esc(o)}</span>`).join("");
+const tick = orgs.filter(k => orgInfo[k]).map(k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} title="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`).join("");
 $("#ticker").innerHTML = tick + tick;
 
 /* ---------- about ---------- */
-$("#aboutText").innerHTML = about.map(p => `<p>${esc(p)}</p>`).join("");
+$("#aboutText").innerHTML = about.map(p => `<p>${p}</p>`).join("");
 $("#facts").innerHTML = `<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 $("#iam").innerHTML = iam.map(c => `<article class="card rv"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></article>`).join("");
 $("#highlights").innerHTML = highlights.map(h =>
@@ -81,8 +81,8 @@ $("#timeline").innerHTML = experience.map(e => {
   return `<li class="tl rv" data-y0="${e.y0}" data-y1="${e.y1}">
     <div class="when">${esc(e.dates)}<br>${esc(e.type)}</div>
     <article class="card">
-      <h3>${esc(e.role)}</h3>
-      <p class="org">${esc(e.org)} · ${esc(e.place)}</p>
+      <div class="tl-head">${logoTile(orgInfo, e.logo, e.org)}<div><h3>${esc(e.role)}</h3>
+      <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)} · ${esc(e.place)}</p></div></div>
       <ul>${shown.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       ${rest.length ? `<details><summary>+${rest.length} more</summary><ul>${rest.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
       <div class="card-foot"><ul class="tags">${e.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul><a class="more" href="${storyUrl(e.story || expSlug(e))}" ${NEW}>Full page</a></div>
@@ -106,7 +106,8 @@ $("#timeline").innerHTML = experience.map(e => {
 
 /* ---------- education ---------- */
 $("#edu").innerHTML = education.map(e =>
-  `<article class="card rv"><span class="dates">${esc(e.dates)}</span><h3>${esc(e.school)}</h3><p class="org" style="margin:2px 0 0">${esc(e.degree)}</p><span class="grade">${esc(e.grade)}</span>
+  `<article class="card rv"><div class="tl-head">${logoTile(orgInfo, e.logo, e.school)}<div><span class="dates">${esc(e.dates)}</span><h3>${e.url ? `<a class="plain" href="${e.url}" ${NEW}>${esc(e.school)}</a>` : esc(e.school)}</h3></div></div><p class="org" style="margin:8px 0 0">${esc(e.degree)}</p><span class="grade">${esc(e.grade)}</span>
+  ${e.nums ? `<ul class="enums">${e.nums.map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join("")}</ul>` : ""}
   ${e.points.length ? `<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
   <div class="card-foot"><span></span><a class="more" href="${storyUrl(e.story || eduSlug(e))}" ${NEW}>Full page</a></div></article>`).join("");
 
@@ -169,7 +170,7 @@ $("#years").innerHTML = odommoYears.map(y =>
 
 /* ---------- research ---------- */
 $("#researchList").innerHTML = research.map(r =>
-  `<article class="card rs rv"><div><span class="kind">${esc(r.kind)}</span><div class="yr2">${esc(r.year)}</div></div><div><h3>${esc(r.title)}</h3><p class="venue">${esc(r.venue)}</p><p>${esc(r.text)}</p>${r.url ? `<p style="margin-top:8px"><a href="${r.url}" ${NEW}>Read the paper ↗</a></p>` : ""}</div></article>`).join("");
+  `<article class="card rs rv${r.ongoing ? " ongoing" : ""}"><div><span class="kind">${esc(r.kind)}</span><div class="yr2">${esc(r.year)}</div>${r.ongoing ? `<span class="pill">In progress</span>` : ""}</div><div><h3>${esc(r.title)}</h3>${r.bn ? `<p class="bn" lang="bn">${esc(r.bn)}</p>` : ""}<p class="venue">${esc(r.venue)}</p><p>${r.html || esc(r.text)}</p>${r.url ? `<p style="margin-top:10px"><a class="btn-link" href="${r.url}" ${NEW}>${esc(r.cta || "Read more")} ↗</a></p>` : ""}</div></article>`).join("");
 
 /* ---------- honours, admissions ---------- */
 $("#honorList").innerHTML = honors.map(h => {
@@ -177,17 +178,17 @@ $("#honorList").innerHTML = honors.map(h => {
   return `<li><span class="y">${esc(h.year)}</span><div>${h.slug ? `<a href="${storyUrl(h.slug)}" ${NEW}>${inner}</a>` : inner}</div></li>`;
 }).join("");
 $("#admissions").innerHTML = admissions.map(a =>
-  `<article class="card adm rv"><h4>${esc(a.c)}</h4><ul>${a.u.map(([u, d]) => `<li>${esc(u)}<span>${esc(d)}</span></li>`).join("")}</ul></article>`).join("");
+  `<article class="card adm rv"><h4><span class="flag" data-flag="${a.f}"></span>${esc(a.c)}</h4><ul>${a.u.map(([u, url, prog, sch]) => `<li><a href="${url}" ${NEW}>${esc(u)}</a><span>${esc(prog)}</span><em>${esc(sch)}</em></li>`).join("")}</ul></article>`).join("");
 
 /* ---------- certificates ---------- */
 $("#certs").innerHTML = certs.map((c, i) =>
   `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)} · ${esc(c.d)}</small></div></button>`).join("");
 $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert"); if (b) openLightbox(certs.map(c => ({ img: c.img, c: `${c.t}, ${c.by}, ${c.d}` })), +b.dataset.i); });
-$("#otherCerts").textContent = "Also: " + otherCerts.join(" · ");
+$("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
 /* ---------- volunteering, skills, languages ---------- */
 $("#volList").innerHTML = volunteering.map(v =>
-  `<article class="card rv"><h3>${esc(v.role)}</h3><p class="org">${esc(v.org)} · ${esc(v.dates)}</p><p>${esc(v.x)}</p>${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`).join("");
+  `<article class="card rv"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`).join("");
 $("#skillList").innerHTML = skills.map(s => `<article class="card rv"><h3>${esc(s.g)}</h3><ul class="tags">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
 $("#langs").innerHTML = languages.map(l => `<div class="card lang rv" style="--p:${l.p}%"><b>${esc(l.l)}</b><small>${esc(l.v)}</small><div class="bar"><i></i></div></div>`).join("");
 
@@ -213,7 +214,7 @@ function renderGallery(list) {
   };
 }
 renderGallery(gallery);
-fetch("img/g2/manifest.json").then(r => r.ok ? r.json() : []).then(extra => {
+Promise.all(["img/g2/manifest.json", "img/r5/gallery/manifest.json"].map(u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []))).then(([a, b]) => [...a, ...b]).then(extra => {
   if (!Array.isArray(extra) || !extra.length) return;
   const have = new Set(gallery.map(g => g.img));
   const order = Object.keys(CATS);
@@ -227,13 +228,18 @@ $("#bookBtn").href = profile.booking || `mailto:${profile.email}`;
 $("#mailText").textContent = profile.email;
 $("#mailBtn").href = `mailto:${profile.email}`;
 $("#copyBtn").onclick = () => navigator.clipboard?.writeText(profile.email).then(() => toast("Email address copied"), () => toast(profile.email));
-$("#footLinks").innerHTML = profile.links.map(l => `<li><a href="${l.url}" ${NEW}>${esc(l.label)}</a></li>`).join("");
+const ICONS = {
+  linkedin: '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>',
+  scholar: '<path fill="currentColor" d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27C17.79 11.26 15.13 9.5 12 9.5s-5.79 1.76-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>',
+  facebook: '<path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/>'
+};
+$("#footLinks").innerHTML = profile.links.map(l => `<li><a href="${l.url}" ${NEW}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[l.icon] || ""}</svg>${esc(l.label)}</a></li>`).join("");
 $("#cvBtn").href = profile.cv;
 $("#printBtn").onclick = () => window.print();
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- nav, back-to-top / back-to-explore ---------- */
-initTheme(); initLightbox(); initReveal();
+initTheme(); initLightbox(); initReveal(); applyLogos(orgInfo);
 const menu = $("#menuBtn"), links = $("#links");
 menu.onclick = () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); };
 $$("#links a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); }));

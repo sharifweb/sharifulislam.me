@@ -9,10 +9,9 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   email: "shariful.reply@gmail.com",
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/sharif-link" },
-    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=Bl_d9EEAAAAJ" },
-    { label: "Facebook", url: "https://www.facebook.com/name.sharif" },
-    { label: "Odommo '19", url: "https://www.facebook.com/odommo.19" }
+    { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/sharif-link" },
+    { label: "Google Scholar", icon: "scholar", url: "https://scholar.google.com/citations?user=Bl_d9EEAAAAJ" },
+    { label: "Facebook", icon: "facebook", url: "https://www.facebook.com/name.sharif" }
   ],
   // Typed one after another in the hero
   roles: [
@@ -31,8 +30,8 @@ export const profile = {
 };
 
 export const stats = [
-  { n: 4, suffix: "+", label: "Years in sales & operations", note: "10 Minute School, Beige, FredoCloud" },
-  { n: 1000, suffix: "+", label: "Hours of community service", note: "volunteering since 2018 (estimate)" },
+  { n: 4, suffix: "+", label: "Years in sales & operations", note: "10 Minute School, Beige Corporation, FredoCloud", noteHtml: '<a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a>' },
+  { n: 1000, suffix: "+", label: "Hours of community service", note: "volunteering since 2018" },
   { n: 8, suffix: "", label: "Years leading Odommo '19", note: "co-founded October 2018" },
   { n: 14, suffix: "", label: "Countries visited", note: "USA, Sweden, Hungary, Poland, Egypt & more" },
   { n: 12, suffix: "+", label: "International programmes", note: "6 in person, the rest virtual" },
@@ -40,23 +39,23 @@ export const stats = [
 ];
 
 export const about = [
-  "I am a Lecturer in the Department of Information Technology & Management (ITM) at Daffodil International University, where I completed my BSc in ITM with a CGPA of 3.91 out of 4.00 in 2026, on an 85% merit tuition waiver. I teach Software Requirements Analysis and Design, Principles of Marketing, Entrepreneurship in IT, and Database Management Systems.",
-  "My work sits where operations, technology and people meet. For almost two years I worked remotely with Beige Corporation, a US-based video production company in Los Angeles, moving from Sales Representative to Assistant Sales Manager and Operations Manager. I wrote sales and operations SOPs, built a lead-routing automation, ran recruitment pipelines and owned accounts receivable and reconciliation. I also advise FredoCloud as an Operations Consultant. Before that I spent over two years with 10 Minute School, Bangladesh's largest EdTech platform, coordinating an affiliate base of 5,500+.",
-  "Outside the classroom I work on climate and youth policy. I was Head of Delegation for Bangladesh at the COP30 Simulation in Cairo (The British University in Egypt with UNDP Egypt, October 2025, fully funded), where my policy paper on green-jobs education ranked among the top 10 and was published on BUE Scholar. In 2026 I was selected again for the COP31 Simulation and completed the ASEF Young Leaders Summit capacity training.",
-  "In 2018, as a class 10 student in Gafargaon, Mymensingh, I co-founded Odommo '19 Youth Foundation with two classmates. Today it has 300+ volunteers across 7 districts, and in 2026 its Zero Plastic Movement was a Global Runner-Up of the Iris Prize. I chair its executive committee.",
-  "I studied as an Erasmus+ exchange student at Mälardalen University in Sweden (2024) and joined a fully funded U.S. Department of State summer programme at UMBC in the USA (2023)."
+  `I am a Lecturer in the <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Department of Information Technology &amp; Management (ITM)</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>, where I completed my BSc in ITM with a CGPA of 3.91 out of 4.00 in 2026, on an 85% merit tuition waiver. I teach Software Requirements Analysis and Design, Principles of Marketing, Entrepreneurship in IT, and Database Management Systems.`,
+  `My work sits where operations, technology and people meet. For almost two years I worked remotely with <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, a US-based video production company in Los Angeles, moving from Sales Representative to Assistant Sales Manager and then running operations. I wrote sales and operations SOPs, built a lead-routing automation, ran recruitment pipelines and owned accounts receivable and reconciliation. I also advise <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a> as an Operations Consultant. Before that I spent over two years with <a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, Bangladesh's largest EdTech platform, coordinating an affiliate base of 5,500+.`,
+  `Outside the classroom I work on climate and youth policy. I was Head of Delegation for Bangladesh at the COP30 Simulation in Cairo (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a> with <a href="https://www.undp.org/egypt" target="_blank" rel="noopener">UNDP Egypt</a>, October 2025, fully funded), where <a href="https://buescholar.bue.edu.eg/cop30/28" target="_blank" rel="noopener">my policy paper on green-jobs education</a> ranked among the top 10 and was published on BUE Scholar. In 2026 I was selected again for the <a href="https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action" target="_blank" rel="noopener">COP31 Simulation</a> and completed the <a href="https://asef.org/" target="_blank" rel="noopener">ASEF Young Leaders Summit</a> capacity training.`,
+  `In 2018, as a class 10 student in Gafargaon, Mymensingh, I co-founded <a href="https://www.facebook.com/odommo.19" target="_blank" rel="noopener">Odommo &#39;19 Youth Foundation</a> with two classmates. Today it has 300+ volunteers across 7 districts, and in 2026 its Zero Plastic Movement was a Global Runner-Up of the Iris Prize. I chair its executive committee.`,
+  `I studied as an <a href="https://erasmus-plus.ec.europa.eu/" target="_blank" rel="noopener">Erasmus+</a> exchange student at <a href="https://www.mdu.se/en" target="_blank" rel="noopener">Mälardalen University</a> in Sweden (2024) and joined a fully funded <a href="https://www.state.gov/" target="_blank" rel="noopener">U.S. Department of State</a> summer programme at <a href="https://umbc.edu/" target="_blank" rel="noopener">UMBC</a> in the USA (2023), run with the <a href="https://geistfoundation.org/umbc-exchange-program/" target="_blank" rel="noopener">GEIST Foundation</a>.`
 ];
 
 export const facts = [
   ["Based in", "Dhaka, Bangladesh"],
-  ["Now", "Lecturer, ITM, Daffodil International University (since Sep 2026)"],
+  ["Now", "Lecturer, Department of Information Technology & Management, Daffodil International University"],
   ["Degree", "BSc in Information Technology & Management, CGPA 3.91/4.00"],
   ["Focus", "IT, operations and business management; climate and youth policy"]
 ];
 
 // "I am a ..." cards
 export const iam = [
-  { t: "Teacher", x: "Lecturer at DIU since Sep 2026, teaching four ITM courses. TEFL certified, and earlier a student mentor in the ITM Academic Mentorship Program." },
+  { t: "Teacher", x: "Lecturer at DIU since Sep 2026, teaching four ITM courses. TEFL certified (120 hours, Distinction), and earlier a student mentor in the ITM Academic Mentorship Program." },
   { t: "Researcher", x: "A published COP30 policy paper, a COP31 policy paper, a BSc thesis on rooftop solar net metering, and an ongoing study on used cooking oil in Dhaka." },
   { t: "Writer & author", x: "Co-author of the Bangla book Student with Excellency. I have written blogs, press releases and articles since my school days." },
   { t: "Operations professional", x: "4+ years in sales and operations: SOPs, automation, recruiting, accounts receivable and team leadership for teams in the USA and Bangladesh." },
@@ -65,17 +64,17 @@ export const iam = [
 ];
 
 export const highlights = [
-  { slug: "cop30", img: "img/cop30-podium.jpg", tag: "Climate policy", title: "Head of Delegation, Bangladesh, COP30 Simulation", text: "One of 130 delegates from 47 countries, chosen from 2,300+ applicants. My green-jobs education paper ranked in the top 10. Cairo, Oct 2025." },
-  { slug: "erasmus-sweden", img: "img/mdu-international-week.jpg", tag: "Erasmus+", title: "Erasmus+ exchange semester, Mälardalen University", text: "Fully funded KA171 credit mobility in Västerås, Sweden: 30 ECTS, all credits transferred to my DIU degree. Jan to Jun 2024." },
-  { slug: "iris", img: "img/od-tea-stall.jpg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
-  { slug: "umbc", img: "img/umbc-flag.jpg", tag: "Exchange", title: "U.S. Department of State exchange, UMBC", text: "One of a 10-member team from Bangladesh, fully funded. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
+  { slug: "cop30", img: "img/r5/covers/hod.jpg", tag: "Climate policy", title: "Head of Delegation, Bangladesh, COP30 Simulation", text: "One of 130 delegates from 47 countries, chosen from 2,300+ applicants. My green-jobs education paper ranked in the top 10. Cairo, Oct 2025." },
+  { slug: "erasmus-sweden", img: "img/r5/covers/erasmus.jpg", tag: "Erasmus+", title: "Erasmus+ exchange semester, Mälardalen University", text: "Fully funded KA171 credit mobility in Västerås, Sweden: 30 ECTS, all credits transferred to my DIU degree. Jan to Jun 2024." },
+  { slug: "iris", img: "img/iris/street-drama.jpg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
+  { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "U.S. Department of State exchange, UMBC", text: "One of a 10-member team from Bangladesh, fully funded. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
   { slug: "asef", img: "img/asef-netrokona-1.jpg", tag: "ASEF", title: "ASEF Young Leaders Summit 2026", text: "Selected as 1 of 100 from 3,600+ applicants. Then led a funded leadership workshop for 26 young people, 17 of them Indigenous, in Netrokona." },
-  { slug: "lecturer", img: "img/g-speak-diu-seminar.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
+  { slug: "lecturer", img: "img/r5/covers/lecturer.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
 ];
 
 // y0/y1: years the role covers (for the year filter)
 export const experience = [
-  { role: "Lecturer", org: "Daffodil International University", place: "Dhaka, on-site", dates: "Sep 2026 – Present", y0: 2026, y1: 2026, type: "Full-time", story: "lecturer",
+  { role: "Lecturer", org: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/department/itm", place: "Dhaka, on-site", dates: "Sep 2026 – Present", y0: 2026, y1: 2026, type: "Full-time", story: "lecturer",
     points: [
       "Lecturer in the Department of Information Technology & Management, Faculty of Science and Information Technology",
       "Teaching 4 courses in Fall 2026: Software Requirements Analysis and Design, Principles of Marketing, Entrepreneurship in IT, and Database Management Systems",
@@ -83,7 +82,7 @@ export const experience = [
       "Wrote the plan and script for the department's promotional video; supported orientation and semester kick-off for new students",
       "Before joining the faculty, co-designed and ran the ITM Academic Mentorship Program as a student mentor (Spring 2026)"
     ], tags: ["Teaching", "Curriculum", "DBMS", "Marketing", "Entrepreneurship"] },
-  { role: "Operations Consultant", org: "FredoCloud", place: "Remote", dates: "Apr 2026 – Present", y0: 2026, y1: 2026, type: "Contract",
+  { role: "Operations Consultant", org: "FredoCloud", logo: "fredocloud", url: "https://fredocloud.com/", place: "Remote", dates: "Apr 2026 – Present", y0: 2026, y1: 2026, type: "Contract",
     points: [
       "Run day-to-day operations and business development for a remote technology services company",
       "Built the company task board in Asana and set up team workflows",
@@ -91,22 +90,16 @@ export const experience = [
       "Led weekly marketing meetings for a client account and supported sales pipelines",
       "Screened 1,000+ applicants for a full-stack developer role"
     ], tags: ["Operations", "Business Development", "Asana", "Recruiting"] },
-  { role: "Operations & Accounts Associate", org: "Beige Corporation", place: "Los Angeles, USA (remote)", dates: "May 2026 – Sep 2026", y0: 2026, y1: 2026, type: "Full-time",
+  { role: "Operations Associate", org: "Beige Corporation", logo: "beige", url: "https://beige.app/", place: "Los Angeles, USA (remote)", dates: "Dec 2025 – Sep 2026", y0: 2025, y1: 2026, type: "Full-time", story: "beige",
     points: [
       "Ran operations and accounts for a US-based on-demand video production company, working US hours remotely",
-      "Managed accounts receivable, crew-partner payments and client payment verification",
-      "Reconciled 2 years of revenue (2025 to 2026) against bank, Zelle and Cash App records",
-      "Calculated monthly sales commissions and handled staff leave requests",
-      "Hired and onboarded new sales representatives; coordinated 5 functions (sales, client success, production, HR and accounting) through Asana and monday.com"
-    ], tags: ["Accounts Receivable", "Reconciliation", "Recruiting", "monday.com"] },
-  { role: "Operations Manager", org: "Beige Corporation", place: "Los Angeles, USA (remote)", dates: "Dec 2025 – Feb 2026", y0: 2025, y1: 2026, type: "Full-time",
-    points: [
-      "Supervised 5 functions: sales, production, marketing, accounting and HR; responsible for overall operations management",
-      "Worked closely with the CEO and COO on priorities, staffing and cash flow",
+      "Coordinated 5 functions (sales, production, marketing, accounting and HR) and worked closely with the CEO and COO",
       "Owned accounts receivable, invoicing and crew-partner payments; point person for accounts payable",
-      "Reported outstanding receivables to the CEO and led software cost reviews"
-    ], tags: ["Operations Management", "Team Leadership", "Invoicing", "Cost Review"] },
-  { role: "Assistant Sales Manager", org: "Beige Corporation", place: "Los Angeles, USA (remote)", dates: "Mar 2025 – Nov 2025", y0: 2025, y1: 2025, type: "Full-time",
+      "Reconciled 2 years of revenue (2025 to 2026) against bank, Zelle and Cash App records",
+      "Calculated monthly sales commissions; hired and onboarded new sales representatives",
+      "Led software cost reviews and reported outstanding receivables to the CEO"
+    ], tags: ["Operations Management", "Accounts Receivable", "Reconciliation", "Team Leadership"] },
+  { role: "Assistant Sales Manager", org: "Beige Corporation", logo: "beige", url: "https://beige.app/", place: "Los Angeles, USA (remote)", dates: "Mar 2025 – Nov 2025", y0: 2025, y1: 2025, type: "Full-time", story: "beige",
     points: [
       "Wrote 9 SOPs, including sales onboarding, objection handling, lead ownership and the sales-to-client-success handoff",
       "Built a CRM and Slack-to-Thumbtack lead-routing automation that saved about 10 hours a month of manual assignment",
@@ -114,13 +107,7 @@ export const experience = [
       "Served as the escalation point for active client projects",
       "This work formed my DIU industrial placement (Sales & Operations), graded A+"
     ], tags: ["SOPs", "Automation", "HubSpot", "Team Leadership"] },
-  { role: "Sales Representative", org: "Beige Corporation", place: "Los Angeles, USA (remote)", dates: "Oct 2024 – Feb 2025", y0: 2024, y1: 2025, type: "Full-time",
-    points: [
-      "Qualified inbound enquiries and moved deals from quote and contract to onboarding",
-      "Averaged about USD 15K a month in closed contract value",
-      "Managed client billing, reminders and queries in HoneyBook and Invoice Simple"
-    ], tags: ["Inbound Sales", "CRM", "Billing"] },
-  { role: "Co-Founder; Chairman of the Executive Committee", org: "Odommo '19 Youth Foundation", place: "Gafargaon, Mymensingh", dates: "Oct 2018 – Present", y0: 2018, y1: 2026, type: "Non-profit leadership",
+  { role: "Co-Founder; Chairman of the Executive Committee", org: "Odommo '19 Youth Foundation", logo: "odommo", url: "https://www.facebook.com/odommo.19", place: "Gafargaon, Mymensingh", dates: "Oct 2018 – Present", y0: 2018, y1: 2026, type: "Non-profit leadership", story: "odommo",
     points: [
       "Co-founded Odommo '19 in October 2018 with two classmates while in class 10; registered with the Department of Youth Development (Reg. mym-147/Gafar-006)",
       "Chair the executive committee since Jun 2024, after earlier terms as Chairman in 2019 to 2020 and 2021 to 2023",
@@ -128,60 +115,58 @@ export const experience = [
       "Kept the first accounts (BDT 42,430 raised and BDT 25,864 spent, Oct 2018 to Feb 2019), opened the bank account and wrote the first press releases",
       "In this term the Zero Plastic Movement: City to River became Global Runner-Up of the Iris Prize 2026 (STEM Prize), from 1,301 applications",
       "Facilitated youth-led Action for Climate Empowerment training for 30 young people, Gazipur (Feb 2025)"
-    ], tags: ["Governance", "Partnerships", "Climate Action", "Fundraising"],
-    links: [["Odommo '19 on Facebook", "https://www.facebook.com/odommo.19"]] },
-  { role: "Project Executive, Sales (Affiliation)", org: "10 Minute School", place: "Dhaka, hybrid", dates: "Sep 2023 – Dec 2023", y0: 2023, y1: 2023, type: "Full-time",
+    ], tags: ["Governance", "Partnerships", "Climate Action", "Fundraising"] },
+  { role: "Project Executive, Sales (Affiliation)", org: "10 Minute School", logo: "tenms", url: "https://10minuteschool.com/", place: "Dhaka, hybrid", dates: "Sep 2023 – Dec 2023", y0: 2023, y1: 2023, type: "Full-time", story: "tenms",
     points: [
       "Oversaw an affiliate base of 5,500+ across Messenger, the affiliate page inbox, grievance forms and dashboard live chat",
       "Wrote the 2024 Affiliate Acquisition go-to-market plan, targeting 2,500 new affiliates (1,300 inbound, 1,200 outbound)",
       "Created 3 pitch decks and wrote 18 outreach email templates",
       "Ran the monthly Top 20 affiliate rankings and the October 2023 Top 20 meetup"
-    ], tags: ["Go-to-market", "Affiliate Programs", "Sales Ops"],
-    links: [["10 Minute School", "https://10minuteschool.com/"]] },
-  { role: "Affiliate Coordinator & Sales Advisor", org: "10 Minute School", place: "Dhaka, hybrid", dates: "Jun 2022 – Aug 2023", y0: 2022, y1: 2023, type: "Full-time",
+    ], tags: ["Go-to-market", "Affiliate Programs", "Sales Ops"] },
+  { role: "Affiliate Coordinator & Sales Advisor", org: "10 Minute School", logo: "tenms", url: "https://10minuteschool.com/", place: "Dhaka, hybrid", dates: "Jun 2022 – Aug 2023", y0: 2022, y1: 2023, type: "Full-time", story: "tenms",
     points: [
       "Led the Affiliate Acquisition Project from Nov 2022: screened about 197 applicants and hired a team of 21",
       "Set daily KPIs, payroll and evaluation for the acquisition team; built the grievance form and central tracking sheet",
       "Automated 559 Sales Target Challenge certificates and produced 314 payment receipt PDFs",
       "Recorded 6 Loom tutorials and coached new Sales Advisors; ran the 10.10, 11.11 and First Sale Webinar campaigns",
       "Organised affiliate meetups and award events; sat on the interview panel for new team members"
-    ], tags: ["Stakeholder Management", "KPIs", "Automation", "Training"],
-    links: [["10 Minute School", "https://10minuteschool.com/"]] }
+    ], tags: ["Stakeholder Management", "KPIs", "Automation", "Training"] }
 ];
 
 export const education = [
-  { school: "Daffodil International University", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00 · 85% merit tuition waiver",
+  { school: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00 · 85% merit tuition waiver", story: "diu",
+    nums: [["47", "courses"], ["136", "DIU credits"], ["36", "A+ grades"], ["300+", "tests, exams and presentations"]],
     points: [
-      "Industrial placement (A+): Sales & Operations at Beige Corporation",
-      "Selected courses: Production and Operation Management, Project Management, Principles of Management, Research Methodology, Management Information System, Principles of Marketing, Entrepreneurship in IT, Database Management System",
+      "Major courses: Production and Operation Management, Project Management, Management Information System, Research Methodology, Human Resource Management, Business and Web Analytics, Principles of Marketing, Entrepreneurship in IT, Database Management System, and more",
+      "Four years of working alongside my studies, with 8+ international accomplishments along the way",
       "Co-founded the ITM Academic Mentorship Program (Spring 2026); Hult Prize DIU 2023 finalist; Case Study Competition 2025 Champion"
-    ], links: [["Daffodil International University", "https://daffodilvarsity.edu.bd/"]] },
-  { school: "Mälardalen University, Sweden", degree: "Erasmus+ KA171 exchange semester", dates: "Jan 2024 – Jun 2024", grade: "30 ECTS · fully funded", story: "erasmus-sweden",
+    ] },
+  { school: "Mälardalen University, Sweden", logo: "mdu", url: "https://www.mdu.se/en", degree: "Erasmus+ KA171 exchange semester", dates: "Jan 2024 – Jun 2024", grade: "30 ECTS · fully funded", story: "erasmus-sweden",
     points: [
       "Artificial Intelligence 2; Smart Digital Platforms: Cloud Computing, Security and Big Data; The Internationalisation Process of Companies; Swedish for Foreign Students, level 1",
       "Volunteer company host at Högvarv VT24, the student union career fair (Fortifikationsverket, Swecon, Nordea)"
     ] },
-  { school: "University of Maryland, Baltimore County, USA", degree: "Summer Intensive English & Cultural Immersion Program", dates: "Jul 2023 – Aug 2023", grade: "Fully funded, U.S. Department of State", story: "umbc",
+  { school: "University of Maryland, Baltimore County, USA", logo: "umbc", url: "https://umbc.edu/", degree: "Summer Intensive English & Cultural Immersion Program", dates: "Jul 2023 – Aug 2023", grade: "Fully funded, U.S. Department of State", story: "umbc",
     points: [
       "One of a 10-member team selected through the U.S. Embassy Dhaka; programme run with the GEIST Foundation",
       "Intensive English (ELCA 399), American studies, leadership and cultural activities; Certificate of Completion, Aug 2023"
     ] },
-  { school: "Ural State University of Economics, Russia", degree: "Virtual academic mobility", dates: "Oct 2023 – Dec 2023", grade: "Full scholarship",
+  { school: "Ural State University of Economics, Russia", logo: "usue", url: "https://www.usue.ru/", degree: "Virtual academic mobility", dates: "Oct 2023 – Dec 2023", grade: "Full scholarship", story: "usue",
     points: ["Intercultural Communications, grade 5 (Excellent); cross-cultural communication and international project management"] },
-  { school: "Universiti Tun Hussein Onn Malaysia", degree: "Virtual credit mobility, Entrepreneurship", dates: "Mar 2023 – Jul 2023", grade: "Full scholarship",
-    points: ["Team project Docu_Helper, a document-services business plan"] },
-  { school: "Shahid Syed Nazrul Islam College, Mymensingh", degree: "Higher Secondary Certificate, Science", dates: "2019 – 2021", grade: "GPA 5.00 / 5.00", points: ["Debating Club and English Club member"] },
-  { school: "Gafargaon Islamia Govt. High School", degree: "Secondary School Certificate, Science", dates: "2014 – 2019", grade: "GPA 5.00 / 5.00",
+  { school: "Universiti Tun Hussein Onn Malaysia", logo: "uthm", url: "https://www.uthm.edu.my/", degree: "Virtual credit mobility, Entrepreneurship", dates: "Mar 2023 – Jul 2023", grade: "Full scholarship", story: "uthm",
+    points: ["Entrepreneurship course, 2 credits; team project Docu_Helper, a document-services business plan"] },
+  { school: "Shahid Syed Nazrul Islam College, Mymensingh", degree: "Higher Secondary Certificate, Science", dates: "2019 – 2021", grade: "GPA 5.00 / 5.00", story: "college", points: ["Debating Club and English Club member; organiser of Rag Day 2021 for the science group"] },
+  { school: "Gafargaon Islamia Govt. High School", degree: "Secondary School Certificate, Science", dates: "2014 – 2019", grade: "GPA 5.00 / 5.00", story: "school",
     points: ["Co-founded Odommo '19 here in class 10", "Organised an Hour of Code session with the headmaster's permission for students of class 1 to 10 (Dec 2018)", "JSC Government Scholarship (Talent Pool) 2016, 10th position in Gafargaon Upazila"] }
 ];
 
 export const journeys = [
   { slug: "cop30", country: "Egypt", city: "Cairo", year: "Oct 2025", img: "img/cop30-bd-flag.jpg", title: "COP30 Simulation, Head of Delegation for Bangladesh", host: "The British University in Egypt with UNDP Egypt", text: "Led the Bangladesh delegation in the LDC bloc, presented my policy paper and negotiated in simulated sessions. Fully funded." },
-  { slug: "hungary", country: "Hungary", city: "Hollókő", year: "May – Jun 2024", img: "img/hungary-collage.jpg", title: "Sustainable Mindset, Erasmus+ training course", host: "Erasmus+ (Youthpass)", text: "Ten days of non-formal learning on sustainability, circular living and facilitation with youth workers from across Europe." },
+  { slug: "hungary", country: "Hungary", city: "Hollókő", year: "May – Jun 2024", img: "img/r5/covers/hungary.jpg", title: "Sustainable Mindset, Erasmus+ training course", host: "Erasmus+ (Youthpass)", text: "Ten days of non-formal learning on sustainability, circular living and facilitation with youth workers from across Europe." },
   { slug: "efyl-warsaw", country: "Poland", city: "Warsaw", year: "Apr 2024", img: "img/warsaw-team.jpg", title: "European Forum of Young Leaders", host: "FRSE, Polish National Agency for Erasmus+", text: "Selected from 558 applications, fully funded. Our team presented 'Different cultures, same roots' in the Dialogue Zone." },
   { slug: "asecu-kielce", country: "Poland", city: "Kielce", year: "Mar 2024", img: "img/asecu-collage.jpg", title: "2nd ASECU Youth Winter School", host: "Jan Kochanowski University & Nicolaus Copernicus Academy", text: "A week on cross-national cooperation in the Three Seas region, with a group project and a stage presentation." },
-  { slug: "erasmus-sweden", country: "Sweden", city: "Västerås", year: "Jan – Jun 2024", img: "img/sweden-odommo-flag.jpg", title: "Erasmus+ exchange semester, Mälardalen University", host: "European Commission (Erasmus+ KA171)", text: "30 ECTS in AI, cloud platforms, international business and Swedish, plus campus volunteering at the career fair." },
-  { slug: "umbc", country: "USA", city: "Baltimore, Maryland", year: "Jul – Aug 2023", img: "img/umbc-summer.jpg", title: "UMBC summer exchange (GEIST)", host: "U.S. Department of State, U.S. Embassy Dhaka", text: "Intensive English, American studies and leadership; visits to NASA Goddard and Washington, D.C." }
+  { slug: "erasmus-sweden", country: "Sweden", city: "Västerås", year: "Jan – Jun 2024", img: "img/r5/covers/erasmus.jpg", title: "Erasmus+ exchange semester, Mälardalen University", host: "European Commission (Erasmus+ KA171)", text: "30 ECTS in AI, cloud platforms, international business and Swedish, plus campus volunteering at the career fair." },
+  { slug: "umbc", country: "USA", city: "Baltimore, Maryland", year: "Jul – Aug 2023", img: "img/r5/covers/umbc.jpg", title: "UMBC summer exchange (GEIST)", host: "U.S. Department of State, U.S. Embassy Dhaka", text: "Intensive English, American studies and leadership; visits to NASA Goddard and Washington, D.C." }
 ];
 
 export const virtualPrograms = [
@@ -189,7 +174,6 @@ export const virtualPrograms = [
   "ASEF Young Leaders Summit capacity training (2026)",
   "COP30 Simulation capacity-building programme, online phase (2025)",
   "Aspire Leaders Program, Cohort 5 (2025)",
-  "Asia University, Taiwan (2023)",
   "Ural State University of Economics, Russia (2023)",
   "Universiti Tun Hussein Onn Malaysia, credit mobility (2023)"
 ];
@@ -197,15 +181,15 @@ export const virtualPrograms = [
 // Countries on the map. note: shown when a country is clicked; slug opens a detail page.
 const TOUR = "Visited during my Erasmus+ semester in Sweden, 2024.";
 export const countries = [
-  { n: "Bangladesh", note: "Home. Dhaka and Gafargaon, Mymensingh." },
+  { n: "Bangladesh", note: "Home." },
   { n: "USA", note: "UMBC summer exchange, Baltimore, Jul to Aug 2023, with visits to Washington, D.C. and NASA Goddard.", slug: "umbc" },
   { n: "Sweden", note: "Erasmus+ exchange semester at Mälardalen University, Västerås, Jan to Jun 2024.", slug: "erasmus-sweden" },
-  { n: "Poland", note: "2nd ASECU Youth Winter School, Kielce (Mar 2024) and European Forum of Young Leaders, Warsaw (Apr 2024).", slug: "efyl-warsaw" },
+  { n: "Poland", note: "2nd ASECU Youth Winter School, Kielce (Mar 2024) and European Forum of Young Leaders, Warsaw (Apr 2024).", slug: "asecu-kielce" },
   { n: "Hungary", note: "Sustainable Mindset, Erasmus+ training course, Hollókő, May to Jun 2024.", slug: "hungary" },
   { n: "Egypt", note: "COP30 Simulation, Head of Delegation for Bangladesh, Cairo, Oct 2025.", slug: "cop30" },
-  { n: "France", note: TOUR }, { n: "Germany", note: TOUR }, { n: "Austria", note: TOUR },
-  { n: "Switzerland", note: TOUR }, { n: "Netherlands", note: TOUR }, { n: "Luxembourg", note: TOUR },
-  { n: "Denmark", note: TOUR }, { n: "Belgium", note: TOUR }
+  { n: "France", note: TOUR, slug: "travel-france" }, { n: "Germany", note: TOUR, slug: "travel-germany" }, { n: "Austria", note: TOUR, slug: "travel-austria" },
+  { n: "Switzerland", note: TOUR, slug: "travel-switzerland" }, { n: "Netherlands", note: TOUR, slug: "travel-netherlands" }, { n: "Luxembourg", note: TOUR, slug: "travel-luxembourg" },
+  { n: "Denmark", note: TOUR, slug: "travel-denmark" }, { n: "Belgium", note: TOUR, slug: "travel-belgium" }
 ];
 
 // Places for the travel map pins. c = country name above
@@ -228,21 +212,21 @@ export const places = [
 ];
 
 export const odommo = {
-  intro: "Odommo '19 (অদম্য '১৯) is a non-political youth non-profit I co-founded on 4 October 2018 in Gafargaon, Mymensingh, with two classmates, while we were in class 10. With no funding, we started with a winter blanket drive and a free blood-grouping campaign. It is registered with the Department of Youth Development (Reg. mym-147/Gafar-006) and is a National Youth Partner of ActionAid Bangladesh.",
+  intro: "Odommo '19 (অদম্য '১৯) is a non-political youth non-profit I co-founded on 4 October 2018 in Gafargaon, Mymensingh, with two classmates, while we were in class 10. With no funding, we started with a winter blanket drive and a free blood-grouping campaign. It is registered with the Department of Youth Development (Reg. mym-147/Gafar-006). Today Odommo '19 has 300+ volunteers in 7 districts and 30+ partner organisations, is a National Youth Partner of ActionAid Bangladesh, runs The Asia Foundation's PERI plastic-free city work in Mymensingh, and in 2026 its Zero Plastic Movement was named Global Runner-Up of the Iris Prize from 1,301 applications in 108 countries.",
   page: "https://www.facebook.com/odommo.19",
   stats: [
     { n: "300+", l: "volunteers" }, { n: "7", l: "districts" }, { n: "30+", l: "partner organisations" },
     { n: "170+", l: "documented activities since 2018" }, { n: "5,000+", l: "books exchanged, 2024–25" },
-    { n: "2,000+", l: "female students reached by the Pad Bank" }, { n: "BDT 108,842", l: "raised for 2022 flood relief" },
+    { n: "2,000+", l: "female students reached by the Pad Bank" }, { n: "3rd", l: "Oitijjhya Book Influencer Award 2025" },
     { n: "1 of 1,301", l: "Iris Prize 2026 Global Runner-Up" }
   ],
   programmes: [
-    { t: "Zero Plastic Movement: City to River", d: "Folk songs, street drama, a model plastic-free tea stall and the Planet vs Plastic exhibition turn climate science into local action. Iris Prize 2026 Global Runner-Up.", img: "img/od-tea-stall.jpg" },
+    { t: "Zero Plastic Movement: City to River", d: "Folk songs, street drama, model plastic-free tea stalls and the Planet vs Plastic exhibition, under The Asia Foundation's PERI programme. Iris Prize 2026 Global Runner-Up.", img: "img/iris/street-drama.jpg" },
     { t: "Libraries and Boi Binimoy", d: "A permanent library, a mobile library van and book exchange festivals from Rangpur to Rajshahi. Oitijjhya Book Influencer Award 2025, 3rd place.", img: "img/od-mobile-library.jpg" },
     { t: "Pad Bank and menstrual health", d: "Awareness sessions and pad distribution for about 2,000 female students, reaching as far as Paomang School in Lama, Bandarban.", img: "img/od-menstrual-health.jpg" },
-    { t: "Global Climate Strikes", d: "Yearly climate strikes in Gafargaon and Mymensingh with youth-led partner organisations since 2019.", img: "img/od-climate-strike-2025.jpg" },
-    { t: "Ushnotar Chhoya winter relief", d: "Five seasons of winter clothes collection and distribution for families and street children.", img: "img/od-winter-clothes.jpg" },
-    { t: "Youth leadership training", d: "Training young leaders on plastic pollution and Action for Climate Empowerment.", img: "img/od-training.jpg" }
+    { t: "Global Climate Strikes", d: "Yearly climate strikes in Gafargaon and Mymensingh with youth-led partner organisations since 2019.", img: "img/iris/human-chain.jpg" },
+    { t: "Climate Awareness at the Grassroots", d: "A school climate-awareness programme launched in 2022, with sessions from Gafargaon to Jamalpur.", img: "img/iris/jamalpur.jpg" },
+    { t: "Youth leadership training", d: "Training young leaders on plastic pollution, policy dialogue and Action for Climate Empowerment.", img: "img/iris/training-dec2025.jpg" }
   ]
 };
 
@@ -252,7 +236,7 @@ export const odommoYears = [
   { y: "2019", img: "img/od-y2019-boishakh.jpg", c: "27 events in the first year; Pohela Boishakh procession and cycle rallies" },
   { y: "2020", img: "img/od/2020-10-08_post-338872266788_img-1.jpg", c: "COVID-19 food aid, Eid Salami and the Pad Project launch" },
   { y: "2021", img: "img/od/2021-slide3-food-aid.jpg", c: "Pad Bank, Project Swabolombi and the fourth executive committee" },
-  { y: "2022", img: "img/od-y2022-pathagar.jpg", c: "Odommo '19 Pathagar opens; BDT 108,842 raised for flood relief" },
+  { y: "2022", img: "img/od-y2022-pathagar.jpg", c: "Odommo '19 Pathagar opens; flood relief in Sylhet and Sunamganj" },
   { y: "2023", img: "img/od-library-van.jpg", c: "Mobile library van and book exchange festivals" },
   { y: "2024", img: "img/od-y2024-lcoy.jpg", c: "Renamed Odommo '19 Youth Foundation; LCOY Bangladesh partner" },
   { y: "2025", img: "img/od-y2025-run4climate.jpg", c: "Run4Climate, Jamalpur school sessions and Rangpur book festivals" },
@@ -260,12 +244,12 @@ export const odommoYears = [
 ];
 
 export const research = [
-  { kind: "Published paper", year: "2025", title: "A Global Mutirão in the Classroom: A National Curriculum Policy for Bangladesh to Build Youth Capacity for Green Jobs in Alignment with the SAA and ACE", venue: "BUE Scholar, The British University in Egypt (COP30 Simulation)", text: "Policy paper written during the COP30 Simulation capacity-building phase under the supervision of Dr. Doaa Ayoub (BUE). Ranked among the top 10 delegate papers and presented in Cairo.", url: "https://buescholar.bue.edu.eg/cop30/28" },
-  { kind: "Policy paper", year: "2026", title: "From Warning to Empowering: Leveraging Bangladesh's Cyclone Preparedness Programme to Deliver Action for Climate Empowerment", venue: "COP31 Simulation, online capacity-building phase · Theme: Youth, ACE & Capacity Building", text: "Prepared by Md. Shariful Islam under the supervision of Ms. Renad Awad (The British University in Egypt), Dr. Rasha Tawfiq (The British University in Egypt) and Dr. Ragaa Magdy (Ahram Canadian University). Submitted 31 Jul 2026." },
-  { kind: "BSc thesis", year: "2026", title: "Why Is 'Roof-to-Grid' Lagging Among Building Owners in Bangladesh? Policy Recommendations to Accelerate Net Metering System Adoption", venue: "Daffodil International University · Grade A+ · Supervisor: Dr. Ashikur Rahman", text: "Qualitative study with 30 building owners in 10 districts across 6 divisions, using Behavioral Reasoning Theory, Innovation Resistance Theory and Diffusion of Innovations. Found 6 barrier and 5 driver themes and proposed 6 lines of policy recommendations." },
-  { kind: "Ongoing research", year: "2026", title: "Used cooking oil from Dhaka's hotels: who sells it informally, and how to bring them into formal channels", venue: "Independent study, in progress", text: "Hotels in Dhaka store used and burnt cooking oil for one to two months and then sell it, through either formal collectors or informal buyers. This study identifies who sells informally and why, and what would motivate them to move to formal channels, so that the oil is recycled safely instead of being dumped and harming the environment." },
-  { kind: "Group mini-article", year: "2024", title: "Feasibility and Life-Cycle Assessment of Jute Bag Exports (Bangladesh to Sweden)", venue: "Mälardalen University, Erasmus+ exchange", text: "A group study of sustainable supply chains and the environmental impact of exporting Bangladeshi jute bags to Sweden as a plastic alternative." },
-  { kind: "Book (co-author)", year: "", title: "Student with Excellency (স্টুডেন্ট উইথ এক্সিলেন্সি)", venue: "Darikoma Prokashoni · co-author with Labbi Ahsan", text: "A Bangla guide for students on study habits and productivity, listed on Rokomari." }
+  { kind: "Published paper", year: "2025", title: "A Global Mutirão in the Classroom: A National Curriculum Policy for Bangladesh to Build Youth Capacity for Green Jobs in Alignment with the SAA and ACE", venue: "BUE Scholar, The British University in Egypt (COP30 Simulation)", html: 'Policy paper written during the COP30 Simulation capacity-building phase under the supervision of Dr. Doaa Ayoub (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a>). Ranked among the top 10 delegate papers and presented in Cairo.', url: "https://buescholar.bue.edu.eg/cop30/28", cta: "Read the paper" },
+  { kind: "Policy paper", year: "2026", title: "From Warning to Empowering: Leveraging Bangladesh's Cyclone Preparedness Programme to Deliver Action for Climate Empowerment", venue: "COP31 Simulation, online capacity-building phase · Theme: Youth, ACE & Capacity Building", html: 'Prepared under the supervision of Ms. Renad Awad and Dr. Rasha Tawfiq (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a>) and Dr. Ragaa Magdy (<a href="https://www.acu.edu.eg/" target="_blank" rel="noopener">Ahram Canadian University</a>). Submitted 31 Jul 2026.', url: "https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action", cta: "About the COP31 Simulation" },
+  { kind: "BSc thesis", year: "2026", title: "Why Is 'Roof-to-Grid' Lagging Among Building Owners in Bangladesh? Policy Recommendations to Accelerate Net Metering System Adoption", venue: "Daffodil International University · Grade A+", html: 'Supervisor: <a href="https://faculty.daffodilvarsity.edu.bd/profile/itm/ashikur.html" target="_blank" rel="noopener">Dr. Ashikur Rahman</a>. Qualitative study with 30 building owners in 10 districts across 6 divisions, using Behavioral Reasoning Theory, Innovation Resistance Theory and Diffusion of Innovations. Found 6 barrier and 5 driver themes and proposed 6 lines of policy recommendations.' },
+  { kind: "Ongoing research", ongoing: true, year: "2026", title: "Used cooking oil from Dhaka's hotels: who sells it informally, and how to bring them into formal channels", venue: "In progress", html: 'Supervisor: <a href="https://faculty.daffodilvarsity.edu.bd/profile/itm/ashikur.html" target="_blank" rel="noopener">Dr. Ashikur Rahman</a>. Hotels in Dhaka store used and burnt cooking oil for one to two months and then sell it, through either formal collectors or informal buyers. This study identifies who sells informally and why, and what would motivate them to move to formal channels, so that the oil is recycled safely instead of being dumped and harming the environment.' },
+  { kind: "Group mini-article", year: "2024", title: "Feasibility and Life-Cycle Assessment of Jute Bag Exports (Bangladesh to Sweden)", venue: "Mälardalen University, Erasmus+ exchange", html: "A group study of sustainable supply chains and the environmental impact of exporting Bangladeshi jute bags to Sweden as a plastic alternative.", url: "https://docs.google.com/document/d/1xmcyQLdMI_8uvBsAKYYbzhfGsioSUACTZzpEB0ijiSk/view", cta: "Read the article" },
+  { kind: "Book (co-author)", year: "2022", title: "Student with Excellency", bn: "স্টুডেন্ট উইথ এক্সিলেন্সি", venue: "Darikoma Prokashoni (দাঁড়িকমা প্রকাশনী)", html: "A Bangla guide for students on study habits and productivity, first released at the Amar Ekushey Boi Mela 2022.", url: "https://www.rokomari.com/book/224516", cta: "Order on Rokomari" }
 ];
 
 export const honors = [
@@ -286,27 +270,34 @@ export const honors = [
   { year: "2020", title: "11th place, Bangladesh Olympiad in Informatics, national round", by: "BdOI Committee", note: "" },
   { year: "2020", title: "National 1st place, Qirat, Bangladesh Scouts Rover Talent Hunt", by: "Bangladesh Scouts", note: "Also 1st in essay, Mymensingh district" },
   { year: "2019", title: "Volunteer of the Year 2019", by: "Amar Ma Foundation", note: "Out of 3,000 volunteers" },
-  { year: "2019", title: "National Children's Award Competition: divisional champion, Qirat", by: "Bangladesh Shishu Academy", note: "Competed again in 2020" },
+  { year: "2018–19", title: "National Children's Award Competition: Divisional Winner and national-level participant, Qirat", by: "Bangladesh Shishu Academy", note: "In both 2018 and 2019" },
   { year: "2019", title: "DobriMir Welfare Fellowship", by: "DobriMir, Moscow", note: "Selected for intelligence, creativity and social activities" },
   { year: "2016", title: "JSC Government Scholarship (Talent Pool), 10th position in Gafargaon Upazila", by: "Education Board, Dhaka", note: "" }
 ];
 
-// Undergraduate admissions that came with a scholarship (no values shown)
+// Undergraduate admissions that came with a scholarship. f = flag code; [university, url, programme, scholarship]
 export const admissions = [
-  { c: "USA", u: [
-    ["University of Maine", "Maine Business School · International President's Scholarship"],
-    ["Alfred University", "Scholarship offer"],
-    ["Duquesne University", "Scholarship offer"],
-    ["Edinboro University of Pennsylvania", "Highlander Housing Award"],
-    ["Miami University, Ohio", "Financial aid offer"] ] },
-  { c: "Spain", u: [["Saint Louis University, Madrid", "Computer Science · Iñigo merit scholarship"]] },
-  { c: "China", u: [["NYU Shanghai", "Scholarship offer"], ["Sichuan University", "Software Engineering · full scholarship"]] },
-  { c: "Japan", u: [["Ritsumeikan University", "College of Policy Science · tuition reduction"]] },
-  { c: "India", u: [["Brainware University", "B.Tech in Computer Science & Engineering · full scholarship"]] },
-  { c: "Bangladesh", u: [["Daffodil International University", "BSc in ITM · 85% merit waiver (enrolled)"], ["Daffodil International University", "Bachelor of Entrepreneurship · 90% scholarship offer"]] }
+  { c: "USA", f: "us", u: [
+    ["University of Maine", "https://umaine.edu/", "Business Administration, Maine Business School", "USD 15,000 International President's Scholarship"],
+    ["Alfred University", "https://www.alfred.edu/", "Computer Science", "USD 23,000 Dean's Scholarship"],
+    ["Duquesne University", "https://www.duq.edu/", "Undergraduate admission, Fall 2022", "USD 20,000 scholarship"],
+    ["Edinboro University of Pennsylvania", "https://www.pennwest.edu/", "Undergraduate admission, Fall 2021", "Highlander Housing Award"],
+    ["Miami University, Ohio", "https://miamioh.edu/", "ACE programme admission", "Financial aid offer"] ] },
+  { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
+  { c: "China", f: "cn", u: [
+    ["New York University Shanghai", "https://shanghai.nyu.edu/", "Class of 2026", "USD 54,800 scholarship"],
+    ["Sichuan University", "https://en.scu.edu.cn/", "Software Engineering", "Full scholarship"] ] },
+  { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction"]] },
+  { c: "India", f: "in", u: [
+    ["Brainware University", "https://www.brainwareuniversity.ac.in/", "B.Tech in Computer Science & Engineering", "Full scholarship"],
+    ["Lovely Professional University", "https://www.lpu.in/", "B.Tech in Computer Science & Engineering", "Offer letter, Oct 2022"] ] },
+  { c: "Bangladesh", f: "bd", u: [
+    ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "BSc in Information Technology & Management", "85% merit tuition waiver (enrolled)"],
+    ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "Bachelor of Entrepreneurship", "BDT 312,120 (90% scholarship offer)"] ] }
 ];
 
 export const certs = [
+  { img: "img/cert-tefl.jpg", t: "TEFL, 120 hours, with Distinction", by: "TEFL Professional Institute, Teacher Record", d: "Aug 2026", url: "https://www.teacherrecord.com" },
   { img: "img/cert-asef.jpg", t: "ASEFYLS 2026 Capacity Training: Anticipatory Leadership", by: "Asia-Europe Foundation", d: "Dec 2026" },
   { img: "img/cert-cop31.jpg", t: "COP31 Simulation Capacity Building Programme", by: "The British University in Egypt", d: "Oct 2026" },
   { img: "img/cert-aspire.jpg", t: "Aspire Leaders Program, Cohort 5", by: "Aspire Institute", d: "Dec 2025" },
@@ -321,27 +312,38 @@ export const certs = [
   { img: "img/cert-dobrimir.jpg", t: "DobriMir Welfare Fellowship 2019", by: "DobriMir, Moscow", d: "May 2019" }
 ];
 
-export const otherCerts = ["TEFL Certificate, TeacherRecord (Aug 2026)", "Swedish for Foreign Students, level 1, Mälardalen University (passed)", "Internet Society: Writing an Internet Impact Brief (2025)", "Internet Society: Enablers of an Open, Secure and Trustworthy Internet (2025)"];
+export const otherCerts = ["Swedish for Foreign Students, level 1, Mälardalen University (passed)", "Internet Society: Writing an Internet Impact Brief (2025)", "Internet Society: Enablers of an Open, Secure and Trustworthy Internet (2025)"];
 
 export const volunteering = [
-  { role: "Lead facilitator, ASEFYLS 2026 multiplier workshop", org: "Asia-Europe Foundation with Odommo '19", dates: "Oct 2026", slug: "asef", x: "Designed and ran 'Strengthening Ethnic Youth Leadership and Civic Engagement for Inclusive Governance and Community Development', a one-day workshop at YMCA Birishiri, Netrokona, for 26 young people (17 Indigenous) with 3 facilitators. Led the session 'Communicating with Confidence: Essential Skills for Youth Leadership'." },
-  { role: "Co-founder & Executive Member, Head of Plan & Policies", org: "International Youth Development Society (IYDS)", dates: "Apr 2020 – Aug 2021", x: "Wrote the plan document and team structure; campaigns 'Prevent COVID-19 in a Creative Way' and Campaign P.E.R. (Peace, Equity & Rights)." },
-  { role: "Head of Public Relations", org: "National Newspaper Olympiad", dates: "Apr 2021 – Jan 2022", x: "Planned publicity campaigns, wrote press releases and led weekly PR meetings. Certificate of Appreciation (Feb 2022)." },
-  { role: "Project Team Member & Institutional Representative", org: "Volunteer for Bangladesh (JAAGO Foundation), Mymensingh", dates: "Apr 2019 – Aug 2022", x: "Volunteer of the Month (Jun 2021); led a national wildlife poster competition; team won First Place, Youth for Civic Education (Aug 2022)." },
-  { role: "ICT Secretary", org: "National Debate Federation Bangladesh, Mymensingh", dates: "Jun 2020 – Dec 2022", x: "Ran digital communication for district debate events." },
-  { role: "Mymensingh Sadar Coordinator", org: "Amar Ma Foundation", dates: "May 2019 – Dec 2022", x: "Volunteer of the Year 2019 out of 3,000 volunteers." },
-  { role: "Field data collector", org: "UNDP household survey, Mymensingh", dates: "May – Jul 2021", x: "Trained in Mymensingh and interviewed households for a UN climate-resilience survey." },
-  { role: "Rover Scout", org: "Scouter Rafiqul Islam Open Scout Group", dates: "Jun 2019 – Sep 2021", x: "National 1st in Qirat (2020); recited at the OIC Scout Conference orientation." },
-  { role: "Company Host, Högvarv VT24 Career Fair", org: "Mälardalen Student Union, Sweden", dates: "Jan – Feb 2024", x: "Named contact for Fortifikationsverket, Swecon and Nordea on fair day." },
+  { role: "Lead facilitator, ASEFYLS 2026 multiplier workshop", org: "Asia-Europe Foundation with Odommo '19", url: "https://asef.org/", dates: "Oct 2026", slug: "asef", x: "Designed and ran 'Strengthening Ethnic Youth Leadership and Civic Engagement for Inclusive Governance and Community Development', a one-day workshop at YMCA Birishiri, Netrokona, for 26 young people (17 Indigenous) with 3 facilitators. Led the session 'Communicating with Confidence: Essential Skills for Youth Leadership'." },
+  { role: "Co-founder & Executive Member; Head of Plan & Policies", org: "International Youth Development Society (IYDS)", url: "https://www.facebook.com/iyds.org.20", dates: "Apr 2020 – Aug 2021",
+    x: "An online international youth platform with country coordinators and teams in 17 named countries.",
+    list: ["Drafted the structure plan: core team, country and regional coordinators, HR, design, PR and policy teams", "Sat on the Executive Board (Sep 2020) and led the Plan & Policies Department (2021)", "'Prevent COVID-19 in a Creative Way' international competition and IYDS Innovative Award 2020 (Jul to Aug 2020)", "Campaign P.E.R. (Peace, Equity & Rights), Oct 2020: team videos from 8 countries and 5 international webinars", "Countries: Bangladesh, Nepal, India, Pakistan, Sri Lanka, Afghanistan, Indonesia, Philippines, Myanmar, Malaysia, Egypt, Nigeria, Sierra Leone, Cameroon, Zambia, Mauritius and Mexico"] },
+  { role: "Institutional Representative & Project Team Member", org: "Volunteer for Bangladesh (JAAGO Foundation), Mymensingh", url: "https://vbd.com.bd/", dates: "Apr 2019 – Aug 2022",
+    x: "Volunteer of the Month (Jun 2021); Institutional Representative from May 2021 and Project Team member from Jun 2021.",
+    list: ["Barshapanjika Phase 3 (Apr 2019) and Ranga Hate Eid Utshab (Jun 2019)", "Workshop on Youth for SDG (Jun 2019) and Workshop on Stress or Strength (Dec 2019)", "Tree Helpline school tree-planting campaign (2019) and World Environment Day tree planting (Jun 2021)", "Dialogue Against Corruption, Mymensingh (Mar 2020)", "Ghore Ghore Eid Anondo (May 2021) and a school programme for children (Nov 2021)", "Project leader, national Poster Competition on Wildlife (2021)", "Team won First Place, Youth for Civic Education, Mymensingh Division (Aug 2022)"] },
+  { role: "Head of Public Relations", org: "National Newspaper Olympiad", url: "https://www.inma.org/best-practice/Best-Initiative-to-Bolster-Next-Generation-Readership/2026-838/National-Newspaper-Olympiad-Turning-Reading-Into-a-National-Youth-Movement", dates: "Apr 2021 – Jan 2022", x: "Planned publicity campaigns, wrote press releases and led weekly PR meetings for a national newspaper-reading olympiad for students. Certificate of Appreciation (Feb 2022)." },
+  { role: "ICT Secretary", org: "National Debate Federation Bangladesh, Mymensingh", url: "https://en.wikipedia.org/wiki/National_Debate_Federation_Bangladesh", dates: "Jun 2020 – Dec 2022", x: "Managed the Mymensingh unit's social media, hosted live streams and internal events, gave technical support for district debate competitions and competed in debates myself." },
+  { role: "Mymensingh District Coordinator", org: "Amar Ma Foundation", dates: "May 2019 – Dec 2022", x: "Recruited members and promoted the foundation's community development work across Mymensingh city. Volunteer of the Year 2019 out of 3,000 volunteers, and a guest at its 'Our Future Leader' programme." },
+  { role: "Member and volunteer", org: "BD Clean Mymensingh", dates: "Jun 2019 – Jun 2021", x: "Regular clean-up drives for a cleaner city.",
+    list: ["Clean-up of the Akua Madrasa Quarter area (Jun 2019)", "Launch and clean-up of BD Clean Muktagachha (Aug 2019)", "7-day dengue awareness and cleanliness programme (Aug 2019)", "Simultaneous clean-up in all 33 wards of Mymensingh City Corporation (Aug 2019)"] },
+  { role: "Member and volunteer", org: "Nirvoy Foundation, Mymensingh", dates: "Aug 2019 – 2020",
+    list: ["Dengue awareness campaign at Nasirabad Collegiate School (Aug 2019)", "Online cyber security awareness campaign (Oct to Nov 2019)", "Winter clothes for children at an orphanage (Jan 2020)"] },
+  { role: "Member and volunteer", org: "Projonmo, Mymensingh", dates: "Jun 2019 – 2020",
+    list: ["New Eid clothes for underprivileged people (Jun 2019)", "Cartoon Fest Mymensingh, the city's first, with drawing contests, a photo exhibition and live music (Aug 2019)"] },
+  { role: "Field data collector", org: "UNDP household survey with NGO Forum, Mymensingh", dates: "May – Jul 2021", x: "Trained at the Zila Parishad Dak Bungalow, Mymensingh, then interviewed households in Muktagachha for a UN climate-resilience survey." },
+  { role: "Rover Scout", org: "Scouter Rafiqul Islam Open Scout Group", dates: "Jun 2019 – Sep 2021", x: "National 1st in Qirat at the Bangladesh Scouts Rover Talent Hunt (2020); recited at the OIC Scout Conference orientation." },
   { role: "Navatar Fellow and volunteer", org: "DobriMir", dates: "May 2019 – Apr 2020", x: "Ran the blood donation group and the 2019 essay competition in Mymensingh." },
-  { role: "Official Ambassador", org: "International Youth Math Challenge", dates: "2019 – 2026", x: "Promoted the challenge to students every year." }
+  { role: "Social media volunteer", org: "ConnectJapan", dates: "Jan – Apr 2020", x: "Worked on the social media team of a platform helping students in Bangladesh, India and Nigeria apply to study in Japan. Certificate and recommendation letter." },
+  { role: "Company Host, Högvarv VT24 Career Fair", org: "Mälardalen Student Union, Sweden", dates: "Jan – Feb 2024", x: "Named contact for Fortifikationsverket, Swecon and Nordea on fair day." },
+  { role: "Official Ambassador", org: "International Youth Math Challenge and International Astronomy and Astrophysics Competition", dates: "2019 – 2021", x: "Promoted both international competitions to students in Bangladesh." }
 ];
 
 export const skills = [
   { g: "Operations & business", s: ["Operations management", "SOP writing", "Workflow automation", "Project management", "Sales operations", "Business development", "Accounts receivable", "Reconciliation", "Recruiting & onboarding"] },
   { g: "Teaching & research", s: ["University teaching", "Curriculum design", "Training & facilitation", "Qualitative research", "Thematic analysis", "Policy writing", "Academic writing"] },
   { g: "Climate & youth", s: ["Climate policy", "Action for Climate Empowerment", "Youth leadership", "Volunteer management", "Community mobilisation", "Event management", "Public speaking"] },
-  { g: "Tools", s: ["Asana", "monday.com", "HubSpot", "Google Workspace", "Microsoft Excel", "Slack", "HoneyBook", "Loom", "AWS (foundations)", "AI tools"] }
+  { g: "Tools", s: ["Microsoft Excel", "PowerPoint", "Word", "Google Workspace (Sheets, Docs, Slides, Forms)", "Asana", "monday.com", "HubSpot CRM", "Zapier", "Slack", "OpenPhone", "HoneyBook", "Invoice Simple", "Thumbtack Pro", "Notion", "Canva", "WordPress", "Google Ads", "Meta Business Suite", "Calendly", "Zoom", "Microsoft Teams", "Google Meet", "Loom", "ChatGPT and AI tools", "AWS (Cloud Foundations)", "MySQL", "Python (basics)"] }
 ];
 
 export const languages = [
@@ -362,14 +364,11 @@ export const gallery = [
   { img: "img/g-speak-college.jpg", cat: "stage", c: "Speaking at my college farewell, Mar 2022" },
   { img: "img/asecu-collage.jpg", cat: "stage", c: "2nd ASECU Youth Winter School, Kielce, Mar 2024" },
   { img: "img/g-speak-diu-seminar.jpg", cat: "campus", c: "Talking with students in the DIU seminar hall, Feb 2025" },
-  { img: "img/g-teach-lecture-hall.jpg", cat: "campus", c: "With my students in a DIU lecture hall, Jun 2026" },
   { img: "img/g-award-video.jpg", cat: "awards", c: "Team Bird's Eye, 2nd runner-up, ITM Video Content Exhibition, DIU, 2023" },
   { img: "img/g-award-savoy.jpg", cat: "awards", c: "Runner-up, Savoy ITM Business Case Competition, DIU Job Utshob, Dec 2022" },
   { img: "img/g-award-umbc.jpg", cat: "awards", c: "Receiving my certificate of completion at UMBC, Aug 2023" },
   { img: "img/diu-hult.jpg", cat: "awards", c: "Hult Prize OnCampus at DIU (Redesign Fashion), Feb 2023" },
-  { img: "img/g-award-ovijatrik.jpg", cat: "awards", c: "Presenting an Odommo '19 crest to the Ovijatrik Foundation, Apr 2022" },
   { img: "img/g-vol-relief.jpg", cat: "community", c: "Packing food relief during the first COVID-19 lockdown, Apr 2020" },
-  { img: "img/g-vol-flood-boat.jpg", cat: "community", c: "Crossing a flooded river on a relief trip, Jun 2022" },
   { img: "img/g-vol-tree.jpg", cat: "community", c: "Tree planting with school students" },
   { img: "img/g-work-warsaw-flipchart.jpg", cat: "workshops", c: "\"12 Ideas to Voice Your Vision\", European Forum of Young Leaders, Warsaw, Apr 2024" },
   { img: "img/warsaw-team.jpg", cat: "workshops", c: "Our Dialogue Zone team presenting, Warsaw, Apr 2024" },
@@ -390,5 +389,45 @@ export const gallery = [
   { img: "img/cop30-group.jpg", cat: "climate", c: "Delegates on stage, COP30 Simulation" }
 ];
 
-// Organisations shown in the moving ticker
-export const orgs = ["Daffodil International University", "Erasmus+", "Mälardalen University, Sweden", "U.S. Department of State", "UMBC", "The British University in Egypt", "UNDP Egypt", "Asia-Europe Foundation", "European Forum of Young Leaders", "Aspire Institute, Harvard", "10 Minute School", "Beige Corporation", "ActionAid Bangladesh", "The Iris Project"];
+// Every organisation the site can show a logo for: key -> [name, website, local logo file (optional)].
+// Logos come from public/logos (fetched at build time from Wikidata) or the local file given here;
+// when neither exists the name is shown as text.
+export const orgInfo = {
+  diu: ["Daffodil International University", "https://daffodilvarsity.edu.bd/"],
+  erasmus: ["Erasmus+", "https://erasmus-plus.ec.europa.eu/"],
+  eu: ["European Commission", "https://commission.europa.eu/"],
+  mdu: ["Mälardalen University", "https://www.mdu.se/en"],
+  usdos: ["U.S. Department of State", "https://www.state.gov/"],
+  usembassy: ["U.S. Embassy Dhaka", "https://bd.usembassy.gov/"],
+  umbc: ["UMBC", "https://umbc.edu/"],
+  geist: ["GEIST Foundation", "https://geistfoundation.org/umbc-exchange-program/"],
+  nasa: ["NASA", "https://www.nasa.gov/goddard/"],
+  bue: ["The British University in Egypt", "https://www.bue.edu.eg/"],
+  undp: ["UNDP Egypt", "https://www.undp.org/egypt"],
+  unfccc: ["UNFCCC", "https://unfccc.int/"],
+  acu: ["Ahram Canadian University", "https://www.acu.edu.eg/"],
+  asef: ["Asia-Europe Foundation", "https://asef.org/"],
+  frse: ["FRSE, Erasmus+ National Agency of Poland", "https://www.frse.org.pl/en"],
+  aspire: ["Aspire Institute", "https://www.aspireleaders.org/"],
+  taf: ["The Asia Foundation", "https://asiafoundation.org/"],
+  actionaid: ["ActionAid Bangladesh", "https://www.actionaidbd.org/"],
+  tenms: ["10 Minute School", "https://10minuteschool.com/"],
+  beige: ["Beige Corporation", "https://beige.app/"],
+  fredocloud: ["FredoCloud", "https://fredocloud.com/"],
+  odommo: ["Odommo '19 Youth Foundation", "https://www.facebook.com/odommo.19"],
+  ujk: ["Jan Kochanowski University", "https://ujk.edu.pl/"],
+  asecu: ["ASECU", "https://asecu.gr/2nd-asecu-youth-winter-school/"],
+  kopernik: ["Nicolaus Copernicus Academy", "https://akademiakopernikanska.gov.pl/"],
+  salto: ["SALTO-YOUTH", "https://salto-youth.net/tools/european-training-calendar/training/sustainable-mindset.12182"],
+  youthpass: ["Youthpass", "https://www.youthpass.eu/"],
+  usue: ["Ural State University of Economics", "https://www.usue.ru/"],
+  uthm: ["Universiti Tun Hussein Onn Malaysia", "https://www.uthm.edu.my/"],
+  jaago: ["JAAGO Foundation", "https://jaago.com.bd/"],
+  vbd: ["Volunteer for Bangladesh", "https://vbd.com.bd/"],
+  iris: ["The Iris Project", "https://researchinschools.org/"],
+  hult: ["Hult Prize", "https://www.hultprize.org/"],
+  rokomari: ["Rokomari", "https://www.rokomari.com/"]
+};
+
+// Organisations in the moving logo strip
+export const orgs = ["diu", "erasmus", "mdu", "usdos", "umbc", "bue", "undp", "unfccc", "asef", "frse", "aspire", "taf", "actionaid", "tenms", "beige", "ujk", "usue", "uthm", "jaago", "iris"];

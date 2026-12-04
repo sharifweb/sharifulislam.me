@@ -12,11 +12,11 @@
 <meta property="og:image" content="https://www.sharifulislam.me/img/portrait-formal.jpg">
 <meta property="og:url" content="https://www.sharifulislam.me/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1a46">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1a46'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3ESI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1e0b3e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
   (function () {
@@ -54,7 +54,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Home"><span class="mono">SI</span><span class="brand-name">Md. Shariful Islam</span></a>
+    <a class="brand" href="#top" aria-label="Md. Shariful Islam, home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a6ff"/><stop offset="1" stop-color="#f4b63f"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="url(#lg)" stroke-width="2.5"/><path d="M42 21.5C40 16.5 23 15.5 23 24c0 8.5 19 6.5 19 16 0 8.5-17.5 8-20 2.5" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="15" r="3.2" fill="#f4b63f"/></svg></a>
     <nav class="links" id="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -85,15 +85,15 @@
         <p class="kicker light">Dhaka, Bangladesh</p>
         <h1 id="heroName">Md. Shariful Islam</h1>
         <p class="typed" aria-live="polite">I am <span id="typeWord"></span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lede">Lecturer in Information Technology &amp; Management at Daffodil International University. I work across operations, teaching, climate policy and youth leadership.</p>
-        <div class="badges" id="badges"></div>
+        <p class="lede">Lecturer in <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Information Technology &amp; Management</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>. I work across operations, teaching, climate policy and youth leadership.</p>
         <div class="cta">
           <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn ghost-light" href="#explore">Explore my work</a>
+          <a class="btn ghost-light" id="heroLinkedIn" href="https://www.linkedin.com/in/sharif-link" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="img/sharif-formal.webp" alt="Md. Shariful Islam in a navy blazer" width="1137" height="1287" fetchpriority="high">
+        <img src="img/r5/covers/hero.webp" alt="Md. Shariful Islam in a navy blazer" width="882" height="1000" fetchpriority="high">
+        <div class="badges" id="badges"></div>
       </figure>
     </div>
   </section>
@@ -110,8 +110,7 @@
   </section>
 
   <div class="ticker" aria-label="Organisations I have worked or studied with">
-    <p class="ticker-label">Worked, studied and trained with</p>
-    <div class="ticker-track" id="ticker"></div>
+        <div class="ticker-track" id="ticker"></div>
   </div>
 
   <section class="sec" id="about">
@@ -190,7 +189,7 @@
 
   <section class="sec tint" id="certificates">
     <div class="wrap">
-      <header class="sec-head"><p class="kicker">08 · Certificates</p><h2>Certificates</h2></header>
+      <header class="sec-head"><p class="kicker">08 · Certificates</p><h2>Top certificates</h2><p class="sec-sub">A selection; click any certificate to view it in full.</p></header>
       <div class="certs" id="certs"></div>
       <p class="fine" id="otherCerts"></p>
     </div>
@@ -236,7 +235,7 @@
       </div>
       <ul class="social" id="footLinks"></ul>
       <div class="cv-row">
-        <div><h3>Curriculum vitae</h3><p>A two-page PDF with the same verified details as this site.</p></div>
+        <div><h3>Curriculum vitae</h3><p>A short PDF with the same verified details as this site.</p></div>
         <div class="cc-actions"><a class="btn primary" id="cvBtn" href="#" download>Download CV (PDF)</a><button class="btn ghost-light" id="printBtn" type="button">Print this page</button></div>
       </div>
     </div>

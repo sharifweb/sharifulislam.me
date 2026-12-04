@@ -56,3 +56,31 @@ export function initReveal() {
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
   els.forEach(e => io.observe(e));
 }
+
+// ---------- organisation logos and flags ----------
+// Elements with data-logo="key" get the organisation's logo image once public/logos/manifest.json
+// (built at deploy time) has loaded; until then, and when there is no logo, their text stays.
+let logoReq = null;
+export const loadLogos = () => logoReq ??= fetch("logos/manifest.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+export const initials = n => String(n).replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(w => /^[A-Z0-9]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+export function applyLogos(info, root = document) {
+  loadLogos().then(m => {
+    const logos = (m && m.logos) || {}, flags = (m && m.flags) || {};
+    $$("[data-logo]", root).forEach(el => {
+      const k = el.dataset.logo, src = (info[k] && info[k][2]) || logos[k];
+      if (!src || el.classList.contains("has-img")) return;
+      const img = new Image(); img.alt = info[k] ? info[k][0] : ""; img.loading = "lazy";
+      img.onload = () => { el.textContent = ""; el.appendChild(img); el.classList.add("has-img"); };
+      img.src = src;
+    });
+    $$("[data-flag]", root).forEach(el => { const f = flags[el.dataset.flag]; if (f) el.innerHTML = `<img src="${f}" alt="">`; });
+  });
+}
+// A square logo tile (falls back to initials) and a logo chip with name, both linking to the organisation.
+export function logoTile(info, key, name) {
+  const o = info[key] || [name || key, ""];
+  return `<span class="lg-tile" data-logo="${esc(key)}" title="${esc(o[0])}">${esc(initials(name || o[0]))}</span>`;
+}
+export function logoChips(info, keys) {
+  return keys.filter(k => info[k]).map(k => `<a class="lg-chip" href="${info[k][1]}" target="_blank" rel="noopener" title="${esc(info[k][0])}"><span class="lg-img" data-logo="${esc(k)}"></span><span class="lg-name">${esc(info[k][0])}</span></a>`).join("");
+}
