@@ -80,18 +80,22 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="hero-fx" aria-hidden="true"><i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i><div class="hero-grid"></div><canvas id="heroCanvas"></canvas><div class="spot"></div></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="kicker light">Dhaka, Bangladesh</p>
-        <h1 id="heroName">Md. Shariful Islam</h1>
+        <h1 id="heroName"><span class="shine">Md. Shariful Islam</span></h1>
         <p class="typed" aria-live="polite">I am <span id="typeWord"></span><span class="caret" aria-hidden="true"></span></p>
         <p class="lede">Lecturer in <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Information Technology &amp; Management</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>. I work across operations, teaching, climate policy and youth leadership.</p>
         <div class="cta">
           <a class="btn primary" href="#contact">Get in touch</a>
           <a class="btn ghost-light" id="heroLinkedIn" href="https://www.linkedin.com/in/sharif-link" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
         </div>
+        <ul class="hero-chips" id="heroChips"></ul>
       </div>
-      <figure class="hero-photo">
+      <figure class="hero-photo" id="heroPhoto">
+        <div class="orbit o1" aria-hidden="true"><div class="orb-flags" id="orbFlags"></div></div>
+        <div class="orbit o2" aria-hidden="true"></div>
         <img src="img/r5/covers/hero.webp" alt="Md. Shariful Islam in a navy blazer" width="882" height="1000" fetchpriority="high">
         <div class="badges" id="badges"></div>
       </figure>

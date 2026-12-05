@@ -12,6 +12,45 @@ const NEW = 'target="_blank" rel="noopener"';
 $("#badges").innerHTML = profile.badges.map(b =>
   `<a class="badge" href="${storyUrl(b.slug)}" ${NEW}><b>${esc(b.t)}</b><span>${esc(b.s)}</span></a>`).join("");
 
+// Hero effects: orbiting programme flags, credential chips, constellation canvas, cursor spotlight, photo parallax
+(() => {
+  const flags = [["us", "USA"], ["se", "Sweden"], ["pl", "Poland"], ["hu", "Hungary"], ["eg", "Egypt"], ["my", "Malaysia"], ["ru", "Russia"], ["bd", "Bangladesh"]];
+  $("#orbFlags").innerHTML = flags.map(([f, n], i) => `<span class="orb" style="--a:${(360 / flags.length) * i}deg" title="${n}"><span class="flag" data-flag="${f}"></span></span>`).join("");
+  $("#heroChips").innerHTML = [["Lecturer", "DIU"], ["COP30 Simulation", "Head of Delegation"], ["Erasmus+", "Sweden"]]
+    .map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
+  const hero = $(".hero"), photo = $("#heroPhoto");
+  const setR = () => { const o = $(".orbit.o1"); if (o) o.style.setProperty("--R", o.clientWidth / 2 + "px"); }; setR(); addEventListener("resize", setR);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px");
+    if (!still) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
+  });
+  const cv = $("#heroCanvas"); if (!cv || still) return;
+  const ctx = cv.getContext("2d"); let W, H, pts = [], mouse = { x: -999, y: -999 };
+  const size = () => { const d = devicePixelRatio || 1; W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    pts = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .4 })); };
+  size(); addEventListener("resize", size);
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; });
+  let on = true; new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) requestAnimationFrame(draw); }).observe(hero);
+  function draw() {
+    if (!on) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (dm < 140) { p.x += (p.x - mouse.x) / dm * .6; p.y += (p.y - mouse.y) / dm * .6; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fillStyle = "rgba(214,196,255,.7)"; ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 110) { ctx.strokeStyle = `rgba(180,140,255,${(1 - d / 110) * .28})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const p of pts) { const d = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (d < 170) { ctx.strokeStyle = `rgba(244,182,63,${(1 - d / 170) * .5})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); } }
+    requestAnimationFrame(draw);
+  }
+})();
+
 // Fast typewriter: types each role quickly, holds briefly, erases quickly.
 (() => {
   const el = $("#typeWord"), words = profile.roles;
@@ -60,8 +99,9 @@ const EXPLORE = [
   ["gallery", "Gallery", "Photos from stages, classrooms and fieldwork"],
   ["contact", "Contact", "Book a time, email, CV"]
 ];
+const EXC = ["#7b3fe4", "#2f6fed", "#0e9f8f", "#e0558a", "#f08c2e", "#5b4ce0", "#d4a017", "#1d9bd1", "#2fa36b", "#c4469e", "#e05a47", "#6a2bd4"];
 $("#exploreGrid").innerHTML = EXPLORE.map(([id, t, d], i) =>
-  `<a href="#${id}" data-explore><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
+  `<a href="#${id}" data-explore style="--c:${EXC[i % EXC.length]}"><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span><i class="ex-go" aria-hidden="true">→</i></a>`).join("");
 
 /* ---------- ticker ---------- */
 const tick = orgs.filter(k => orgInfo[k]).map(k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} title="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`).join("");
@@ -70,7 +110,15 @@ $("#ticker").innerHTML = tick + tick;
 /* ---------- about ---------- */
 $("#aboutText").innerHTML = about.map(p => `<p>${p}</p>`).join("");
 $("#facts").innerHTML = `<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
-$("#iam").innerHTML = iam.map(c => `<article class="card rv"><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></article>`).join("");
+const IAM_ICO = [
+  '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+  '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',
+  '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+  '<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/>'];
+const IAM_C = ["#7b3fe4", "#2f6fed", "#e0558a", "#f08c2e", "#2fa36b", "#0e9f8f"];
+$("#iam").innerHTML = iam.map((c, i) => `<article class="card rv" style="--c:${IAM_C[i % 6]}"><span class="iam-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IAM_ICO[i % 6]}</svg></span><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></article>`).join("");
 $("#highlights").innerHTML = highlights.map(h =>
   `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}><img src="${h.img}" alt="" loading="lazy"><div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
 
