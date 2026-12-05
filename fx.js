@@ -79,4 +79,4 @@ export function viewCursor(sel = ".ph, .yr, .jr, .hl, .prog, .cert") {
   }, { passive: true });
 }
 
-export function initFx() { headingReveal(); viewCursor(); }
+export function initFx() { scrollProgress(); tilt(); headingReveal(); darkSectionFx(); }
