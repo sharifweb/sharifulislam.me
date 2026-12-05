@@ -1,6 +1,7 @@
 import { experience, education, odommoYears, countries, orgInfo } from "./data.js";
 import { stories } from "./stories.js";
 import { odommoArchive } from "./odommo-archive.js";
+import { initFx } from "./fx.js";
 import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, initLightbox, openLightbox, applyLogos, logoChips } from "./common.js";
 
 const slug = new URLSearchParams(location.search).get("s") || "";
@@ -174,5 +175,5 @@ function render() {
 }
 
 render();
-initTheme(); initLightbox();
+initTheme(); initLightbox(); initFx();
 $("#year").textContent = new Date().getFullYear();

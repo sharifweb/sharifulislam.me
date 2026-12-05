@@ -4,6 +4,7 @@ import {
   volunteering, skills, languages, gallery, orgs, orgInfo
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
+import { initFx, constellation } from "./fx.js";
 import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
 
 const NEW = 'target="_blank" rel="noopener"';
@@ -26,29 +27,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
     hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px");
     if (!still) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
   });
-  const cv = $("#heroCanvas"); if (!cv || still) return;
-  const ctx = cv.getContext("2d"); let W, H, pts = [], mouse = { x: -999, y: -999 };
-  const size = () => { const d = devicePixelRatio || 1; W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    pts = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .4 })); };
-  size(); addEventListener("resize", size);
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-  hero.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; });
-  let on = true; new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) requestAnimationFrame(draw); }).observe(hero);
-  function draw() {
-    if (!on) return;
-    ctx.clearRect(0, 0, W, H);
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (dm < 140) { p.x += (p.x - mouse.x) / dm * .6; p.y += (p.y - mouse.y) / dm * .6; }
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fillStyle = "rgba(214,196,255,.7)"; ctx.fill();
-    }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 110) { ctx.strokeStyle = `rgba(180,140,255,${(1 - d / 110) * .28})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-    }
-    for (const p of pts) { const d = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (d < 170) { ctx.strokeStyle = `rgba(244,182,63,${(1 - d / 170) * .5})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); } }
-    requestAnimationFrame(draw);
-  }
+  constellation(hero, $("#heroCanvas"));
 })();
 
 // Fast typewriter: types each role quickly, holds briefly, erases quickly.
@@ -101,10 +80,10 @@ const EXPLORE = [
 ];
 const EXC = ["#7b3fe4", "#2f6fed", "#0e9f8f", "#e0558a", "#f08c2e", "#5b4ce0", "#d4a017", "#1d9bd1", "#2fa36b", "#c4469e", "#e05a47", "#6a2bd4"];
 $("#exploreGrid").innerHTML = EXPLORE.map(([id, t, d], i) =>
-  `<a href="#${id}" data-explore style="--c:${EXC[i % EXC.length]}"><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span><i class="ex-go" aria-hidden="true">→</i></a>`).join("");
+  `<a href="#${id}" data-explore data-n="${String(i + 1).padStart(2, "0")}" style="--c:${EXC[i % EXC.length]}"><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span><i class="ex-go" aria-hidden="true">→</i></a>`).join("");
 
 /* ---------- ticker ---------- */
-const tick = orgs.filter(k => orgInfo[k]).map(k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} title="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`).join("");
+const tick = orgs.filter(k => orgInfo[k]).map(k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} aria-label="${esc(orgInfo[k][0])}" data-name="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`).join("");
 $("#ticker").innerHTML = tick + tick;
 
 /* ---------- about ---------- */
@@ -179,6 +158,14 @@ $("#edu").innerHTML = education.map(e =>
   [["Dhaka", 8, 16], ["Baltimore", -14, -12], ["Västerås", -20, -12], ["Cairo", -12, 20], ["Warsaw", 9, -4], ["Hollókő", 9, 14]].forEach(([n, dx, dy]) => {
     const p = places.find(q => q.n === n); if (!p) return; const [x, y] = xy(p);
     labels += `<text class="lbl" x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}">${esc(p.c)}</text>`;
+  });
+  // Countries visited (not programmes) sit close together in Europe: list their names in a column
+  // over the Atlantic with thin leader lines to each dot.
+  const vis = places.filter(p => p.kind === "visit").map(p => ({ p, xy: xy(p) })).sort((a, b) => a.xy[1] - b.xy[1]);
+  const colX = Math.min(...vis.map(v => v.xy[0])) - 52, y0 = 40, step = 15;
+  vis.forEach((v, i) => {
+    const ly = y0 + i * step, [x, y] = v.xy;
+    labels += `<path class="lead" d="M${(colX + 3).toFixed(1)} ${(ly - 3.5).toFixed(1)} L${(colX + 18).toFixed(1)} ${(ly - 3.5).toFixed(1)} L${(x - 4).toFixed(1)} ${y.toFixed(1)}"/><text class="lbl vlbl" text-anchor="end" x="${colX.toFixed(1)}" y="${ly}">${esc(v.p.c)}</text>`;
   });
   svg.innerHTML = `<defs><radialGradient id="pinGlow"><stop offset="0" stop-color="#f4b63f" stop-opacity=".9"/><stop offset="1" stop-color="#f4b63f" stop-opacity="0"/></radialGradient></defs><path class="dots" d="${DOTS}"/><g>${arcs}</g><circle class="home-pulse" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/><circle class="home-pulse p2" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<g class="planes">${planes}</g>`}${pins}${labels}`;
   $$(".arc", svg).forEach(a => a.style.setProperty("--len", Math.ceil(a.getTotalLength())));
@@ -299,7 +286,7 @@ $("#printBtn").onclick = () => window.print();
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- nav, back-to-top / back-to-explore ---------- */
-initTheme(); initLightbox(); initReveal(); applyLogos(orgInfo);
+initTheme(); initLightbox(); initReveal(); applyLogos(orgInfo); initFx();
 const menu = $("#menuBtn"), links = $("#links");
 menu.onclick = () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); };
 $$("#links a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); }));
