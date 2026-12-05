@@ -1010,3 +1010,8 @@ h1, h2, h3, h4 { letter-spacing: -.015em; }
 .masonry { columns: auto !important; display: flex; gap: 14px; align-items: flex-start; }
 .masonry .mcol { flex: 1 1 0; min-width: 0; }
 @media (max-width: 640px) { .masonry { gap: 8px; } }
+
+/* header: his Bangla name art (Kabir Artworks, 2020) */
+.brand .name-art { height: 36px; width: auto; display: block; transition: transform .4s var(--ease), filter .4s; }
+.brand:hover .name-art { transform: translateY(-1px); filter: drop-shadow(0 4px 14px rgba(245,150,40,.35)); }
+@media (max-width: 560px) { .brand .name-art { height: 28px; } }
