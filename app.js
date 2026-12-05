@@ -17,7 +17,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
 // Hero effects: orbiting programme flags, credential chips, constellation canvas, cursor spotlight, photo parallax
 (() => {
   const flags = [["us", "USA"], ["se", "Sweden"], ["pl", "Poland"], ["hu", "Hungary"], ["eg", "Egypt"], ["my", "Malaysia"], ["ru", "Russia"], ["bd", "Bangladesh"]];
-  $("#orbFlags").innerHTML = flags.map(([f, n], i) => `<span class="orb" style="--a:${(360 / flags.length) * i}deg" title="${n}"><span class="flag" data-flag="${f}"></span></span>`).join("");
+  $("#orbFlags").innerHTML = flags.map(([f, n], i) => `<span class="orb" style="--ang:${(360 / flags.length) * i}deg" title="${n}"><span class="flag" data-flag="${f}"></span></span>`).join("");
   $("#heroChips").innerHTML = [["Lecturer", "DIU"], ["COP30 Simulation", "Head of Delegation"], ["Erasmus+", "Sweden"]]
     .map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
   const hero = $(".hero"), photo = $("#heroPhoto");
