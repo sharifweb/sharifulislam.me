@@ -157,7 +157,7 @@ export const education = [
     points: ["Intercultural Communications, grade 5 (Excellent); cross-cultural communication and international project management"] },
   { school: "Universiti Tun Hussein Onn Malaysia", logo: "uthm", url: "https://www.uthm.edu.my/", degree: "Virtual credit mobility, Entrepreneurship", dates: "Mar 2023 – Jul 2023", grade: "Full scholarship", story: "uthm",
     points: ["Entrepreneurship course, 2 credits; team project Docu_Helper, a document-services business plan"] },
-  { school: "Shahid Syed Nazrul Islam College, Mymensingh", degree: "Higher Secondary Certificate, Science", dates: "2019 – 2021", grade: "GPA 5.00 / 5.00", story: "college", points: ["Debating Club and English Club member; organiser of Rag Day 2021 for the science group"] },
+  { school: "Shahid Syed Nazrul Islam College, Mymensingh", logo: "ssnic", url: "https://www.ssnic.edu.bd/", degree: "Higher Secondary Certificate, Science", dates: "2019 – 2021", grade: "GPA 5.00 / 5.00", story: "college", points: ["Debating Club and English Club member; organiser of Rag Day 2021 for the science group"] },
   { school: "Gafargaon Islamia Govt. High School", logo: "school", degree: "Secondary School Certificate, Science", dates: "2014 – 2019", grade: "GPA 5.00 / 5.00", story: "school",
     points: ["Co-founded Odommo '19 here in class 10", "Organised an Hour of Code session with the headmaster's permission for students of class 1 to 10 (Dec 2018)", "JSC Government Scholarship (Talent Pool) 2016, 10th position in Gafargaon Upazila"] }
 ];
@@ -427,7 +427,8 @@ export const orgInfo = {
   iris: ["The Iris Project", "https://researchinschools.org/", "img/logos/iris.png"],
   hult: ["Hult Prize", "https://www.hultprize.org/"],
   rokomari: ["Rokomari", "https://www.rokomari.com/"],
-  school: ["Gafargaon Islamia Govt. High School", "", "img/logos/school.png"]
+  school: ["Gafargaon Islamia Govt. High School", "", "img/logos/school.png"],
+  ssnic: ["Shahid Syed Nazrul Islam College", "https://www.ssnic.edu.bd/", "img/logos/ssnic.png"]
 };
 
 // Organisations in the moving logo strip

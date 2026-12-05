@@ -399,7 +399,7 @@ export const stories = {
     facts: [["Programme", "HSC, Science"], ["Result", "GPA 5.00 / 5.00"], ["Years", "2019 – 2021"]],
     photos: [{ h: "College days", list: ["img/g2/college-farewell-podium.jpg"] }],
     links: [],
-    orgs: []
+    orgs: ["ssnic"]
   },
 
   school: {
