@@ -274,7 +274,7 @@ function renderGallery(list) {
   };
 }
 renderGallery(gallery);
-Promise.all(["img/g2/manifest.json", "img/r5/gallery/manifest.json"].map(u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []))).then(([a, b]) => [...a, ...b]).then(extra => {
+Promise.all(["img/g2/manifest.json", "img/r5/gallery/manifest.json", "img/r6/gallery/manifest.json"].map(u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []))).then(ls => ls.flat()).then(extra => {
   if (!Array.isArray(extra) || !extra.length) return;
   const have = new Set(gallery.map(g => g.img));
   const order = Object.keys(CATS);
