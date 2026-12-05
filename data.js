@@ -291,7 +291,7 @@ export const admissions = [
   { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
   { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction (20% of tuition)"]] },
   { c: "Bangladesh", f: "bd", u: [
-    ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "BSc in Information Technology & Management", "85% merit tuition waiver (enrolled)"],
+    ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "BSc in Information Technology & Management", "BDT 399,500 (85% merit tuition waiver, enrolled)"],
     ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "Bachelor of Entrepreneurship", "BDT 312,120 (90% scholarship offer)"] ] }
 ];
 
@@ -321,7 +321,7 @@ export const volunteering = [
   { role: "Institutional Representative & Project Team Member", org: "Volunteer for Bangladesh (JAAGO Foundation), Mymensingh", url: "https://vbd.com.bd/", dates: "Apr 2019 – Aug 2022",
     x: "Volunteer of the Month (Jun 2021); Institutional Representative from May 2021 and Project Team member from Jun 2021.",
     list: ["Barshapanjika Phase 3 (Apr 2019) and Ranga Hate Eid Utshab (Jun 2019)", "Workshop on Youth for SDG (Jun 2019) and Workshop on Stress or Strength (Dec 2019)", "Tree Helpline school tree-planting campaign (2019) and World Environment Day tree planting (Jun 2021)", "Dialogue Against Corruption, Mymensingh (Mar 2020)", "Ghore Ghore Eid Anondo (May 2021) and a school programme for children (Nov 2021)", "Project leader, national Poster Competition on Wildlife (2021)", "Team won First Place, Youth for Civic Education, Mymensingh Division (Aug 2022)"] },
-  { role: "Head of Public Relations", org: "National Newspaper Olympiad", url: "https://www.inma.org/best-practice/Best-Initiative-to-Bolster-Next-Generation-Readership/2026-838/National-Newspaper-Olympiad-Turning-Reading-Into-a-National-Youth-Movement", dates: "Apr 2021 – Jan 2022", x: "Planned publicity campaigns, wrote press releases and led weekly PR meetings for a national newspaper-reading olympiad for students. Certificate of Appreciation (Feb 2022)." },
+  { role: "Head of Public Relations", org: "National Newspaper Olympiad", url: "https://www.nnobd.org/newspaper-olympiad/", dates: "Apr 2021 – Jan 2022", x: "Planned publicity campaigns, wrote press releases and led weekly PR meetings for a national newspaper-reading olympiad for students. Certificate of Appreciation (Feb 2022)." },
   { role: "ICT Secretary", org: "National Debate Federation Bangladesh, Mymensingh", url: "https://en.wikipedia.org/wiki/National_Debate_Federation_Bangladesh", dates: "Jun 2020 – Dec 2022", x: "Managed the Mymensingh unit's social media, hosted live streams and internal events, gave technical support for district debate competitions and competed in debates myself." },
   { role: "Mymensingh District Coordinator", org: "Amar Ma Foundation", dates: "May 2019 – Dec 2022", x: "Recruited members and promoted the foundation's community development work across Mymensingh city. Volunteer of the Year 2019 out of 3,000 volunteers, and a guest at its 'Our Future Leader' programme." },
   { role: "Member and volunteer", org: "BD Clean Mymensingh", dates: "Jun 2019 – Jun 2021", x: "Regular clean-up drives for a cleaner city.",
