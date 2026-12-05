@@ -67,4 +67,16 @@ export function headingReveal() {
   hs.forEach(h => { h.classList.add("hr"); io.observe(h); });
 }
 
-export function initFx() { scrollProgress(); tilt(); headingReveal(); darkSectionFx(); }
+// "View" cursor: a small gold disc that follows the pointer over photographs.
+export function viewCursor(sel = ".ph, .yr, .jr, .hl, .prog, .cert") {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const c = document.createElement("div"); c.className = "view-cursor"; c.textContent = "View"; document.body.appendChild(c);
+  let on = false;
+  addEventListener("pointermove", e => {
+    const t = e.target.closest && e.target.closest(sel);
+    c.style.setProperty("--x", e.clientX + "px"); c.style.setProperty("--y", e.clientY + "px");
+    if (!!t !== on) { on = !!t; c.classList.toggle("on", on); document.body.classList.toggle("has-view-cursor", on); }
+  }, { passive: true });
+}
+
+export function initFx() { headingReveal(); viewCursor(); }

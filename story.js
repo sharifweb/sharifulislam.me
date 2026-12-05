@@ -150,7 +150,7 @@ function render() {
   if (country) {
     const key = slug.replace("travel-", "");
     return page({
-      kicker: "Travel · 2024", title: country.n, meta: ["February 2024", "Europe tour from Sweden"],
+      kicker: "Travel, 2024", title: country.n, meta: ["February 2024", "Europe tour from Sweden"],
       lead: `I visited ${esc(country.n)} in February 2024 on a tour of Europe during my Erasmus+ semester in Sweden.`,
       sections: [{ h: "Countries on the same tour", html: `<div class="year-nav">${countries.filter(c => (c.slug || "").startsWith("travel-")).map(c => `<a href="${storyUrl(c.slug)}" class="${c === country ? "on" : ""}">${esc(c.n)}</a>`).join("")}</div>` }],
       photos: TRAVEL_IMG[country.n] ? [{ h: "Travel photos", list: TRAVEL_IMG[country.n] }] : [],
@@ -169,7 +169,7 @@ function render() {
       `<div class="wrap"><div class="story"><div class="story-body">
         <h2 class="top-ev">Top events in this year</h2>
         ${items.map(i => `<article class="ev${i.img ? "" : " noimg"}"><div>
-          <p class="meta"><b>${esc(i.k)}</b> · ${esc(i.d)}${i.place ? " · " + esc(i.place) : ""}</p>
+          <p class="meta"><b>${esc(i.k)}</b><i class="sep"></i>${esc(i.d)}${i.place ? '<i class="sep"></i>' + esc(i.place) : ""}</p>
           <h3>${esc(i.t)}</h3>${i.bn ? `<p class="fine bn" lang="bn">${esc(i.bn)}</p>` : ""}
           <p>${esc(i.x)}</p>
           ${i.nums.length ? `<ul class="nums">${i.nums.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("")}</ul>` : ""}

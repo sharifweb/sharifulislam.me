@@ -136,14 +136,14 @@ export const experience = [
 ];
 
 export const education = [
-  { school: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00 · 85% merit tuition waiver", story: "diu",
+  { school: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00, 85% merit tuition waiver", story: "diu",
     points: [
       "Completed 47 courses and 136 credits, with A+ in 36 of them, across 300+ tests, exams and presentations",
       "Major courses: Production and Operation Management, Project Management, Management Information System, Research Methodology, Human Resource Management, Business and Web Analytics, Principles of Marketing, Entrepreneurship in IT, Database Management System, and more",
       "Four years of working alongside my studies, with 8+ international accomplishments along the way",
       "Co-founded the ITM Academic Mentorship Program (Spring 2026); Hult Prize DIU 2023 finalist; Case Study Competition 2025 Champion"
     ] },
-  { school: "Mälardalen University, Sweden", logo: "mdu", url: "https://www.mdu.se/en", degree: "Erasmus+ KA171 exchange semester", dates: "Jan 2024 – Jun 2024", grade: "30 ECTS · fully funded", story: "erasmus-sweden",
+  { school: "Mälardalen University, Sweden", logo: "mdu", url: "https://www.mdu.se/en", degree: "Erasmus+ KA171 exchange semester", dates: "Jan 2024 – Jun 2024", grade: "30 ECTS, fully funded", story: "erasmus-sweden",
     points: [
       "Artificial Intelligence 2; Smart Digital Platforms: Cloud Computing, Security and Big Data; The Internationalisation Process of Companies; Swedish for Foreign Students, level 1",
       "Volunteer company host at Högvarv VT24, the student union career fair (Fortifikationsverket, Swecon, Nordea)"
@@ -218,7 +218,7 @@ export const odommo = {
   page: "https://www.facebook.com/odommo.19",
   stats: [
     { n: "300+", l: "volunteers" }, { n: "7", l: "districts" }, { n: "30+", l: "partner organisations" },
-    { n: "170+", l: "documented activities since 2018" }, { n: "5,000+", l: "books exchanged, 2024–25" },
+    { n: "2018", l: "founded in class 10, Gafargaon" }, { n: "5,000+", l: "books exchanged, 2024–25" },
     { n: "2,000+", l: "female students reached by the Pad Bank" }, { n: "3rd", l: "Oitijjhya Book Influencer Award 2025" },
     { n: "1 of 1,301", l: "Iris Prize 2026 Global Runner-Up" }
   ],
@@ -234,10 +234,10 @@ export const odommo = {
 
 // Odommo year cards; each opens a detail page built from the archive (odommo-archive.js)
 export const odommoYears = [
-  { y: "2018", img: "img/od-blanket-2018.jpg", c: "Founded in class 10; first winter blanket drive with no funding" },
-  { y: "2019", img: "img/od-y2019-boishakh.jpg", c: "27 events in the first year; Pohela Boishakh procession and cycle rallies" },
+  { y: "2018", img: "img/od-y2018-street-school.jpg", c: "Founded in class 10; first class at a street-children school and the first winter blanket drive" },
+  { y: "2019", img: "img/od-y2019-cycle-rally.jpg", c: "Cycling for public awareness rallies and the first anniversary" },
   { y: "2020", img: "img/od/2020-10-08_post-338872266788_img-1.jpg", c: "COVID-19 food aid, Eid Salami and the Pad Project launch" },
-  { y: "2021", img: "img/od/2021-slide3-food-aid.jpg", c: "Pad Bank, Project Swabolombi and the fourth executive committee" },
+  { y: "2021", img: "img/od/2021-01-ushnotar-chhoya-s3.jpg", c: "Winter clothes drive (Ushnotar Chhoya, Season 3), Pad Bank and Project Swabolombi" },
   { y: "2022", img: "img/od-y2022-pathagar.jpg", c: "Odommo '19 Pathagar opens; flood relief in Sylhet and Sunamganj" },
   { y: "2023", img: "img/od-library-van.jpg", c: "Mobile library van and book exchange festivals" },
   { y: "2024", img: "img/od-y2024-lcoy.jpg", c: "Renamed Odommo '19 Youth Foundation; LCOY Bangladesh partner" },
@@ -247,8 +247,8 @@ export const odommoYears = [
 
 export const research = [
   { kind: "Published paper", year: "2025", title: "A Global Mutirão in the Classroom: A National Curriculum Policy for Bangladesh to Build Youth Capacity for Green Jobs in Alignment with the SAA and ACE", venue: "BUE Scholar, The British University in Egypt (COP30 Simulation)", html: 'Policy paper written during the COP30 Simulation capacity-building phase under the supervision of Dr. Doaa Ayoub (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a>). Ranked among the top 10 delegate papers and presented in Cairo.', url: "https://buescholar.bue.edu.eg/cop30/28", cta: "Read the paper" },
-  { kind: "Policy paper", year: "2026", title: "From Warning to Empowering: Leveraging Bangladesh's Cyclone Preparedness Programme to Deliver Action for Climate Empowerment", venue: "COP31 Simulation, online capacity-building phase · Theme: Youth, ACE & Capacity Building", html: 'Prepared under the supervision of Ms. Renad Awad and Dr. Rasha Tawfiq (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a>) and Dr. Ragaa Magdy (<a href="https://www.acu.edu.eg/" target="_blank" rel="noopener">Ahram Canadian University</a>). Submitted 31 Jul 2026.', url: "https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action", cta: "About the COP31 Simulation" },
-  { kind: "BSc thesis", year: "2026", title: "Why Is 'Roof-to-Grid' Lagging Among Building Owners in Bangladesh? Policy Recommendations to Accelerate Net Metering System Adoption", venue: "Daffodil International University · Grade A+", html: 'Supervisor: <a href="https://faculty.daffodilvarsity.edu.bd/profile/itm/ashikur.html" target="_blank" rel="noopener">Dr. Ashikur Rahman</a>. Qualitative study with 30 building owners in 10 districts across 6 divisions, using Behavioral Reasoning Theory, Innovation Resistance Theory and Diffusion of Innovations. Found 6 barrier and 5 driver themes and proposed 6 lines of policy recommendations.' },
+  { kind: "Policy paper", year: "2026", title: "From Warning to Empowering: Leveraging Bangladesh's Cyclone Preparedness Programme to Deliver Action for Climate Empowerment", venue: "COP31 Simulation, online capacity-building phase, Theme: Youth, ACE & Capacity Building", html: 'Prepared under the supervision of Ms. Renad Awad and Dr. Rasha Tawfiq (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a>) and Dr. Ragaa Magdy (<a href="https://www.acu.edu.eg/" target="_blank" rel="noopener">Ahram Canadian University</a>). Submitted 31 Jul 2026.', url: "https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action", cta: "About the COP31 Simulation" },
+  { kind: "BSc thesis", year: "2026", title: "Why Is 'Roof-to-Grid' Lagging Among Building Owners in Bangladesh? Policy Recommendations to Accelerate Net Metering System Adoption", venue: "Daffodil International University, Grade A+", html: 'Supervisor: <a href="https://faculty.daffodilvarsity.edu.bd/profile/itm/ashikur.html" target="_blank" rel="noopener">Dr. Ashikur Rahman</a>. Qualitative study with 30 building owners in 10 districts across 6 divisions, using Behavioral Reasoning Theory, Innovation Resistance Theory and Diffusion of Innovations. Found 6 barrier and 5 driver themes and proposed 6 lines of policy recommendations.' },
   { kind: "Ongoing research", ongoing: true, year: "2026", title: "Used cooking oil from Dhaka's hotels: who sells it informally, and how to bring them into formal channels", venue: "In progress", html: 'Supervisor: <a href="https://faculty.daffodilvarsity.edu.bd/profile/itm/ashikur.html" target="_blank" rel="noopener">Dr. Ashikur Rahman</a>. Hotels in Dhaka store used and burnt cooking oil for one to two months and then sell it, through either formal collectors or informal buyers. This study identifies who sells informally and why, and what would motivate them to move to formal channels, so that the oil is recycled safely instead of being dumped and harming the environment.' },
   { kind: "Group mini-article", year: "2024", title: "Feasibility and Life-Cycle Assessment of Jute Bag Exports (Bangladesh to Sweden)", venue: "Mälardalen University, Erasmus+ exchange", html: "A group study of sustainable supply chains and the environmental impact of exporting Bangladeshi jute bags to Sweden as a plastic alternative.", url: "https://docs.google.com/document/d/1xmcyQLdMI_8uvBsAKYYbzhfGsioSUACTZzpEB0ijiSk/view", cta: "Read the article" },
   { kind: "Book (co-author)", year: "2022", title: "Student with Excellency", bn: "স্টুডেন্ট উইথ এক্সিলেন্সি", venue: "Darikoma Prokashoni (দাঁড়িকমা প্রকাশনী)", html: "A Bangla guide for students on study habits and productivity, first released at the Amar Ekushey Boi Mela 2022.", url: "https://www.rokomari.com/book/224516", cta: "Order on Rokomari" }
@@ -290,9 +290,6 @@ export const admissions = [
     ["Sichuan University", "https://en.scu.edu.cn/", "Software Engineering", "Full scholarship (Belt and Road Initiative Scholarship)"] ] },
   { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
   { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction (20% of tuition)"]] },
-  { c: "India", f: "in", u: [
-    ["Brainware University", "https://www.brainwareuniversity.ac.in/", "B.Tech in Computer Science & Engineering", "Full scholarship"],
-    ["Lovely Professional University", "https://www.lpu.in/", "B.Tech in Computer Science & Engineering", "Offer letter, Oct 2022"] ] },
   { c: "Bangladesh", f: "bd", u: [
     ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "BSc in Information Technology & Management", "85% merit tuition waiver (enrolled)"],
     ["Daffodil International University", "https://daffodilvarsity.edu.bd/", "Bachelor of Entrepreneurship", "BDT 312,120 (90% scholarship offer)"] ] }

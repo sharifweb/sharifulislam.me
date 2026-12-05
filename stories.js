@@ -23,7 +23,7 @@ const L = {
 
 export const stories = {
   cop30: {
-    kicker: "Climate policy · Egypt", title: "Head of Delegation for Bangladesh, COP30 Simulation",
+    kicker: "Climate policy, Egypt", title: "Head of Delegation for Bangladesh, COP30 Simulation",
     dates: "Jul – Oct 2025", place: "Online, then Cairo, Egypt", cover: "img/r5/covers/hod.jpg",
     stats: [["130", "delegates"], ["47", "countries"], ["2,300+", "applicants"], ["Top 10", "policy paper"]],
     lead: `In 2025 ${L.bue}, with ${L.undp}, ran a simulation of the UN climate negotiations for young people. I was selected as a delegate, led the Bangladesh delegation in the bloc of Least Developed Countries, and my policy paper was ranked among the top 10.`,
@@ -59,7 +59,7 @@ export const stories = {
   },
 
   cop31: {
-    kicker: "Climate policy · 2026", title: "COP31 Simulation: selected again to represent Bangladesh",
+    kicker: "Climate policy, 2026", title: "COP31 Simulation: selected again to represent Bangladesh",
     dates: "Jun – Oct 2026", place: "Online, and the Cairo conference", cover: "img/cert-cop31.jpg",
     lead: `In 2026 ${L.bue} and ${L.undp} opened a new, separate competition for the COP31 Simulation. I applied again and was selected to represent Bangladesh for a second year.`,
     sections: [
@@ -81,7 +81,7 @@ export const stories = {
   },
 
   "erasmus-sweden": {
-    kicker: "Erasmus+ · Sweden", title: "Erasmus+ exchange semester at Mälardalen University",
+    kicker: "Erasmus+, Sweden", title: "Erasmus+ exchange semester at Mälardalen University",
     dates: "Jan – Jun 2024", place: "Västerås, Sweden", cover: "img/r5/covers/erasmus.jpg",
     stats: [["30", "ECTS credits"], ["4", "courses"], ["100%", "credits transferred"], ["6", "months, fully funded"]],
     lead: `${L.diu} nominated me for an ${A("Erasmus+", "https://erasmus-plus.ec.europa.eu/")} International Credit Mobility (KA171) scholarship, funded by the European Commission. I spent the spring semester of 2024 at ${L.mdu} in Västerås, Sweden. The scholarship covered tuition, a monthly stipend and travel.`,
@@ -113,7 +113,7 @@ export const stories = {
   },
 
   umbc: {
-    kicker: "Exchange · USA", title: "U.S. Department of State summer exchange at UMBC",
+    kicker: "Exchange, USA", title: "U.S. Department of State summer exchange at UMBC",
     dates: "9 Jul – 5 Aug 2023", place: "Baltimore, Maryland, USA", cover: "img/r5/covers/umbc.jpg",
     stats: [["10", "students from Bangladesh"], ["19", "countries at Cultural Day"], ["4", "weeks"], ["100%", "funded"]],
     lead: `In March 2023 the ${A("U.S. Embassy in Dhaka", "https://bd.usembassy.gov/")} selected me as one of a 10-member team from Bangladesh for the Summer Intensive English and Cultural Immersion Program at ${L.umbc}, run with the ${L.geist}. The programme was fully funded by the U.S. Department of State.`,
@@ -142,7 +142,7 @@ export const stories = {
   },
 
   asef: {
-    kicker: "Asia-Europe Foundation · 2026", title: "ASEF Young Leaders Summit 2026: capacity training and multiplier workshop",
+    kicker: "Asia-Europe Foundation, 2026", title: "ASEF Young Leaders Summit 2026: capacity training and multiplier workshop",
     dates: "Jun – Dec 2026", place: "Online, and Birishiri, Netrokona", cover: "img/asef-netrokona-1.jpg",
     stats: [["1 of 100", "selected"], ["3,600+", "applicants"], ["26", "youth in my workshop"], ["2,900+", "youth reached by all workshops"]],
     lead: `The ${L.asef} selected me as one of 100 young leaders from more than 3,600 applicants for the ASEFYLS 2026 Capacity Training on Anticipatory Leadership in the Arctic, run with ${A("UiT The Arctic University of Norway", "https://en.uit.no/")}.`,
@@ -170,7 +170,7 @@ export const stories = {
   },
 
   iris: {
-    kicker: "Odommo '19 · 2026", title: "Iris Prize 2026: Global Runner-Up, STEM Prize",
+    kicker: "Odommo '19, 2026", title: "Iris Prize 2026: Global Runner-Up, STEM Prize",
     dates: "Nov 2026", place: "Gafargaon and Mymensingh, Bangladesh", cover: "img/iris/street-drama.jpg",
     stats: [["1,301", "applications"], ["108", "countries"], ["Runner-Up", "STEM Prize, global"]],
     lead: `Odommo '19's project "Zero Plastic Movement: City to River" was named Global Runner-Up in the STEM Prize category of the Iris Prize 2026, run by ${L.iris} in the UK, from 1,301 applications in 108 countries.`,
@@ -198,7 +198,7 @@ export const stories = {
 
   lecturer: {
     flat: true,
-    kicker: "Teaching · DIU", title: "Lecturer, Department of Information Technology & Management",
+    kicker: "Teaching, DIU", title: "Lecturer, Department of Information Technology & Management",
     dates: "Sep 2026 – Present", place: "Daffodil International University, Dhaka", cover: "img/diu-presenting.jpg",
     stats: [["4", "courses in Fall 2026"], ["3", "ITM podcasts"], ["120 h", "TEFL, with Distinction"], ["30", "students in my free course"]],
     lead: `In September 2026 I joined the ${L.itm} at ${L.diu} as a Lecturer, the same department where I had just completed my BSc with a CGPA of 3.91.`,
@@ -226,27 +226,27 @@ export const stories = {
   },
 
   beige: {
-    kicker: "Beige Corporation · USA (remote)", title: "My journey at Beige Corporation",
+    kicker: "Beige Corporation, USA (remote)", title: "My journey at Beige Corporation",
     dates: "Oct 2024 – Sep 2026", place: "Los Angeles, USA (remote, US hours)", cover: "img/g2/beige-diu-job-utsob.jpg",
     stats: [["4", "positions"], ["5", "functions coordinated"], ["9", "SOPs written"], ["~10 h", "a month saved by automation"]],
     lead: `${L.beige} is a photo and video production booking company in West Hollywood, California, with lines in 13 US cities. I worked for it remotely from Dhaka on US hours, starting in sales and moving into operations and accounts.`,
     sections: [
-      { h: "Operations & Accounts Associate · May – Sep 2026", ul: [
+      { h: "Operations & Accounts Associate, May – Sep 2026", ul: [
         "Owned accounts receivable, invoicing and crew-partner payments; point person for accounts payable",
         "Reconciled 2 years of revenue (2025 to 2026) against bank, Zelle and Cash App records",
         "Calculated monthly sales commissions and reported outstanding receivables to the CEO",
         "Led software cost reviews" ] },
-      { h: "Operations Manager · Dec 2025 – Feb 2026", ul: [
+      { h: "Operations Manager, Dec 2025 – Feb 2026", ul: [
         "Coordinated 5 functions: sales, production, marketing, accounting and HR",
         "Worked directly with the CEO and COO",
         "Hired and onboarded new sales representatives" ] },
-      { h: "Assistant Sales Manager · Mar – Nov 2025", ul: [
+      { h: "Assistant Sales Manager, Mar – Nov 2025", ul: [
         "Wrote 9 SOPs, including sales onboarding, objection handling, lead ownership and the sales-to-client-success handoff",
         "Built a CRM and Slack-to-Thumbtack lead-routing automation that saved about 10 hours a month",
         "Monitored representative performance, reviewed call scripts and prepared pipeline reports",
         "Escalation point for active client projects",
         "This work formed my DIU industrial placement (Sales & Operations), graded A+" ] },
-      { h: "Sales Representative · Oct 2024 – Feb 2025", ul: [
+      { h: "Sales Representative, Oct 2024 – Feb 2025", ul: [
         "Handled inbound leads for photo and video shoots across 13 US city phone lines",
         "Averaged about USD 15,000 a month in closed deals",
         "Promoted to Assistant Sales Manager after four months" ] },
@@ -259,25 +259,25 @@ export const stories = {
   },
 
   tenms: {
-    kicker: "10 Minute School · Dhaka", title: "My journey at 10 Minute School",
+    kicker: "10 Minute School, Dhaka", title: "My journey at 10 Minute School",
     dates: "Jul 2020 – Dec 2023", place: "Dhaka, hybrid", cover: "img/g2/10ms-affiliates-meetup.jpg",
     stats: [["5,500+", "affiliates supported"], ["21", "hired for my team"], ["559", "certificates automated"], ["3.5", "years"]],
     lead: `${L.tenms} is Bangladesh's largest online education platform. I started as one of its affiliates while in college and grew into its sales and affiliate team.`,
     sections: [
-      { h: "Project Executive, Sales (Affiliation) · Sep – Dec 2023", ul: [
+      { h: "Project Executive, Sales (Affiliation), Sep – Dec 2023", ul: [
         "Oversaw an affiliate base of 5,500+ across Messenger, the affiliate page inbox, grievance forms and dashboard live chat",
         "Wrote the 2024 Affiliate Acquisition go-to-market plan, targeting 2,500 new affiliates",
         "Created 3 pitch decks and wrote 18 outreach email templates",
         "Ran the monthly Top 20 affiliate rankings and the October 2023 Top 20 meetup" ] },
-      { h: "Affiliate Coordinator & Sales Advisor · Jun 2022 – Aug 2023", ul: [
+      { h: "Affiliate Coordinator & Sales Advisor, Jun 2022 – Aug 2023", ul: [
         "Led the Affiliate Acquisition Project from November 2022: screened about 197 applicants and hired a team of 21",
         "Set daily KPIs, payroll and evaluation; built the grievance form and the central tracking sheet",
         "Automated 559 Sales Target Challenge certificates and produced 314 payment receipt PDFs",
         "Recorded 6 Loom tutorials and coached new Sales Advisors; ran the 10.10, 11.11 and First Sale Webinar campaigns",
         "Organised affiliate meetups and award events; sat on the interview panel for new team members" ] },
-      { h: "Content Typist · Jun 2021 – Oct 2022", ul: ["Typed course content for the HSC 2022 Crash Course; certificate in October 2022"] },
-      { h: "Retention Coordinator · Sep 2021 – May 2022", ul: ["Weekend retention team: about 50 calls a day to learners"] },
-      { h: "Affiliate Partner · Jul 2020 – Dec 2023", ul: ["Silver Affiliate (January 2022)", "Top 120 affiliates, October to November 2021"] }
+      { h: "Content Typist, Jun 2021 – Oct 2022", ul: ["Typed course content for the HSC 2022 Crash Course; certificate in October 2022"] },
+      { h: "Retention Coordinator, Sep 2021 – May 2022", ul: ["Weekend retention team: about 50 calls a day to learners"] },
+      { h: "Affiliate Partner, Jul 2020 – Dec 2023", ul: ["Silver Affiliate (January 2022)", "Top 120 affiliates, October to November 2021"] }
     ],
     facts: [["Organisation", "10 Minute School"], ["Dates", "Jul 2020 – Dec 2023"], ["Roles", "5, from affiliate to Project Executive"]],
     photos: [{ h: "With the 10 Minute School community", list: ["img/g2/10ms-affiliates-meetup.jpg", "img/g-speak-10ms.jpg"] }],
@@ -286,7 +286,7 @@ export const stories = {
   },
 
   odommo: {
-    kicker: "Non-profit leadership · 2018 – present", title: "Odommo '19 Youth Foundation",
+    kicker: "Non-profit leadership, 2018 – present", title: "Odommo '19 Youth Foundation",
     dates: "Oct 2018 – Present", place: "Gafargaon, Mymensingh, Bangladesh", cover: "img/iris/human-chain.jpg",
     stats: odommo.stats.slice(0, 4).map(s => [s.n, s.l]),
     lead: odommo.intro,
@@ -318,7 +318,7 @@ export const stories = {
   },
 
   diu: {
-    kicker: "Education · Bangladesh", title: "BSc in Information Technology & Management",
+    kicker: "Education, Bangladesh", title: "BSc in Information Technology & Management",
     dates: "Jul 2022 – Aug 2026", place: "Daffodil International University, Dhaka", cover: "img/g2/diu-research-presentation.jpg",
     stats: [["3.91", "CGPA of 4.00"], ["47", "courses"], ["136", "DIU credits"], ["36", "A+ grades"], ["300+", "tests, exams and presentations"], ["8+", "international accomplishments"]],
     lead: `I studied Information Technology & Management at ${L.diu} on an 85% merit tuition waiver, held every semester, while working, travelling on exchanges and running Odommo '19. The ${L.itm} later hired me as a Lecturer.`,
@@ -347,7 +347,7 @@ export const stories = {
   },
 
   usue: {
-    kicker: "Virtual mobility · Russia", title: "Ural State University of Economics",
+    kicker: "Virtual mobility, Russia", title: "Ural State University of Economics",
     dates: "Sep – Dec 2023", place: "Online, Yekaterinburg, Russia", cover: "",
     lead: `A full-scholarship virtual academic mobility semester at ${A("Ural State University of Economics (USUE)", "https://www.usue.ru/")}, arranged through DIU. I was accepted on 7 May 2023 and signed the learning agreement in June 2023.`,
     sections: [
@@ -364,7 +364,7 @@ export const stories = {
   },
 
   uthm: {
-    kicker: "Virtual credit mobility · Malaysia", title: "Universiti Tun Hussein Onn Malaysia",
+    kicker: "Virtual credit mobility, Malaysia", title: "Universiti Tun Hussein Onn Malaysia",
     dates: "Mar – Jul 2023", place: "Online, Johor, Malaysia", cover: "img/cert-uthm.jpg",
     lead: `A full-scholarship credit mobility semester with the Faculty of Technology Management and Business at ${A("Universiti Tun Hussein Onn Malaysia (UTHM)", "https://www.uthm.edu.my/")}, after a DIU selection interview in January 2023.`,
     sections: [
@@ -380,7 +380,7 @@ export const stories = {
   },
 
   college: {
-    kicker: "Higher Secondary · 2019 – 2021", title: "Shahid Syed Nazrul Islam College, Mymensingh",
+    kicker: "Higher Secondary, 2019 – 2021", title: "Shahid Syed Nazrul Islam College, Mymensingh",
     dates: "2019 – 2021", place: "Mymensingh, Bangladesh", cover: "img/r5/story/college/farewell.jpg",
     stats: [["5.00", "GPA (HSC, Science)"], ["11th", "Bangladesh Olympiad in Informatics"], ["1st", "national, Rover Talent Hunt (Qirat)"]],
     lead: "I studied Higher Secondary Science here, through the COVID years, while debating, competing in olympiads and building Odommo '19.",
@@ -403,7 +403,7 @@ export const stories = {
   },
 
   school: {
-    kicker: "Secondary · 2014 – 2019", title: "Gafargaon Islamia Govt. High School",
+    kicker: "Secondary, 2014 – 2019", title: "Gafargaon Islamia Govt. High School",
     dates: "2014 – 2019", place: "Gafargaon, Mymensingh, Bangladesh", cover: "img/od-blanket-2018.jpg",
     stats: [["5.00", "GPA (SSC, Science)"], ["10th", "JSC scholarship, Gafargaon Upazila"], ["1906", "year the school was founded"]],
     lead: "My secondary school, founded in 1906. Odommo '19 was born on its field in October 2018, when I was in class 10.",
@@ -429,7 +429,7 @@ export const stories = {
   },
 
   "efyl-warsaw": {
-    kicker: "Poland · 2024", title: "European Forum of Young Leaders, Warsaw",
+    kicker: "Poland, 2024", title: "European Forum of Young Leaders, Warsaw",
     dates: "17 – 19 Apr 2024", place: "Warsaw, Poland", cover: "img/warsaw-team.jpg",
     stats: [["558", "applications"], ["3", "days"], ["100%", "funded"]],
     lead: `The European Forum of Young Leaders is organised by ${A("FRSE", "https://www.frse.org.pl/en")}, the Polish National Agency for Erasmus+. I was selected from 558 applications.`,
@@ -448,7 +448,7 @@ export const stories = {
   },
 
   "asecu-kielce": {
-    kicker: "Poland · 2024", title: "2nd ASECU Youth Winter School",
+    kicker: "Poland, 2024", title: "2nd ASECU Youth Winter School",
     dates: "21 – 26 Mar 2024", place: "Kielce, Poland", cover: "img/asecu-collage.jpg",
     lead: `I was one of three DIU students at the ${A("2nd ASECU Youth Winter School", "https://asecu.gr/2nd-asecu-youth-winter-school/")}, hosted by ${A("Jan Kochanowski University", "https://ujk.edu.pl/")} with the ${A("Nicolaus Copernicus Academy", "https://akademiakopernikanska.gov.pl/international-winter-school-on-the-future-of-the-three-seas-region-english-translation")}.`,
     sections: [
@@ -464,7 +464,7 @@ export const stories = {
   },
 
   hungary: {
-    kicker: "Hungary · 2024", title: "Sustainable Mindset, Erasmus+ training course",
+    kicker: "Hungary, 2024", title: "Sustainable Mindset, Erasmus+ training course",
     dates: "24 May – 1 Jun 2024", place: "Hollókő, Hungary", cover: "img/r5/covers/hungary.jpg",
     lead: `An ${A("Erasmus+ training course on sustainability", "https://salto-youth.net/tools/european-training-calendar/training/sustainable-mindset.12182")} for youth workers, held in the UNESCO World Heritage village of Hollókő and recognised with a Youthpass.`,
     sections: [

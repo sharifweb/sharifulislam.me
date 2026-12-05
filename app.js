@@ -4,7 +4,7 @@ import {
   volunteering, skills, languages, gallery, orgs, orgInfo
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
-import { initFx, constellation } from "./fx.js";
+import { initFx } from "./fx.js";
 import GCROP from "./gcrop.json";
 import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
 
@@ -26,9 +26,8 @@ $("#badges").innerHTML = profile.badges.map(b =>
   hero.addEventListener("pointermove", e => {
     const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px");
-    if (!still) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
+    if (false) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
   });
-  constellation(hero, $("#heroCanvas"));
 })();
 
 // Fast typewriter: types each role quickly, holds briefly, erases quickly.
@@ -108,9 +107,9 @@ $("#timeline").innerHTML = experience.map(e => {
   const shown = e.points.slice(0, 2), rest = e.points.slice(2);
   return `<li class="tl rv" data-y0="${e.y0}" data-y1="${e.y1}">
     <article class="card">
-      <div class="when">${esc(e.dates)} · ${esc(e.type)}</div>
+      <div class="when">${esc(e.dates)}<i class="sep"></i>${esc(e.type)}</div>
       <div class="tl-head">${logoTile(orgInfo, e.logo, e.org)}<div><h3>${esc(e.role)}</h3>
-      <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)} · ${esc(e.place)}</p></div></div>
+      <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)}<i class="sep"></i>${esc(e.place)}</p></div></div>
       <ul>${shown.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       ${rest.length ? `<details><summary>+${rest.length} more</summary><ul>${rest.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
       <div class="card-foot"><ul class="tags">${e.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul><a class="more" href="${storyUrl(e.story || expSlug(e))}" ${NEW}>Full page</a></div>
@@ -194,7 +193,7 @@ $("#edu").innerHTML = education.map(e =>
   $("#countries").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(b.dataset.c); fig.scrollIntoView({ behavior: "smooth", block: "center" }); } });
 })();
 $("#journeys").innerHTML = journeys.map(j =>
-  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}><img src="${j.img}" alt="" loading="lazy"><div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)} · ${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
+  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}><img src="${j.img}" alt="" loading="lazy"><div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)}<i class="sep"></i>${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
 $("#virtual").innerHTML = virtualPrograms.map(v => `<li>${esc(v)}</li>`).join("");
 
 /* ---------- odommo ---------- */
@@ -212,7 +211,7 @@ $("#researchList").innerHTML = research.map(r =>
 
 /* ---------- honours, admissions ---------- */
 $("#honorList").innerHTML = honors.map(h => {
-  const inner = `<b>${esc(h.title)}</b><small>${esc(h.by)}${h.note ? " · " + esc(h.note) : ""}</small>`;
+  const inner = `<b>${esc(h.title)}</b><small>${esc(h.by)}${h.note ? '<i class="sep"></i>' + esc(h.note) : ""}</small>`;
   return `<li><span class="y">${esc(h.year)}</span><div>${h.slug ? `<a href="${storyUrl(h.slug)}" ${NEW}>${inner}</a>` : inner}</div></li>`;
 }).join("");
 const admCard = a =>
@@ -225,7 +224,7 @@ const admCard = a =>
 
 /* ---------- certificates ---------- */
 $("#certs").innerHTML = certs.map((c, i) =>
-  `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)} · ${esc(c.d)}</small></div></button>`).join("");
+  `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)}<i class="sep"></i>${esc(c.d)}</small></div></button>`).join("");
 $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert"); if (b) openLightbox(certs.map(c => ({ img: c.img, c: `${c.t}, ${c.by}, ${c.d}` })), +b.dataset.i); });
 $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
@@ -233,7 +232,7 @@ $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also<
 const VOL_C = ["#7b3fe4", "#0e9f8f", "#e0558a", "#2f6fed", "#f08c2e", "#2fa36b", "#c4469e", "#1d9bd1", "#d4a017", "#5b4ce0"];
 let volN = 0;
 const volCard = v =>
-  `<article class="card rv" style="--c:${VOL_C[volN++ % VOL_C.length]}"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
+  `<article class="card rv" style="--c:${VOL_C[volN++ % VOL_C.length]}"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)}<i class="sep"></i>${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
 { // two columns balanced by text length, so short cards don't leave big gaps
   const cols = [[], []], h = [0, 0];
   volunteering.forEach(v => { const w = 160 + (v.role + v.org + (v.x || "")).length + (v.list || []).reduce((n, i) => n + i.length + 40, 0); const i = h[0] <= h[1] ? 0 : 1; cols[i].push(v); h[i] += w; });
