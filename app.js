@@ -113,7 +113,7 @@ $("#timeline").innerHTML = experience.map(e => {
       <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)}<i class="sep"></i>${esc(e.place)}</p></div></div>
       <ul>${shown.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       ${rest.length ? `<details><summary>+${rest.length} more</summary><ul>${rest.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
-      <div class="card-foot"><ul class="tags">${e.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul><a class="more" href="${storyUrl(e.story || expSlug(e))}" ${NEW}>Full page</a></div>
+      <div class="card-foot"><span></span><a class="more" href="${storyUrl(e.story || expSlug(e))}" ${NEW}>Full page</a></div>
     </article></li>`;
 }).join("");
 (() => {
