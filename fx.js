@@ -79,4 +79,47 @@ export function viewCursor(sel = ".ph, .yr, .jr, .hl, .prog, .cert") {
   }, { passive: true });
 }
 
-export function initFx() { scrollProgress(); tilt(); headingReveal(); darkSectionFx(); }
+
+// Spotlight cards: a soft glow and a lit border follow the cursor inside each card.
+export function spotlight(sel = ".card, .explore a, .hl, .iam > *, .jr, .prog, .cert, .yr") {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const seen = new WeakSet();
+  const arm = el => {
+    if (seen.has(el)) return; seen.add(el);
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    const s = document.createElement("i"); s.className = "spot"; s.setAttribute("aria-hidden", "true"); el.appendChild(s);
+  };
+  document.addEventListener("pointerover", e => { const el = e.target.closest && e.target.closest(sel); if (el) arm(el); }, { passive: true });
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(sel); if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--sx", e.clientX - r.left + "px"); el.style.setProperty("--sy", e.clientY - r.top + "px");
+  }, { passive: true });
+}
+
+// Magnetic buttons: the button leans a few pixels toward the cursor.
+export function magnetic(sel = ".btn, .social a, .sk-all") {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(sel); if (!el) return;
+    const r = el.getBoundingClientRect(), dx = (e.clientX - r.left - r.width / 2) / r.width, dy = (e.clientY - r.top - r.height / 2) / r.height;
+    el.style.translate = `${(dx * 10).toFixed(1)}px ${(dy * 8).toFixed(1)}px`;
+    if (!el._mag) { el._mag = 1; el.addEventListener("pointerleave", () => { el.style.translate = ""; }); }
+  }, { passive: true });
+}
+
+// Count-up for any number list (e.g. the Odommo figures) when it scrolls into view.
+export function countUp(sel = "#odStats b") {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const b = e.target, m = b.textContent.trim().match(/^([\d,]+)(\+?)$/); if (!m) return;
+    const n = +m[1].replace(/,/g, ""); if (!m[1].includes(",") && n >= 1900 && n <= 2100) return;
+    const t0 = performance.now(), d = 1200;
+    const f = t => { const p = Math.min(1, (t - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US") + m[2]; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }), { threshold: .6 });
+  document.querySelectorAll(sel).forEach(b => io.observe(b));
+}
+
+export function initFx() { scrollProgress(); tilt(); headingReveal(); darkSectionFx(); spotlight(); magnetic(); countUp(); }

@@ -845,3 +845,14 @@ body { font-size: 14.5px; line-height: 1.62; }
 
 /* orbit flags: centre the flag ring on the dashed orbit so all 8 programme flags circle the photo */
 .orb-flags { position: absolute; inset: 0; }
+
+/* spotlight cards (fx.js): glow + lit border that follow the cursor */
+.spot { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), rgba(139,77,255,.13), transparent 60%); }
+.spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), rgba(244,182,63,.95), rgba(139,77,255,.7) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+:hover > .spot { opacity: 1; }
+[data-theme="dark"] .spot { background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), rgba(196,166,255,.12), transparent 60%); }
+/* magnetic buttons ease back smoothly */
+.btn, .social a, .sk-all { transition-property: translate, transform, box-shadow, background, border-color, color; transition-duration: .35s; }
