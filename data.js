@@ -11,7 +11,9 @@ export const profile = {
   links: [
     { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/sharif-link" },
     { label: "Google Scholar", icon: "scholar", url: "https://scholar.google.com/citations?user=Bl_d9EEAAAAJ" },
-    { label: "Facebook", icon: "facebook", url: "https://www.facebook.com/name.sharif" }
+    { label: "Facebook", icon: "facebook", url: "https://www.facebook.com/name.sharif" },
+    { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/md_sharif_insta/" },
+    { label: "X (Twitter)", icon: "x", url: "https://x.com/sharif_twi" }
   ],
   // Typed one after another in the hero
   roles: [
@@ -287,7 +289,7 @@ export const admissions = [
     ["New York University Shanghai", "https://shanghai.nyu.edu/", "Class of 2026", "USD 54,900 a year merit scholarship (94% of tuition and fees)"],
     ["Sichuan University", "https://en.scu.edu.cn/", "Software Engineering", "Full scholarship (Belt and Road Initiative Scholarship)"] ] },
   { c: "Spain", f: "es", u: [["Saint Louis University, Madrid", "https://www.slu.edu/madrid/", "Computer Science (Honors Program invitation)", "EUR 4,600 per semester, Iñigo merit scholarship"]] },
-  { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction"]] },
+  { c: "Japan", f: "jp", u: [["Ritsumeikan University", "https://en.ritsumei.ac.jp/", "College of Policy Science", "Tuition reduction (20% of tuition)"]] },
   { c: "India", f: "in", u: [
     ["Brainware University", "https://www.brainwareuniversity.ac.in/", "B.Tech in Computer Science & Engineering", "Full scholarship"],
     ["Lovely Professional University", "https://www.lpu.in/", "B.Tech in Computer Science & Engineering", "Offer letter, Oct 2022"] ] },

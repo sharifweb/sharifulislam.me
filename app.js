@@ -5,6 +5,7 @@ import {
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
 import { initFx, constellation } from "./fx.js";
+import GCROP from "./gcrop.json";
 import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
 
 const NEW = 'target="_blank" rel="noopener"';
@@ -229,21 +230,33 @@ $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert")
 $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
 /* ---------- volunteering, skills, languages ---------- */
+const VOL_C = ["#7b3fe4", "#0e9f8f", "#e0558a", "#2f6fed", "#f08c2e", "#2fa36b", "#c4469e", "#1d9bd1", "#d4a017", "#5b4ce0"];
+let volN = 0;
 const volCard = v =>
-  `<article class="card rv"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
+  `<article class="card rv" style="--c:${VOL_C[volN++ % VOL_C.length]}"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)} · ${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
 { // two columns balanced by text length, so short cards don't leave big gaps
   const cols = [[], []], h = [0, 0];
   volunteering.forEach(v => { const w = 160 + (v.role + v.org + (v.x || "")).length + (v.list || []).reduce((n, i) => n + i.length + 40, 0); const i = h[0] <= h[1] ? 0 : 1; cols[i].push(v); h[i] += w; });
   $("#volList").innerHTML = cols.map(c => `<div class="vol-col">${c.map(volCard).join("")}</div>`).join("");
 }
-$("#skillList").innerHTML = skills.map(s => `<article class="card rv"><h3>${esc(s.g)}</h3><ul class="tags">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
-$("#langs").innerHTML = languages.map(l => `<div class="card lang rv" style="--p:${l.p}%"><b>${esc(l.l)}</b><small>${esc(l.v)}</small><div class="bar"><i></i></div></div>`).join("");
+{ // skills: one compact panel, a coloured row per group; languages as ring meters
+  const SK_C = ["#7b3fe4", "#0e9f8f", "#2fa36b", "#2f6fed"];
+  const SK_I = [
+    '<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/>',
+    '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+    '<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 8v6M9 11h6"/>',
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>'
+  ];
+  $("#skillList").innerHTML = skills.map((s, i) => `<div class="sk-row rv" style="--c:${SK_C[i % 4]}"><div class="sk-h"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SK_I[i % 4]}</svg></span><h3>${esc(s.g)}</h3><small>${s.s.length}</small></div><ul class="sk-chips">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  const LC = ["#7b3fe4", "#2f6fed", "#e0558a", "#d4a017"];
+  $("#langs").innerHTML = `<h3 class="lg-t">Languages</h3>` + languages.map((l, i) => `<div class="lg rv" style="--p:${l.p};--c:${LC[i % 4]}"><span class="ring"><i>${esc(l.l.slice(0, 2))}</i></span><div><b>${esc(l.l)}</b><small>${esc(l.v)}</small></div></div>`).join("") + `<a class="sk-all" href="https://www.linkedin.com/in/sharif-link/details/skills/" ${NEW}>See all 100 skills on LinkedIn <span>↗</span></a>`;
+}
 
 /* ---------- gallery (curated list + any extra photos in img/g2/manifest.json) ---------- */
 const CATS = { stage: "On stage", campus: "Campus & teaching", awards: "Awards", community: "Community", workshops: "Workshops", abroad: "Abroad", climate: "Climate & COP30" };
 function renderGallery(list) {
   $("#galleryGrid").innerHTML = list.map((g, i) =>
-    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="${esc(g.c)}" loading="lazy"><figcaption>${esc(g.c)}</figcaption></button>`).join("");
+    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="${esc(g.c)}" loading="lazy"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
   const n = c => list.filter(g => g.cat === c).length;
   $("#galFilters").innerHTML = [`<button class="chip" type="button" data-c="all" aria-pressed="true">All<sup>${list.length}</sup></button>`]
     .concat(Object.entries(CATS).filter(([c]) => n(c)).map(([c, l]) => `<button class="chip" type="button" data-c="${c}" aria-pressed="false">${l}<sup>${n(c)}</sup></button>`)).join("");
@@ -278,11 +291,12 @@ $("#copyBtn").onclick = () => navigator.clipboard?.writeText(profile.email).then
 const ICONS = {
   linkedin: '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>',
   scholar: '<path fill="currentColor" d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27C17.79 11.26 15.13 9.5 12 9.5s-5.79 1.76-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>',
+  instagram: '<path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>',
+  x: '<path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/>',
   facebook: '<path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/>'
 };
 $("#footLinks").innerHTML = profile.links.map(l => `<li><a href="${l.url}" ${NEW}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[l.icon] || ""}</svg>${esc(l.label)}</a></li>`).join("");
 $("#cvBtn").href = profile.cv;
-$("#printBtn").onclick = () => window.print();
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- nav, back-to-top / back-to-explore ---------- */
