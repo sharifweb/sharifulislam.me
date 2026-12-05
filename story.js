@@ -73,8 +73,23 @@ function bindPhotos(groups) {
   $$(".story-photos .ph").forEach(b => b.addEventListener("click", () => openLightbox(list, +b.dataset.i)));
 }
 
-async function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys, orgs, next, flat }) {
+// Per-page title, description and canonical link for search engines and link previews.
+function setMeta(title, desc) {
   document.title = `${title} | Md. Shariful Islam`;
+  const text = String(desc || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  const d = (text || `${title}: from the portfolio of Md. Shariful Islam (Shariful Islam), Bangladesh.`);
+  const dd = d.length > 158 ? d.slice(0, 155).replace(/\s+\S*$/, "") + "…" : d;
+  const put = (sel, make) => { let el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; };
+  put('meta[name="description"]', () => { const m = document.createElement("meta"); m.name = "description"; return m; }).content = dd;
+  const url = `https://www.sharifulislam.me/story.html?s=${encodeURIComponent(slug)}`;
+  put('link[rel="canonical"]', () => { const l = document.createElement("link"); l.rel = "canonical"; return l; }).href = url;
+  for (const [k, v] of [["og:title", `${title} | Md. Shariful Islam`], ["og:description", dd], ["og:url", url]]) {
+    put(`meta[property="${k}"]`, () => { const m = document.createElement("meta"); m.setAttribute("property", k); return m; }).content = v;
+  }
+}
+
+async function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys, orgs, next, flat }) {
+  setMeta(title, lead);
   let groups = photoGroups(photos, title);
   const draw = () => {
     root.innerHTML = hero(kicker, title, meta, cover, orgs || []) +
@@ -148,7 +163,7 @@ function render() {
     const y = m[1], card = odommoYears.find(o => o.y === y);
     const SKIP = /recruit|council|election|committee (formed|takes)|form launched|registration form|best volunteer|bangabandhu|mujib|junior team|advisory board/i;
     const items = odommoArchive[y].filter(i => (i.img || i.keep) && i.link && !SKIP.test(i.t + " " + i.x));
-    document.title = `Odommo '19 in ${y} | Md. Shariful Islam`;
+    setMeta(`Odommo '19 in ${y}`, `Top Odommo '19 Youth Foundation events in ${y}, co-founded by Md. Shariful Islam. ${card ? card.c : ""}`);
     const pics = items.filter(i => i.img).map(i => ({ img: i.img, c: `${i.t} (${i.d})` }));
     root.innerHTML = hero("Odommo '19 Youth Foundation", `Odommo '19 in ${y}`, [card ? card.c : ""], "", ["odommo"]) +
       `<div class="wrap"><div class="story"><div class="story-body">

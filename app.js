@@ -256,7 +256,7 @@ const volCard = v =>
 const CATS = { stage: "On stage", campus: "Campus & teaching", awards: "Awards", community: "Community", workshops: "Workshops", abroad: "Abroad", climate: "Climate & COP30" };
 function renderGallery(list) {
   $("#galleryGrid").innerHTML = list.map((g, i) =>
-    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="${esc(g.c)}" loading="lazy"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
+    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="Md. Shariful Islam: ${esc(g.c)}" loading="lazy"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
   const n = c => list.filter(g => g.cat === c).length;
   $("#galFilters").innerHTML = [`<button class="chip" type="button" data-c="all" aria-pressed="true">All<sup>${list.length}</sup></button>`]
     .concat(Object.entries(CATS).filter(([c]) => n(c)).map(([c, l]) => `<button class="chip" type="button" data-c="${c}" aria-pressed="false">${l}<sup>${n(c)}</sup></button>`)).join("");

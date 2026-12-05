@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node tools/fetch-logos.mjs",
+    "prebuild": "node tools/fetch-logos.mjs && node tools/seo.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
