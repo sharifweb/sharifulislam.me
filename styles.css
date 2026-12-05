@@ -627,3 +627,47 @@ p { margin: 0 0 1em; }
 .iam article:hover p { color: rgba(255,255,255,.88); }
 .iam article:hover .iam-ico { background: rgba(255,255,255,.18); color: #fff; transform: rotate(-8deg) scale(1.08); }
 .iam h4, .iam p { transition: color .35s; }
+
+/* ---------- compact layout (smaller type, tighter sections) ---------- */
+html { font-size: 14.5px; }
+body { font-size: 14.5px; line-height: 1.62; }
+.sec { padding: 64px 0; }
+.sec-head { margin-bottom: 26px; }
+.sec-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.hero-in { min-height: 520px; }
+.stats li { padding: 20px 14px; }
+.stats b { font-size: 1.75rem; }
+/* experience: two-column compact cards */
+.timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; }
+.timeline::before, .tl::before { display: none; }
+.tl { display: block; padding: 0; }
+.tl .card { padding: 16px 18px; border-radius: 14px; border-top: 3px solid var(--teal); }
+.tl .when { padding: 0; margin: 0 0 8px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; color: var(--teal); text-transform: uppercase; }
+.tl h3 { font-size: 1rem; }
+.tl .org { font-size: .82rem; margin: 1px 0 8px; }
+.tl li, .edu li { font-size: .85rem; margin: 3px 0; line-height: 1.5; }
+.tl .tags li { font-size: .7rem; padding: 2px 8px; }
+.tl .tags { margin-top: 8px; }
+.tl .card-foot { margin-top: 8px; }
+.tl-head .lg-tile, .tl-head [data-logo] { transform: scale(.85); transform-origin: top left; }
+/* education: tighter cards */
+.edu { gap: 14px; }
+.edu article { padding: 16px 18px; border-radius: 14px; border-top: 3px solid var(--teal); }
+.edu h3 { font-size: 1rem; }
+.edu .org { font-size: .86rem; }
+.edu .grade { margin: 4px 0 6px; font-size: .76rem; }
+@media (max-width: 900px) { .timeline { grid-template-columns: 1fr; } }
+
+/* map: planes, pulses, glowing pins */
+#worldMap .plane path { fill: #f4b63f; filter: drop-shadow(0 0 4px rgba(244,182,63,.9)); }
+#worldMap .planes { opacity: 0; transition: opacity .8s 1.2s; }
+#worldMap.drawn .planes { opacity: 1; }
+#worldMap .arc { stroke: #a77bff; filter: drop-shadow(0 0 3px rgba(167,123,255,.7)); }
+#worldMap .home-pulse { fill: none; stroke: #f4b63f; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+#worldMap .home-pulse.p2 { animation-delay: 1.3s; }
+@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(5); opacity: 0; } }
+#worldMap .pin.programme { filter: drop-shadow(0 0 6px rgba(196,166,255,.9)); transition: r .2s; }
+#worldMap .pin:hover { r: 8; }
+#worldMap .lbl { font-weight: 600; paint-order: stroke; stroke: #12062a; stroke-width: 3px; }
+@media (prefers-reduced-motion: reduce) { #worldMap .home-pulse { animation: none; } }

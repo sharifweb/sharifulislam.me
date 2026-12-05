@@ -125,10 +125,10 @@ $("#highlights").innerHTML = highlights.map(h =>
 /* ---------- experience with year filter ---------- */
 const YEARS = ["2026", "2025", "2024", "2023", "2022", "Earlier"];
 $("#timeline").innerHTML = experience.map(e => {
-  const shown = e.points.slice(0, 3), rest = e.points.slice(3);
+  const shown = e.points.slice(0, 2), rest = e.points.slice(2);
   return `<li class="tl rv" data-y0="${e.y0}" data-y1="${e.y1}">
-    <div class="when">${esc(e.dates)}<br>${esc(e.type)}</div>
     <article class="card">
+      <div class="when">${esc(e.dates)} · ${esc(e.type)}</div>
       <div class="tl-head">${logoTile(orgInfo, e.logo, e.org)}<div><h3>${esc(e.role)}</h3>
       <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)} · ${esc(e.place)}</p></div></div>
       <ul>${shown.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
@@ -166,9 +166,11 @@ $("#edu").innerHTML = education.map(e =>
   const home = places.find(p => p.kind === "home"), [hx, hy] = xy(home);
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   let arcs = "", pins = "", labels = "";
-  places.filter(p => p.kind === "programme").forEach(p => {
+  let planes = "";
+  places.filter(p => p.kind === "programme").forEach((p, k) => {
     const [x, y] = xy(p), mx = (x + hx) / 2, my = Math.min(y, hy) - Math.abs(x - hx) * 0.28;
-    arcs += `<path class="arc" d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+    planes += `<g class="plane"><path d="M7 0 L-5 -5 L-3 0 L-5 5 Z M1 0 L-2 -9 L-4 -9 L-3 0 L-4 9 L-2 9 Z"/><animateMotion dur="${(6 + k * .9).toFixed(1)}s" begin="${(k * .7).toFixed(1)}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#arc${k}"/></animateMotion></g>`;
+    arcs += `<path class="arc" id="arc${k}" d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
   });
   places.forEach((p, i) => {
     const [x, y] = xy(p);
@@ -178,7 +180,7 @@ $("#edu").innerHTML = education.map(e =>
     const p = places.find(q => q.n === n); if (!p) return; const [x, y] = xy(p);
     labels += `<text class="lbl" x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}">${esc(p.c)}</text>`;
   });
-  svg.innerHTML = `<path class="dots" d="${DOTS}"/><g>${arcs}</g>${pins}${labels}`;
+  svg.innerHTML = `<defs><radialGradient id="pinGlow"><stop offset="0" stop-color="#f4b63f" stop-opacity=".9"/><stop offset="1" stop-color="#f4b63f" stop-opacity="0"/></radialGradient></defs><path class="dots" d="${DOTS}"/><g>${arcs}</g><circle class="home-pulse" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/><circle class="home-pulse p2" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<g class="planes">${planes}</g>`}${pins}${labels}`;
   $$(".arc", svg).forEach(a => a.style.setProperty("--len", Math.ceil(a.getTotalLength())));
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { svg.classList.add("drawn"); io.disconnect(); } }, { threshold: .3 });
   io.observe(svg);
