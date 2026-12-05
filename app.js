@@ -4,7 +4,7 @@ import {
   volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
-import { initFx } from "./fx.js";
+import { initFx, constellation } from "./fx.js";
 import GCROP from "./gcrop.json";
 import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
 
@@ -26,8 +26,9 @@ $("#badges").innerHTML = profile.badges.map(b =>
   hero.addEventListener("pointermove", e => {
     const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px");
-    if (false) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
+    if (!still) { const dx = x / r.width - .5, dy = y / r.height - .5; photo.style.setProperty("--tx", (dx * 14).toFixed(1) + "px"); photo.style.setProperty("--ty", (dy * 10).toFixed(1) + "px"); }
   });
+  constellation(hero, $("#heroCanvas"));
 })();
 
 // Fast typewriter: types each role quickly, holds briefly, erases quickly.
