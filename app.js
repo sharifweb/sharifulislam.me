@@ -239,14 +239,15 @@ const volCard = v =>
   $("#volList").innerHTML = cols.map(c => `<div class="vol-col">${c.map(volCard).join("")}</div>`).join("");
 }
 { // skills: one compact panel, a coloured row per group; languages as ring meters
-  const SK_C = ["#7b3fe4", "#0e9f8f", "#2fa36b", "#2f6fed"];
+  const SK_C = ["#7b3fe4", "#0e9f8f", "#2fa36b", "#2f6fed", "#b8862b"];
   const SK_I = [
     '<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/>',
     '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
     '<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 8v6M9 11h6"/>',
-    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>'
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/>',
+    '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'
   ];
-  $("#skillList").innerHTML = skills.map((s, i) => `<div class="sk-row rv" style="--c:${SK_C[i % 4]}"><div class="sk-h"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SK_I[i % 4]}</svg></span><h3>${esc(s.g)}</h3><small>${s.s.length}</small></div><ul class="sk-chips">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  $("#skillList").innerHTML = skills.map((s, i) => `<div class="sk-row rv" style="--c:${SK_C[i % 5]}"><div class="sk-h"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SK_I[i % 5]}</svg></span><h3>${esc(s.g)}</h3><small>${s.s.length}</small></div><ul class="sk-chips">${s.s.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
   const LC = ["#7b3fe4", "#2f6fed", "#e0558a", "#d4a017"];
   $("#langs").innerHTML = `<h3 class="lg-t">Languages</h3>` + languages.map((l, i) => `<div class="lg rv" style="--p:${l.p};--c:${LC[i % 4]}"><span class="ring"><i>${esc(l.l.slice(0, 2))}</i></span><div><b>${esc(l.l)}</b><small>${esc(l.v)}</small></div></div>`).join("") + `<a class="sk-all" href="https://www.linkedin.com/in/sharif-link/details/skills/" ${NEW}>See all 100 skills on LinkedIn <span>↗</span></a>`;
 }

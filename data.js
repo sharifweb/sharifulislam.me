@@ -342,7 +342,8 @@ export const skills = [
   { g: "Operations & business", s: ["Operations management", "SOP writing", "Workflow automation", "Project management", "Sales operations", "Business development", "Accounts receivable", "Reconciliation", "Recruiting & onboarding"] },
   { g: "Teaching & research", s: ["University teaching", "Curriculum design", "Training & facilitation", "Qualitative research", "Thematic analysis", "Policy writing", "Academic writing"] },
   { g: "Climate & youth", s: ["Climate policy", "Action for Climate Empowerment", "Youth leadership", "Volunteer management", "Community mobilisation", "Event management", "Public speaking"] },
-  { g: "Tools", s: ["Microsoft Excel", "PowerPoint", "Word", "Google Workspace (Sheets, Docs, Slides, Forms)", "Asana", "monday.com", "HubSpot CRM", "Zapier", "Slack", "OpenPhone", "HoneyBook", "Invoice Simple", "Thumbtack Pro", "Notion", "Canva", "WordPress", "Google Ads", "Meta Business Suite", "Calendly", "Zoom", "Microsoft Teams", "Google Meet", "Loom", "ChatGPT and AI tools", "AWS (Cloud Foundations)", "MySQL", "Python (basics)"] }
+  { g: "Tools", s: ["Microsoft Excel", "PowerPoint", "Word", "Google Workspace (Sheets, Docs, Slides, Forms)", "Asana", "monday.com", "HubSpot CRM", "Zapier", "Slack", "OpenPhone", "HoneyBook", "Invoice Simple", "Thumbtack Pro", "Notion", "Canva", "WordPress", "Google Ads", "Meta Business Suite", "Calendly", "Zoom", "Microsoft Teams", "Google Meet", "Loom", "ChatGPT and AI tools", "AWS (Cloud Foundations)"] },
+  { g: "Programming { g: "Programming & web (BSc coursework)" web", s: ["C", "C++", "HTML", "CSS", "Dart", "Flutter (Android apps)", "MySQL", "Database design", "Power BI"] }
 ];
 
 export const languages = [
