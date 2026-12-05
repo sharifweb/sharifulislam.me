@@ -1015,3 +1015,8 @@ h1, h2, h3, h4 { letter-spacing: -.015em; }
 /* square corners everywhere: no pills */
 .explore .n, .btn-link, .chip, .country-tags button, .to-top, .story-meta span, .ph-group h3 span, .hero-chips li, .sk-h small, .sk-chips li, .lg, .sk-all, .contact .btn, .social a, .filters button, .btn { border-radius: var(--radius) !important; }
 .chip sup, .filters sup { font-size: .62em; opacity: .55; margin-left: 2px; }
+
+/* row-first gallery columns (JS builds .mcol) */
+.masonry { columns: auto !important; display: flex; gap: 14px; align-items: flex-start; }
+.masonry .mcol { flex: 1 1 0; min-width: 0; }
+@media (max-width: 640px) { .masonry { gap: 8px; } }

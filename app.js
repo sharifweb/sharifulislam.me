@@ -1,7 +1,7 @@
 import {
   profile, stats, about, facts, iam, highlights, experience, education, journeys, virtualPrograms,
   countries, places, odommo, odommoYears, research, honors, admissions, certs, otherCerts,
-  volunteering, skills, languages, gallery, orgs, orgInfo
+  volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
 import { initFx } from "./fx.js";
@@ -252,6 +252,19 @@ const volCard = v =>
   $("#langs").innerHTML = `<h3 class="lg-t">Languages</h3>` + languages.map((l, i) => `<div class="lg rv" style="--p:${l.p};--c:${LC[i % 4]}"><span class="ring"><i>${esc(l.l.slice(0, 2))}</i></span><div><b>${esc(l.l)}</b><small>${esc(l.v)}</small></div></div>`).join("") + `<a class="sk-all" href="https://www.linkedin.com/in/sharif-link/details/skills/" ${NEW}>See all 100 skills on LinkedIn <span>↗</span></a>`;
 }
 
+/* Row-first masonry: photos 1 to k fill the top row, so the best-posed photos (listed first) are seen first. */
+const galCols = w => w < 560 ? 2 : Math.min(4, Math.max(2, Math.floor((w + 14) / 254)));
+function layoutGallery() {
+  const grid = $("#galleryGrid"); if (!grid) return;
+  const items = [...grid.querySelectorAll(".ph")].sort((a, b) => a.dataset.i - b.dataset.i);
+  const k = galCols(grid.clientWidth || 1000);
+  const cols = Array.from({ length: k }, () => { const d = document.createElement("div"); d.className = "mcol"; return d; });
+  items.filter(p => !p.classList.contains("hide")).forEach((p, n) => cols[n % k].appendChild(p));
+  const park = document.createElement("div"); park.hidden = true; items.filter(p => p.classList.contains("hide")).forEach(p => park.appendChild(p));
+  grid.replaceChildren(...cols, park); grid.dataset.k = k;
+}
+addEventListener("resize", () => { const g = $("#galleryGrid"); if (g && +g.dataset.k !== galCols(g.clientWidth)) layoutGallery(); });
+
 /* ---------- gallery (curated list + any extra photos in img/g2/manifest.json) ---------- */
 const CATS = { stage: "On stage", campus: "Campus & teaching", awards: "Awards", community: "Community", workshops: "Workshops", abroad: "Abroad", climate: "Climate & COP30" };
 function renderGallery(list) {
@@ -267,7 +280,9 @@ function renderGallery(list) {
     const c = b.dataset.c;
     $$("#galleryGrid .ph").forEach(p => p.classList.toggle("hide", c !== "all" && p.dataset.cat !== c));
     visible = c === "all" ? list : list.filter(g => g.cat === c);
+    layoutGallery();
   };
+  layoutGallery();
   $("#galleryGrid").onclick = e => {
     const b = e.target.closest(".ph"); if (!b) return;
     const g = list[+b.dataset.i]; openLightbox(visible, Math.max(0, visible.indexOf(g)));
@@ -279,7 +294,8 @@ Promise.all(["img/g2/manifest.json", "img/r5/gallery/manifest.json", "img/r6/gal
   const have = new Set(gallery.map(g => g.img));
   const order = Object.keys(CATS);
   const all = gallery.concat(extra.filter(g => g && g.img && !have.has(g.img) && CATS[g.cat]));
-  all.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat));
+  const rank = g => { const r = galleryTop.indexOf(g.img); return r < 0 ? 999 : r; };
+  all.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || rank(a) - rank(b));
   renderGallery(all);
 }).catch(() => {});
 
