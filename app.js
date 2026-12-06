@@ -130,7 +130,7 @@ $("#edu").innerHTML = education.map(e =>
   svg.setAttribute("viewBox", "110 22 800 205"); // zoomed on USA, Europe, Egypt and Bangladesh (no empty oceans)
   let arcs = "", pins = "", labels = "";
   let planes = "";
-  places.filter(p => p.kind === "programme").forEach((p, k) => {
+  places.filter(p => p.kind !== "home").forEach((p, k) => {
     const [x, y] = xy(p), mx = (x + hx) / 2, my = Math.min(y, hy) - Math.abs(x - hx) * 0.28;
     planes += `<g class="plane"><path d="M7 0 L-5 -5 L-3 0 L-5 5 Z M1 0 L-2 -9 L-4 -9 L-3 0 L-4 9 L-2 9 Z"/><animateMotion dur="${(6 + k * .9).toFixed(1)}s" begin="${(k * .7).toFixed(1)}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#arc${k}"/></animateMotion></g>`;
     arcs += `<path class="arc" id="arc${k}" d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
