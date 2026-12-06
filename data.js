@@ -69,7 +69,7 @@ export const highlights = [
   { slug: "cop30", img: "img/r5/covers/hod.jpg", tag: "Climate policy", title: "Head of Delegation, Bangladesh, COP30 Simulation", text: "One of 130 delegates from 47 countries, chosen from 2,300+ applicants. My green-jobs education paper ranked in the top 10. Cairo, Oct 2025." },
   { slug: "erasmus-sweden", img: "img/r5/covers/erasmus.jpg", tag: "Erasmus+", title: "Erasmus+ exchange semester, Mälardalen University", text: "Fully funded KA171 credit mobility in Västerås, Sweden: 30 ECTS, all credits transferred to my DIU degree. Jan to Jun 2024." },
   { slug: "iris", img: "img/iris-prize.svg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
-  { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program", text: "Funded by the U.S. Embassy Dhaka. One of a 10-member team from Bangladesh. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
+  { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program", text: "Funded by the U.S. Embassy Dhaka. One of a 10-member team from Bangladesh. Four weeks at UMBC with GEIST. Jul to Aug 2023." },
   { slug: "asef", img: "img/asef-netrokona-1.jpg", tag: "ASEF", title: "ASEF Young Leaders Summit 2026", text: "Selected as 1 of 100 from 3,600+ applicants. Then led a funded leadership workshop for 26 young people, 17 of them Indigenous, in Netrokona." },
   { slug: "lecturer", img: "img/g-speak-diu-seminar.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
 ];
@@ -142,11 +142,11 @@ export const experienceHome = [
     x: "Teaching in the Department of Information Technology & Management: four courses in Fall 2026." },
   { org: "FredoCloud", role: "Operations Consultant", dates: "Apr 2026 – Present", type: "Contract",
     x: "Running day-to-day operations and business development for a remote technology services company." },
-  { org: "Beige Corporation", role: "Assistant Sales Manager, then Operations Associate", dates: "Mar 2025 – Sep 2026", type: "Full-time",
+  { org: "Beige Corporation", role: "Assistant Sales Manager → Operations Associate", dates: "Mar 2025 – Sep 2026", type: "Full-time",
     x: "Started in sales operations (SOPs, CRM automation), then ran operations and accounts across five functions, working closely with the CEO and COO." },
-  { org: "10 Minute School", role: "Affiliate Coordinator & Sales Advisor, then Project Executive, Sales (Affiliation)", dates: "Jun 2022 – Dec 2023", type: "Full-time",
-    x: "Led affiliate acquisition and hired a team of 21, then oversaw an affiliate base of 5,500+." },
-  { org: "Odommo '19 Youth Foundation", role: "Co-Founder; Chairman of the Executive Committee", dates: "Oct 2018 – Present", type: "Non-profit leadership",
+  { org: "10 Minute School", role: "Affiliate Coordinator → Project Executive, Sales", dates: "Jun 2022 – Dec 2023", type: "Full-time",
+    x: "Hired a team of 21 for affiliate acquisition, then oversaw 5,500+ affiliates." },
+  { org: "Odommo '19 Youth Foundation", role: "Co-Founder", dates: "Oct 2018 – Present", type: "Non-profit leadership",
     x: "Co-founded in class 10 and grew it to 300+ volunteers across 7 districts and 30+ partners." }
 ];
 
@@ -155,18 +155,12 @@ export const education = [
     points: [
       "Completed 47 courses and 136 credits, with A+ in 36 of them, across 300+ tests, exams and presentations",
       "Major courses: Production and Operation Management, Project Management, Management Information System, Research Methodology, Human Resource Management, Business and Web Analytics, Principles of Marketing, Entrepreneurship in IT, Database Management System, and more",
-      "Four years of working alongside my studies, with 8+ international accomplishments along the way",
       "Co-founded the ITM Academic Mentorship Program (Spring 2026); Hult Prize DIU 2023 finalist; Case Study Competition 2025 Champion"
     ] },
   { school: "Mälardalen University, Sweden", logo: "mdu", url: "https://www.mdu.se/en", degree: "Erasmus+ KA171 exchange semester", dates: "Jan 2024 – Jun 2024", grade: "30 ECTS, fully funded", story: "erasmus-sweden",
     points: [
       "Artificial Intelligence 2; Smart Digital Platforms: Cloud Computing, Security and Big Data; The Internationalisation Process of Companies; Swedish for Foreign Students, level 1",
       "Volunteer company host at Högvarv VT24, the student union career fair (Fortifikationsverket, Swecon, Nordea)"
-    ] },
-  { school: "University of Maryland, Baltimore County, USA", logo: "umbc", url: "https://umbc.edu/", degree: "Summer Intensive English & Cultural Leadership Exchange Program", dates: "Jul 2023 – Aug 2023", grade: "Fully funded by the U.S. Embassy Dhaka", story: "umbc",
-    points: [
-      "One of a 10-member team selected through the U.S. Embassy Dhaka; programme run with the GEIST Foundation",
-      "Intensive English (ELCA 399), American studies, leadership and cultural activities; Certificate of Completion, Aug 2023"
     ] },
   { school: "Ural State University of Economics, Russia", logo: "usue", url: "https://www.usue.ru/", degree: "Virtual academic mobility", dates: "Oct 2023 – Dec 2023", grade: "Full scholarship", story: "usue",
     points: ["Intercultural Communications, grade 5 (Excellent); cross-cultural communication and international project management"] },

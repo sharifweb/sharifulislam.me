@@ -31,21 +31,17 @@ $("#badges").innerHTML = profile.badges.map(b =>
   constellation(hero, $("#heroCanvas"));
 })();
 
-// Fast typewriter: types each role quickly, holds briefly, erases quickly.
+// Role box: the words flip quickly (about three a second) inside a rounded box.
 (() => {
   const el = $("#typeWord"), words = profile.roles;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = words[0]; return; }
-  let w = 0, i = 0, del = false;
-  const tick = () => {
-    const word = words[w];
-    i += del ? -1 : 1;
-    el.textContent = word.slice(0, i);
-    let wait = del ? 22 : 45;
-    if (!del && i === word.length) { del = true; wait = 1400; }
-    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 250; }
-    setTimeout(tick, wait);
-  };
-  tick();
+  el.textContent = words[0];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w = 0;
+  setInterval(() => {
+    w = (w + 1) % words.length;
+    el.classList.remove("flip"); void el.offsetWidth;
+    el.textContent = words[w]; el.classList.add("flip");
+  }, 380);
 })();
 
 /* ---------- stats ---------- */
