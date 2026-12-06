@@ -87,7 +87,7 @@ export function spotlight(sel = ".card, .explore a, .hl, .iam > *, .jr, .prog, .
   const arm = el => {
     if (seen.has(el)) return; seen.add(el);
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
-    const s = document.createElement("i"); s.className = "spot"; s.setAttribute("aria-hidden", "true"); el.appendChild(s);
+    const s = document.createElement("i"); s.className = "cspot"; s.setAttribute("aria-hidden", "true"); el.appendChild(s);
   };
   document.addEventListener("pointerover", e => { const el = e.target.closest && e.target.closest(sel); if (el) arm(el); }, { passive: true });
   document.addEventListener("pointermove", e => {
