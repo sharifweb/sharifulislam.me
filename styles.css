@@ -910,3 +910,7 @@ body { font-size: 14.5px; line-height: 1.62; }
 @keyframes tickr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .ticker:hover .ticker-track.rev { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+.about { grid-template-columns: 1fr; }
+.about-text { max-width: 1040px; }
+.about-text p { font-size: 1.02rem; line-height: 1.75; }

@@ -94,7 +94,6 @@ const tkItem = k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} aria-label="${
 
 /* ---------- about ---------- */
 $("#aboutText").innerHTML = about.map(p => `<p>${p}</p>`).join("");
-$("#facts").innerHTML = `<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 const IAM_ICO = [
   '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
   '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
