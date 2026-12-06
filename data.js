@@ -135,6 +135,21 @@ export const experience = [
     ], tags: ["Stakeholder Management", "KPIs", "Automation", "Training"] }
 ];
 
+// Homepage work experience: one minimal card per organisation (Beige's 2 roles and 10 Minute School's 2 roles are merged;
+// each card's full page has every role with its own dates).
+export const experienceHome = [
+  { org: "Daffodil International University", role: "Lecturer", dates: "Sep 2026 – Present", type: "Full-time",
+    x: "Teaching in the Department of Information Technology & Management: four courses in Fall 2026." },
+  { org: "FredoCloud", role: "Operations Consultant", dates: "Apr 2026 – Present", type: "Contract",
+    x: "Running day-to-day operations and business development for a remote technology services company." },
+  { org: "Beige Corporation", role: "Assistant Sales Manager, then Operations Associate", dates: "Mar 2025 – Sep 2026", type: "Full-time",
+    x: "Started in sales operations (SOPs, CRM automation), then ran operations and accounts across five functions, working closely with the CEO and COO." },
+  { org: "10 Minute School", role: "Affiliate Coordinator & Sales Advisor, then Project Executive, Sales (Affiliation)", dates: "Jun 2022 – Dec 2023", type: "Full-time",
+    x: "Led affiliate acquisition and hired a team of 21, then oversaw an affiliate base of 5,500+." },
+  { org: "Odommo '19 Youth Foundation", role: "Co-Founder; Chairman of the Executive Committee", dates: "Oct 2018 – Present", type: "Non-profit leadership",
+    x: "Co-founded in class 10 and grew it to 300+ volunteers across 7 districts and 30+ partners." }
+];
+
 export const education = [
   { school: "Daffodil International University", logo: "diu", url: "https://daffodilvarsity.edu.bd/", degree: "BSc in Information Technology & Management", dates: "Jul 2022 – Aug 2026", grade: "CGPA 3.91 / 4.00, 85% merit tuition waiver", story: "diu",
     points: [

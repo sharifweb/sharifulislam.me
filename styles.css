@@ -870,3 +870,14 @@ body { font-size: 14.5px; line-height: 1.62; }
 #experience.navy .card h3, #experience.navy .card h4, #experience.navy .card li { color: var(--text); }
 #experience.navy .card .org, #experience.navy .card .meta { color: var(--muted); }
 #experience.navy .kicker { color: rgba(255,255,255,.65); }
+
+.tl-sum { margin: 10px 0 0; line-height: 1.55; font-size: .94rem; }
+#experience.navy .tl-sum { color: var(--text); }
+
+/* education: bullet points are folded away until opened */
+.edu .fold { margin-top: 8px; }
+.edu .fold summary { cursor: pointer; color: var(--link); font-weight: 500; font-size: .86rem; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.edu .fold summary::-webkit-details-marker { display: none; }
+.edu .fold summary::after { content: "+"; font-weight: 600; transition: transform .25s; }
+.edu .fold[open] summary::after { content: "–"; }
+.edu .fold[open] summary { margin-bottom: 8px; }

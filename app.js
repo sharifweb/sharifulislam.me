@@ -1,7 +1,7 @@
 import {
   profile, stats, about, facts, iam, highlights, experience, education, journeys, virtualPrograms,
   countries, places, odommo, odommoYears, research, honors, admissions, certs, otherCerts,
-  volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo
+  volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo, experienceHome
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
 import { initFx, constellation } from "./fx.js";
@@ -102,41 +102,24 @@ $("#iam").innerHTML = iam.map((c, i) => `<article class="card rv" style="--c:${I
 $("#highlights").innerHTML = highlights.map(h =>
   `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}><img src="${h.img}" alt="" loading="lazy"><div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
 
-/* ---------- experience with year filter ---------- */
-const YEARS = ["2026", "2025", "2024", "2023", "2022", "Earlier"];
-$("#timeline").innerHTML = experience.map(e => {
-  const shown = e.points.slice(0, 2), rest = e.points.slice(2);
-  return `<li class="tl rv" data-y0="${e.y0}" data-y1="${e.y1}">
+/* ---------- experience: one minimal card per organisation ---------- */
+$("#timeline").innerHTML = experienceHome.map(h => {
+  const e = experience.find(x => x.org === h.org);
+  return `<li class="tl rv">
     <article class="card">
-      <div class="when">${esc(e.dates)}<i class="sep"></i>${esc(e.type)}</div>
-      <div class="tl-head">${logoTile(orgInfo, e.logo, e.org)}<div><h3>${esc(e.role)}</h3>
+      <div class="when">${esc(h.dates)}<i class="sep"></i>${esc(h.type)}</div>
+      <div class="tl-head">${logoTile(orgInfo, e.logo, e.org)}<div><h3>${esc(h.role)}</h3>
       <p class="org">${e.url ? `<a href="${e.url}" ${NEW}>${esc(e.org)}</a>` : esc(e.org)}<i class="sep"></i>${esc(e.place)}</p></div></div>
-      <ul>${shown.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-      ${rest.length ? `<details><summary>+${rest.length} more</summary><ul>${rest.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
+      <p class="tl-sum">${esc(h.x)}</p>
       <div class="card-foot"><span></span><a class="more" href="${storyUrl(e.story || expSlug(e))}" ${NEW}>Full page</a></div>
     </article></li>`;
 }).join("");
-(() => {
-  const count = y => experience.filter(e => y === "Earlier" ? e.y0 < 2022 : e.y0 <= +y && e.y1 >= +y).length;
-  $("#expFilters").innerHTML = [`<button class="chip" type="button" data-y="all" aria-pressed="true">All<sup>${experience.length}</sup></button>`]
-    .concat(YEARS.map(y => `<button class="chip" type="button" data-y="${y}" aria-pressed="false">${y}<sup>${count(y)}</sup></button>`)).join("");
-  $("#expFilters").addEventListener("click", ev => {
-    const b = ev.target.closest(".chip"); if (!b) return;
-    $$("#expFilters .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
-    const y = b.dataset.y;
-    $$("#timeline .tl").forEach(li => {
-      const y0 = +li.dataset.y0, y1 = +li.dataset.y1;
-      const ok = y === "all" || (y === "Earlier" ? y0 < 2022 : y0 <= +y && y1 >= +y);
-      li.classList.toggle("hide", !ok); if (ok) li.classList.add("in");
-    });
-  });
-})();
 
 /* ---------- education ---------- */
 $("#edu").innerHTML = education.map(e =>
   `<article class="card rv"><div class="tl-head">${logoTile(orgInfo, e.logo, e.school)}<div><span class="dates">${esc(e.dates)}</span><h3>${e.url ? `<a class="plain" href="${e.url}" ${NEW}>${esc(e.school)}</a>` : esc(e.school)}</h3></div></div><p class="org" style="margin:8px 0 0">${esc(e.degree)}</p><span class="grade">${esc(e.grade)}</span>
   ${e.nums ? `<ul class="enums">${e.nums.map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join("")}</ul>` : ""}
-  ${e.points.length ? `<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+  ${e.points.length ? `<details class="fold"><summary>Show details</summary><ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
   <div class="card-foot"><span></span><a class="more" href="${storyUrl(e.story || eduSlug(e))}" ${NEW}>Full page</a></div></article>`).join("");
 
 /* ---------- global: map, countries, journeys ---------- */
