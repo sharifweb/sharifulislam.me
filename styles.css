@@ -917,3 +917,5 @@ body { font-size: 14.5px; line-height: 1.62; }
 
 .stats span { text-wrap: balance; }
 .stats li { padding-inline: 12px; }
+
+.ticker-label { padding-inline: 16px; margin: 0 0 14px; }
