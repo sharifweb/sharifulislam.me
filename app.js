@@ -144,7 +144,7 @@ $("#edu").innerHTML = education.map(e =>
   const svg = $("#worldMap"), pop = $("#mapPop"), fig = $("#mapFig"), { w, h, lon0, lon1, lat0, lat1 } = MAP;
   const xy = p => [(p.lon - lon0) / (lon1 - lon0) * w, (lat1 - p.lat) / (lat1 - lat0) * h];
   const home = places.find(p => p.kind === "home"), [hx, hy] = xy(home);
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("viewBox", "110 22 800 205"); // zoomed on USA, Europe, Egypt and Bangladesh (no empty oceans)
   let arcs = "", pins = "", labels = "";
   let planes = "";
   places.filter(p => p.kind === "programme").forEach((p, k) => {
@@ -170,6 +170,7 @@ $("#edu").innerHTML = education.map(e =>
   });
   svg.innerHTML = `<defs><radialGradient id="pinGlow"><stop offset="0" stop-color="#f4b63f" stop-opacity=".9"/><stop offset="1" stop-color="#f4b63f" stop-opacity="0"/></radialGradient></defs><path class="dots" d="${DOTS}"/><g>${arcs}</g><circle class="home-pulse" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/><circle class="home-pulse p2" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<g class="planes">${planes}</g>`}${pins}${labels}`;
   $$(".arc", svg).forEach(a => a.style.setProperty("--len", Math.ceil(a.getTotalLength())));
+  { const sc = $("#mapScroll"); const mid = () => { if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }; mid(); addEventListener("load", mid); }
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { svg.classList.add("drawn"); io.disconnect(); } }, { threshold: .3 });
   io.observe(svg);
 

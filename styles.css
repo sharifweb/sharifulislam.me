@@ -856,3 +856,11 @@ body { font-size: 14.5px; line-height: 1.62; }
 [data-theme="dark"] .cspot { background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), rgba(196,166,255,.12), transparent 60%); }
 /* magnetic buttons ease back smoothly */
 .btn, .social a, .sk-all { transition-property: translate, transform, box-shadow, background, border-color, color; transition-duration: .35s; }
+
+/* map: zoomed viewBox; on phones it is wider than the screen and can be swiped sideways so labels and planes stay readable */
+.map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+@media (max-width: 760px) {
+  .map { padding: 10px; }
+  #worldMap { width: 760px; max-width: none; }
+  .map::after { content: "Swipe sideways to explore the map"; display: block; text-align: center; font-size: .72rem; color: rgba(255,255,255,.55); padding-top: 8px; }
+}
