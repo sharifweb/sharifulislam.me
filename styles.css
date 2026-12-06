@@ -881,3 +881,17 @@ body { font-size: 14.5px; line-height: 1.62; }
 .edu .fold summary::after { content: "+"; font-weight: 600; transition: transform .25s; }
 .edu .fold[open] summary::after { content: "–"; }
 .edu .fold[open] summary { margin-bottom: 8px; }
+
+/* header logo: S mark (edge colour slowly turns) + his Bangla name art */
+.brand { gap: 12px; }
+.brand .logo-mark { width: 38px; height: 38px; flex: none; transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s; filter: drop-shadow(0 0 0 rgba(244,182,63,0)); }
+.brand .lm-s { stroke-dasharray: 90; stroke-dashoffset: 90; animation: lmDraw 1.4s .2s cubic-bezier(.4,0,.2,1) forwards; }
+.brand .lm-orbit { transform-origin: 32px 32px; animation: lmOrbit 7s linear infinite; }
+.brand .lm-orbit circle { animation: lmPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.brand:hover .logo-mark { transform: rotate(-6deg) scale(1.06); filter: drop-shadow(0 0 10px rgba(244,182,63,.55)); }
+.brand:hover .lm-orbit { animation-duration: 2.2s; }
+@keyframes lmDraw { to { stroke-dashoffset: 0; } }
+@keyframes lmOrbit { to { transform: rotate(360deg); } }
+@keyframes lmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .brand .lm-s { animation: none; stroke-dashoffset: 0; } .brand .lm-orbit, .brand .lm-orbit circle { animation: none; } }
+@media (max-width: 380px) { .brand .name-art { height: 24px; } .brand .logo-mark { width: 32px; height: 32px; } }
