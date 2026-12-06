@@ -864,3 +864,9 @@ body { font-size: 14.5px; line-height: 1.62; }
   #worldMap { width: 760px; max-width: none; }
   .map::after { content: "Swipe sideways to explore the map"; display: block; text-align: center; font-size: .72rem; color: rgba(255,255,255,.55); padding-top: 8px; }
 }
+
+/* Work experience on a dark background: white cards keep dark text */
+#experience.navy .card { color: var(--text); }
+#experience.navy .card h3, #experience.navy .card h4, #experience.navy .card li { color: var(--text); }
+#experience.navy .card .org, #experience.navy .card .meta { color: var(--muted); }
+#experience.navy .kicker { color: rgba(255,255,255,.65); }
