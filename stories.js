@@ -113,10 +113,10 @@ export const stories = {
   },
 
   umbc: {
-    kicker: "Exchange, USA", title: "U.S. Department of State summer exchange at UMBC",
+    kicker: "Exchange, USA", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program",
     dates: "9 Jul – 5 Aug 2023", place: "Baltimore, Maryland, USA", cover: "img/r5/covers/umbc.jpg",
     stats: [["10", "students from Bangladesh"], ["19", "countries at Cultural Day"], ["4", "weeks"], ["100%", "funded"]],
-    lead: `In March 2023 the ${A("U.S. Embassy in Dhaka", "https://bd.usembassy.gov/")} selected me as one of a 10-member team from Bangladesh for the Summer Intensive English and Cultural Immersion Program at ${L.umbc}, run with the ${L.geist}. The programme was fully funded by the U.S. Department of State.`,
+    lead: `In March 2023 the ${A("U.S. Embassy in Dhaka", "https://bd.usembassy.gov/")} selected me as one of a 10-member team from Bangladesh for the Summer Intensive English & Cultural Leadership Exchange Program at ${L.umbc}, run with the ${L.geist}. The programme was fully funded by the U.S. Embassy Dhaka.`,
     sections: [
       { h: "Learning", ul: [
         "ELCA 399: intensive English and American studies every morning",
@@ -131,7 +131,7 @@ export const stories = {
         "NASA's Goddard Space Flight Center",
         "Goucher College, the National Aquarium and Patapsco Valley State Park" ] }
     ],
-    facts: [["Funded by", "U.S. Department of State (U.S. Embassy Dhaka)"], ["Partner", "GEIST Foundation"], ["Team", "10 students from Bangladesh"], ["Certificate", "UMBC English Language Institute, Aug 2023"]],
+    facts: [["Funded by", "U.S. Embassy Dhaka"], ["Partner", "GEIST Foundation"], ["Team", "10 students from Bangladesh"], ["Certificate", "UMBC English Language Institute, Aug 2023"]],
     photos: [
       { h: "On campus", list: ["img/umbc-flag.jpg", "img/umbc-podium.jpg", "img/g2/umbc-welcome-event.jpg", "img/g2/umbc-classroom.jpg", "img/g2/umbc-cultural-day.jpg", "img/umbc-summer.jpg", "img/g2/umbc-photo-booth.jpg"] },
       { h: "Exploring the USA", list: ["img/umbc-whitehouse.jpg", "img/umbc-nasa.jpg"] },

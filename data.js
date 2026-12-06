@@ -69,7 +69,7 @@ export const highlights = [
   { slug: "cop30", img: "img/r5/covers/hod.jpg", tag: "Climate policy", title: "Head of Delegation, Bangladesh, COP30 Simulation", text: "One of 130 delegates from 47 countries, chosen from 2,300+ applicants. My green-jobs education paper ranked in the top 10. Cairo, Oct 2025." },
   { slug: "erasmus-sweden", img: "img/r5/covers/erasmus.jpg", tag: "Erasmus+", title: "Erasmus+ exchange semester, Mälardalen University", text: "Fully funded KA171 credit mobility in Västerås, Sweden: 30 ECTS, all credits transferred to my DIU degree. Jan to Jun 2024." },
   { slug: "iris", img: "img/iris-prize.svg", tag: "Youth leadership", title: "Iris Prize 2026, Global Runner-Up", text: "Odommo '19's Zero Plastic Movement: City to River was named STEM Prize Runner-Up from 1,301 applications in 108 countries." },
-  { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "U.S. Department of State exchange, UMBC", text: "One of a 10-member team from Bangladesh, fully funded. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
+  { slug: "umbc", img: "img/r5/covers/umbc.jpg", tag: "Exchange", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program", text: "Funded by the U.S. Embassy Dhaka. One of a 10-member team from Bangladesh. Four weeks at UMBC with GEIST; I spoke at the Welcome Day. Jul to Aug 2023." },
   { slug: "asef", img: "img/asef-netrokona-1.jpg", tag: "ASEF", title: "ASEF Young Leaders Summit 2026", text: "Selected as 1 of 100 from 3,600+ applicants. Then led a funded leadership workshop for 26 young people, 17 of them Indigenous, in Netrokona." },
   { slug: "lecturer", img: "img/g-speak-diu-seminar.jpg", tag: "Teaching", title: "Lecturer at my own department", text: "Joined the ITM faculty at DIU in Sep 2026 after graduating with a 3.91 CGPA. Organised three ITM podcasts and led their production." }
 ];
@@ -163,7 +163,7 @@ export const education = [
       "Artificial Intelligence 2; Smart Digital Platforms: Cloud Computing, Security and Big Data; The Internationalisation Process of Companies; Swedish for Foreign Students, level 1",
       "Volunteer company host at Högvarv VT24, the student union career fair (Fortifikationsverket, Swecon, Nordea)"
     ] },
-  { school: "University of Maryland, Baltimore County, USA", logo: "umbc", url: "https://umbc.edu/", degree: "Summer Intensive English & Cultural Immersion Program", dates: "Jul 2023 – Aug 2023", grade: "Fully funded, U.S. Department of State", story: "umbc",
+  { school: "University of Maryland, Baltimore County, USA", logo: "umbc", url: "https://umbc.edu/", degree: "Summer Intensive English & Cultural Leadership Exchange Program", dates: "Jul 2023 – Aug 2023", grade: "Fully funded by the U.S. Embassy Dhaka", story: "umbc",
     points: [
       "One of a 10-member team selected through the U.S. Embassy Dhaka; programme run with the GEIST Foundation",
       "Intensive English (ELCA 399), American studies, leadership and cultural activities; Certificate of Completion, Aug 2023"
@@ -183,7 +183,7 @@ export const journeys = [
   { slug: "efyl-warsaw", country: "Poland", city: "Warsaw", year: "Apr 2024", img: "img/warsaw-team.jpg", title: "European Forum of Young Leaders", host: "FRSE, Polish National Agency for Erasmus+", text: "Selected from 558 applications, fully funded. Our team presented 'Different cultures, same roots' in the Dialogue Zone." },
   { slug: "asecu-kielce", country: "Poland", city: "Kielce", year: "Mar 2024", img: "img/asecu-collage.jpg", title: "2nd ASECU Youth Winter School", host: "Jan Kochanowski University & Nicolaus Copernicus Academy", text: "A week on cross-national cooperation in the Three Seas region, with a group project and a stage presentation." },
   { slug: "erasmus-sweden", country: "Sweden", city: "Västerås", year: "Jan – Jun 2024", img: "img/r5/story/erasmus-sweden/mdu-entrance.jpg", title: "Erasmus+ exchange semester, Mälardalen University", host: "European Commission (Erasmus+ KA171)", text: "30 ECTS in AI, cloud platforms, international business and Swedish, plus campus volunteering at the career fair." },
-  { slug: "umbc", country: "USA", city: "Baltimore, Maryland", year: "Jul – Aug 2023", img: "img/r5/covers/umbc.jpg", title: "UMBC summer exchange (GEIST)", host: "U.S. Department of State, U.S. Embassy Dhaka", text: "Intensive English, American studies and leadership; visits to NASA Goddard and Washington, D.C." }
+  { slug: "umbc", country: "USA", city: "Baltimore, Maryland", year: "Jul – Aug 2023", img: "img/r5/covers/umbc.jpg", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program", host: "Funded by the U.S. Embassy Dhaka", text: "Intensive English, American studies and leadership; visits to NASA Goddard and Washington, D.C." }
 ];
 
 export const virtualPrograms = [
@@ -278,7 +278,7 @@ export const honors = [
   { year: "2025", title: "Champion, Case Study Competition 2025", by: "Department of ITM, DIU with CIS Tech", note: "The Struggle of Small-Scale Farmers in Bangladesh" },
   { year: "2024", title: "Erasmus+ International Credit Mobility Scholarship (KA171)", by: "European Commission via Mälardalen University and DIU", note: "Fully funded semester in Sweden", slug: "erasmus-sweden" },
   { year: "2024", title: "European Forum of Young Leaders, selected participant", by: "FRSE, Poland", note: "Selected from 558 applications, fully funded", slug: "efyl-warsaw" },
-  { year: "2023", title: "U.S. Department of State summer exchange, UMBC", by: "U.S. Embassy Dhaka with GEIST", note: "One of a 10-member team from Bangladesh, fully funded", slug: "umbc" },
+  { year: "2023", title: "UMBC Summer Intensive English & Cultural Leadership Exchange Program", by: "Funded by the U.S. Embassy Dhaka, with GEIST", note: "One of a 10-member team from Bangladesh", slug: "umbc" },
   { year: "2023", title: "Finalist, Hult Prize OnCampus at DIU (Redesign Fashion)", by: "Hult Prize at DIU", note: "Team Green Delight" },
   { year: "2022", title: "Runner-up, Savoy ITM Business Case Competition", by: "DIU", note: "" },
   { year: "2022–26", title: "85% merit tuition waiver, full BSc", by: "Daffodil International University", note: "Held every semester" },
