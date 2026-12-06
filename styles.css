@@ -895,3 +895,18 @@ body { font-size: 14.5px; line-height: 1.62; }
 @keyframes lmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
 @media (prefers-reduced-motion: reduce) { .brand .lm-s { animation: none; stroke-dashoffset: 0; } .brand .lm-orbit, .brand .lm-orbit circle { animation: none; } }
 @media (max-width: 380px) { .brand .name-art { height: 24px; } .brand .logo-mark { width: 32px; height: 32px; } }
+
+.fold { margin-top: 8px; }
+.fold summary { cursor: pointer; color: var(--link); font-weight: 500; font-size: .86rem; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "+"; font-weight: 600; }
+.fold[open] summary::after { content: "\2013"; }
+.fold[open] summary { margin-bottom: 8px; }
+.vol-hl { margin: 10px 0 0; line-height: 1.55; font-weight: 500; }
+
+/* logo ticker, row two runs the other way */
+.ticker-track { animation-duration: 70s; }
+.ticker-track.rev { animation-name: tickr; padding-top: 18px; margin-top: 0; }
+@keyframes tickr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.ticker:hover .ticker-track.rev { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }

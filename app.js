@@ -1,7 +1,7 @@
 import {
   profile, stats, about, facts, iam, highlights, experience, education, journeys, virtualPrograms,
   countries, places, odommo, odommoYears, research, honors, admissions, certs, otherCerts,
-  volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo, experienceHome
+  volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo, experienceHome, volunteeringHl
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
 import { initFx, constellation } from "./fx.js";
@@ -84,8 +84,13 @@ $("#exploreGrid").innerHTML = EXPLORE.map(([id, t, d], i) =>
   `<a href="#${id}" data-explore data-n="${String(i + 1).padStart(2, "0")}" style="--c:${EXC[i % EXC.length]}"><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(t)}</b><span>${esc(d)}</span><i class="ex-go" aria-hidden="true">→</i></a>`).join("");
 
 /* ---------- ticker ---------- */
-const tick = orgs.filter(k => orgInfo[k]).map(k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} aria-label="${esc(orgInfo[k][0])}" data-name="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`).join("");
-$("#ticker").innerHTML = tick + tick;
+const tkItem = k => `<a class="tk" href="${orgInfo[k][1]}" ${NEW} aria-label="${esc(orgInfo[k][0])}" data-name="${esc(orgInfo[k][0])}"><span class="tk-logo" data-logo="${k}">${esc(orgInfo[k][0])}</span></a>`;
+{ // two rows: the full list is split in half, one row drifts left and the other right
+  const ks = orgs.filter(k => orgInfo[k]), h = Math.ceil(ks.length / 2);
+  const row = l => { const t = l.map(tkItem).join(""); return t + t; };
+  $("#ticker").innerHTML = row(ks.slice(0, h));
+  $("#ticker2").innerHTML = row(ks.slice(h));
+}
 
 /* ---------- about ---------- */
 $("#aboutText").innerHTML = about.map(p => `<p>${p}</p>`).join("");
@@ -100,7 +105,7 @@ const IAM_ICO = [
 const IAM_C = ["#7b3fe4", "#2f6fed", "#e0558a", "#f08c2e", "#2fa36b", "#0e9f8f"];
 $("#iam").innerHTML = iam.map((c, i) => `<article class="card rv" style="--c:${IAM_C[i % 6]}"><span class="iam-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IAM_ICO[i % 6]}</svg></span><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></article>`).join("");
 $("#highlights").innerHTML = highlights.map(h =>
-  `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}><img src="${h.img}" alt="" loading="lazy"><div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
+  `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}><img src="${h.img}" alt="" loading="lazy" decoding="async"><div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
 
 /* ---------- experience: one minimal card per organisation ---------- */
 $("#timeline").innerHTML = experienceHome.map(h => {
@@ -178,7 +183,7 @@ $("#edu").innerHTML = education.map(e =>
   $("#countries").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(b.dataset.c); fig.scrollIntoView({ behavior: "smooth", block: "center" }); } });
 })();
 $("#journeys").innerHTML = journeys.map(j =>
-  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}><img src="${j.img}" alt="" loading="lazy"><div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)}<i class="sep"></i>${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
+  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}><img src="${j.img}" alt="" loading="lazy" decoding="async"><div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)}<i class="sep"></i>${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
 $("#virtual").innerHTML = virtualPrograms.map(v => `<li>${esc(v)}</li>`).join("");
 
 /* ---------- odommo ---------- */
@@ -186,9 +191,9 @@ $("#odIntro").textContent = odommo.intro;
 $("#odStats").innerHTML = odommo.stats.map(s => `<li><b>${esc(s.n)}</b><span>${esc(s.l)}</span></li>`).join("");
 $("#odMore").href = odommo.page;
 $("#programmes").innerHTML = odommo.programmes.map(p =>
-  `<article class="card prog rv"><img src="${p.img}" alt="" loading="lazy"><div class="in"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div></article>`).join("");
+  `<article class="card prog rv"><img src="${p.img}" alt="" loading="lazy" decoding="async"><div class="in"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div></article>`).join("");
 $("#years").innerHTML = odommoYears.map(y =>
-  `<a class="yr rv" href="${storyUrl("odommo-" + y.y)}" ${NEW}>${y.img ? `<img src="${y.img}" alt="" loading="lazy">` : ""}<div class="in"><b>${y.y}</b><span>${esc(y.c)}</span></div></a>`).join("");
+  `<a class="yr rv" href="${storyUrl("odommo-" + y.y)}" ${NEW}>${y.img ? `<img src="${y.img}" alt="" loading="lazy" decoding="async">` : ""}<div class="in"><b>${y.y}</b><span>${esc(y.c)}</span></div></a>`).join("");
 
 /* ---------- research ---------- */
 $("#researchList").innerHTML = research.map(r =>
@@ -209,18 +214,21 @@ const admCard = a =>
 
 /* ---------- certificates ---------- */
 $("#certs").innerHTML = certs.map((c, i) =>
-  `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)}<i class="sep"></i>${esc(c.d)}</small></div></button>`).join("");
+  `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy" decoding="async"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)}<i class="sep"></i>${esc(c.d)}</small></div></button>`).join("");
 $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert"); if (b) openLightbox(certs.map(c => ({ img: c.img, c: `${c.t}, ${c.by}, ${c.d}` })), +b.dataset.i); });
 $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
 /* ---------- volunteering, skills, languages ---------- */
 const VOL_C = ["#7b3fe4", "#0e9f8f", "#e0558a", "#2f6fed", "#f08c2e", "#2fa36b", "#c4469e", "#1d9bd1", "#d4a017", "#5b4ce0"];
 let volN = 0;
-const volCard = v =>
-  `<article class="card rv" style="--c:${VOL_C[volN++ % VOL_C.length]}"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)}<i class="sep"></i>${esc(v.dates)}</p>${v.x ? `<p>${esc(v.x)}</p>` : ""}${v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
+const volCard = v => {
+  const hl = volunteeringHl[v.org] || v.x || "";
+  const more = (v.x && v.x !== hl ? `<p>${esc(v.x)}</p>` : "") + (v.list ? `<ul class="vlist">${v.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : "");
+  return `<article class="card rv" style="--c:${VOL_C[volN++ % VOL_C.length]}"><h3>${esc(v.role)}</h3><p class="org">${v.url ? `<a href="${v.url}" ${NEW}>${esc(v.org)}</a>` : esc(v.org)}<i class="sep"></i>${esc(v.dates)}</p>${hl ? `<p class="vol-hl">${esc(hl)}</p>` : ""}${more ? `<details class="fold"><summary>Show details</summary>${more}</details>` : ""}${v.slug ? `<p style="margin-top:8px"><a class="more" href="${storyUrl(v.slug)}" ${NEW}>Full page</a></p>` : ""}</article>`;
+};
 { // two columns balanced by text length, so short cards don't leave big gaps
   const cols = [[], []], h = [0, 0];
-  volunteering.forEach(v => { const w = 160 + (v.role + v.org + (v.x || "")).length + (v.list || []).reduce((n, i) => n + i.length + 40, 0); const i = h[0] <= h[1] ? 0 : 1; cols[i].push(v); h[i] += w; });
+  volunteering.forEach(v => { const w = 200 + (v.role + v.org + (volunteeringHl[v.org] || v.x || "")).length; const i = h[0] <= h[1] ? 0 : 1; cols[i].push(v); h[i] += w; });
   $("#volList").innerHTML = cols.map(c => `<div class="vol-col">${c.map(volCard).join("")}</div>`).join("");
 }
 { // skills: one compact panel, a coloured row per group; languages as ring meters
@@ -254,7 +262,7 @@ addEventListener("resize", () => { const g = $("#galleryGrid"); if (g && +g.data
 const CATS = { stage: "On stage", campus: "Campus & teaching", awards: "Awards", community: "Community", workshops: "Workshops", abroad: "Abroad", climate: "Climate & COP30" };
 function renderGallery(list) {
   $("#galleryGrid").innerHTML = list.map((g, i) =>
-    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="Md. Shariful Islam: ${esc(g.c)}" loading="lazy"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
+    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="Md. Shariful Islam: ${esc(g.c)}" loading="lazy" decoding="async"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
   const n = c => list.filter(g => g.cat === c).length;
   $("#galFilters").innerHTML = [`<button class="chip" type="button" data-c="all" aria-pressed="true">All<sup>${list.length}</sup></button>`]
     .concat(Object.entries(CATS).filter(([c]) => n(c)).map(([c, l]) => `<button class="chip" type="button" data-c="${c}" aria-pressed="false">${l}<sup>${n(c)}</sup></button>`)).join("");

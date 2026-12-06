@@ -353,6 +353,25 @@ export const volunteering = [
   { role: "Official Ambassador", org: "International Youth Math Challenge and International Astronomy and Astrophysics Competition", dates: "2019 – 2021", x: "Promoted both international competitions to students in Bangladesh." }
 ];
 
+// One-sentence highlight for each volunteering card; the full text sits behind "Show details".
+export const volunteeringHl = {
+  "Asia-Europe Foundation with Odommo '19": "Designed and led a one-day leadership workshop for 26 young people, 17 of them Indigenous, with 3 facilitators.",
+  "International Youth Development Society (IYDS)": "Helped build an online youth platform with teams in 17 countries; Campaign P.E.R. brought team videos from 8 countries and 5 international webinars.",
+  "Volunteer for Bangladesh (JAAGO Foundation), Mymensingh": "Volunteer of the Month (Jun 2021) after three years of campaigns; my team won First Place in Youth for Civic Education, Mymensingh Division (Aug 2022).",
+  "National Newspaper Olympiad": "Led publicity and weekly PR meetings for a national newspaper-reading olympiad; Certificate of Appreciation (Feb 2022).",
+  "National Debate Federation Bangladesh, Mymensingh": "Ran the Mymensingh unit's social media and live streams for 2.5 years and supported district debate competitions.",
+  "Amar Ma Foundation": "Volunteer of the Year 2019, out of 3,000 volunteers.",
+  "BD Clean Mymensingh": "Joined the simultaneous clean-up of all 33 wards of Mymensingh City Corporation and a 7-day dengue awareness programme (Aug 2019).",
+  "Nirvoy Foundation, Mymensingh": "Took part in dengue and cyber security awareness campaigns and a winter clothes drive for children at an orphanage.",
+  "Projonmo, Mymensingh": "Took part in an Eid clothes drive for underprivileged people and the city's first Cartoon Fest.",
+  "UNDP household survey with NGO Forum, Mymensingh": "Trained, then interviewed households in Muktagachha for a UN climate-resilience survey.",
+  "Scouter Rafiqul Islam Open Scout Group": "National 1st in Qirat at the Bangladesh Scouts Rover Talent Hunt (2020).",
+  "DobriMir": "Ran the blood donation group and the 2019 essay competition in Mymensingh.",
+  "ConnectJapan": "Worked on the social media team of a platform helping students in Bangladesh, India and Nigeria apply to study in Japan.",
+  "Mälardalen Student Union, Sweden": "Named contact for Fortifikationsverket, Swecon and Nordea on fair day.",
+  "International Youth Math Challenge and International Astronomy and Astrophysics Competition": "Promoted both international competitions to students in Bangladesh."
+};
+
 export const skills = [
   { g: "Operations & business", s: ["Operations management", "SOP writing", "Workflow automation", "Project management", "Sales operations", "Business development", "Accounts receivable", "Reconciliation", "Recruiting & onboarding"] },
   { g: "Teaching & research", s: ["University teaching", "Curriculum design", "Training & facilitation", "Qualitative research", "Thematic analysis", "Policy writing", "Academic writing"] },
@@ -387,7 +406,6 @@ export const gallery = [
   { img: "img/warsaw-team.jpg", cat: "workshops", c: "Our Dialogue Zone team presenting, Warsaw, Apr 2024" },
   { img: "img/g-work-hungary-print.jpg", cat: "workshops", c: "Screen printing workshop, Sustainable Mindset course, Hungary, May 2024" },
   { img: "img/g-work-hungary-promise.jpg", cat: "workshops", c: "My sustainability promise, Hollókő, Hungary, May 2024" },
-  { img: "img/hungary-collage.jpg", cat: "workshops", c: "Sustainable Mindset training course, Hollókő, Hungary" },
   { img: "img/umbc-flag.jpg", cat: "abroad", c: "Arriving in the USA with the Bangladesh flag, Jul 2023" },
   { img: "img/umbc-whitehouse.jpg", cat: "abroad", c: "With the Bangladesh team at the White House, Washington, D.C., Jul 2023" },
   { img: "img/umbc-nasa.jpg", cat: "abroad", c: "With the UMBC cohort at NASA Goddard, Aug 2023" },
