@@ -914,3 +914,6 @@ body { font-size: 14.5px; line-height: 1.62; }
 .about { grid-template-columns: 1fr; }
 .about-text { max-width: 1040px; }
 .about-text p { font-size: 1.02rem; line-height: 1.75; }
+
+.stats span { text-wrap: balance; }
+.stats li { padding-inline: 12px; }

@@ -34,7 +34,7 @@ export const profile = {
 export const stats = [
   { n: 4, suffix: "+", label: "Years in sales & operations", note: "10 Minute School, Beige Corporation, FredoCloud", noteHtml: '<a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a>' },
   { n: 1000, suffix: "+", label: "Hours of community service", note: "volunteering since 2018" },
-  { n: 8, suffix: "", label: "Years leading Odommo '19", note: "co-founded October 2018" },
+  { n: 8, suffix: "", label: "Years leading Odommo\u00a0'19", note: "co-founded October 2018" },
   { n: 14, suffix: "", label: "Countries visited", note: "USA, Sweden, Hungary, Poland, Egypt & more" },
   { n: 12, suffix: "+", label: "International programmes", note: "6 in person, the rest virtual" },
   { n: 3.91, dec: 2, suffix: "", label: "Final CGPA, BSc ITM", note: "out of 4.00, DIU 2026" }
