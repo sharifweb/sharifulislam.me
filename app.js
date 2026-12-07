@@ -37,7 +37,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
   el.textContent = words[0];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !box.animate) return;
   let w = 0;
-  const half = 130;
+  const half = 170;
   const flip = () => {
     w = (w + 1) % words.length;
     box.animate([{ transform: "rotateX(0)" }, { transform: "rotateX(90deg)" }], { duration: half, easing: "ease-in", fill: "forwards" }).onfinish = () => {
@@ -45,7 +45,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
       box.animate([{ transform: "rotateX(-90deg)" }, { transform: "rotateX(0)" }], { duration: half, easing: "ease-out", fill: "forwards" });
     };
   };
-  setInterval(flip, 500);
+  setInterval(flip, 1000);
 })();
 
 /* ---------- stats ---------- */
