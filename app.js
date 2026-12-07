@@ -31,17 +31,21 @@ $("#badges").innerHTML = profile.badges.map(b =>
   constellation(hero, $("#heroCanvas"));
 })();
 
-// Role box: the words flip quickly (about three a second) inside a rounded box.
+// Role box: the whole box (frame and words) flips over like a ludo piece, two roles a second.
 (() => {
-  const el = $("#typeWord"), words = profile.roles;
+  const box = document.querySelector(".role-box"), el = $("#typeWord"), words = profile.roles;
   el.textContent = words[0];
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !box.animate) return;
   let w = 0;
-  setInterval(() => {
+  const half = 130;
+  const flip = () => {
     w = (w + 1) % words.length;
-    el.classList.remove("flip"); void el.offsetWidth;
-    el.textContent = words[w]; el.classList.add("flip");
-  }, 380);
+    box.animate([{ transform: "rotateX(0)" }, { transform: "rotateX(90deg)" }], { duration: half, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+      el.textContent = words[w];
+      box.animate([{ transform: "rotateX(-90deg)" }, { transform: "rotateX(0)" }], { duration: half, easing: "ease-out", fill: "forwards" });
+    };
+  };
+  setInterval(flip, 500);
 })();
 
 /* ---------- stats ---------- */
