@@ -928,3 +928,9 @@ body { font-size: 14.5px; line-height: 1.62; }
 
 .typed { perspective: 600px; }
 .role-box { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
+
+/* Work experience: dark red band (this section only) */
+#experience.sec.navy { background: #3a0a12; }
+#experience .sec-fx .aur.a1 { background: #b3202f; }
+#experience .sec-fx .aur.a2 { background: #7a1020; opacity: .45; }
+#experience .sec-fx .spot { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,120,120,.13), transparent 60%); }
