@@ -157,7 +157,8 @@ export const stories = {
         "26 young people, 17 of them Indigenous, and 3 facilitators",
         "I led the session \"Communicating with Confidence: Essential Skills for Youth Leadership\"",
         "Funded by an ASEF grant and delivered within budget",
-        "Games and group work, including the balloon game, to build trust and teamwork" ] }
+        "Games and group work, including the balloon game, to build trust and teamwork" ] },
+      { h: "Published by ASEFEdu", p: [`The Asia-Europe Foundation's education arm published my article ${A("Bringing the Future into the Present: My ASEFYLS 2026 Journey from Learning to Local Action", "https://medium.com/asefedu/bringing-the-future-into-the-present-my-asefyls-2026-journey-from-learning-to-local-action-f089008f9e19")} on its Medium blog and shared it on its Facebook and Instagram pages. In it I write about what I learned in the online training and the one-day programme we ran in Netrokona.`] }
     ],
     facts: [["Organiser", "Asia-Europe Foundation, with UiT The Arctic University of Norway"], ["Selection", "1 of 100 from 3,600+ applicants"], ["Workshop", "23 Oct 2026, YMCA Birishiri"], ["Certificate", "Dec 2026"]],
     photos: [
@@ -165,7 +166,7 @@ export const stories = {
       { h: "Online sessions", list: ["img/asef-online.jpg"] },
       { h: "Certificates", list: ["img/cert-asef.jpg", "img/cert-asef-multiplier.jpg"] }
     ],
-    links: [["ASEF: multiplier activities reach over 2,900 youth", "https://asef.org/news/asefyls-capacity-buildings-2026-multiplier-activities-reach-over-2900-youth/"], ["Closing session recording", "https://youtu.be/4-g2Vg-5eOw"]],
+    links: [["ASEFEdu Blog on Medium: my article \"Bringing the Future into the Present: My ASEFYLS 2026 Journey from Learning to Local Action\"", "https://medium.com/asefedu/bringing-the-future-into-the-present-my-asefyls-2026-journey-from-learning-to-local-action-f089008f9e19"], ["ASEF: multiplier activities reach over 2,900 youth", "https://asef.org/news/asefyls-capacity-buildings-2026-multiplier-activities-reach-over-2900-youth/"], ["Closing session recording", "https://youtu.be/4-g2Vg-5eOw"]],
     orgs: ["asef", "odommo"]
   },
 
@@ -297,7 +298,7 @@ export const stories = {
         "Kept the first accounts, opened the bank account and wrote the first press releases",
         "Built partnerships: National Youth Partner of ActionAid Bangladesh, and The Asia Foundation's PERI programme",
         "Facilitated youth-led Action for Climate Empowerment training for 30 young people in Gazipur (February 2025)",
-        `Led the ${A("ASEF-funded Netrokona leadership workshop", "story.html?s=asef")} with the Odommo team (October 2026)` ] },
+        `Led the ${A("ASEF-funded Netrokona leadership workshop", "story.html?s=asef")} with the Odommo team (October 2026); ASEFEdu published ${A("my article about it", "https://medium.com/asefedu/bringing-the-future-into-the-present-my-asefyls-2026-journey-from-learning-to-local-action-f089008f9e19")}` ] },
       { h: "Impact", html: `<div class="enums">${odommo.stats.map(s => `<div><b>${s.n}</b><span>${s.l}</span></div>`).join("")}</div>` },
       { h: "Top projects", html: `<div class="prog-grid">${odommo.programmes.map(p => `<article><img src="${p.img}" alt="" loading="lazy"><div><h3>${p.t}</h3><p>${p.d}</p></div></article>`).join("")}</div>` },
       { h: "Year by year", html: `<div class="year-nav big">${odommoYears.map(o => `<a href="story.html?s=odommo-${o.y}"><b>${o.y}</b><span>${o.c}</span></a>`).join("")}</div>` },
