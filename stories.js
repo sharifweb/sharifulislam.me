@@ -17,7 +17,7 @@ const L = {
   odommo: A("Odommo '19", "https://www.facebook.com/odommo.19"),
   beige: A("Beige Corporation", "https://beige.app/"),
   tenms: A("10 Minute School", "https://10minuteschool.com/"),
-  iris: A("The Iris Project", "https://researchinschools.org/"),
+  iris: A("The Iris Project", "https://theirisproject.org/"),
   taf: A("The Asia Foundation", "https://asiafoundation.org/")
 };
 
@@ -30,7 +30,7 @@ export const stories = {
     sections: [
       { h: "Online capacity building", ul: [
         "19 July to 2 August 2025, fully online",
-        "Carbon literacy training and four modules: climate science and diplomacy, the UNFCCC architecture, mitigation and adaptation, and loss and damage",
+        "Carbon literacy training and 4 modules: climate science and diplomacy, the UNFCCC architecture, mitigation and adaptation, and loss and damage",
         `Mentor group on Action for Climate Empowerment (ACE) with Dr. Doaa Ayoub of BUE`,
         "Each delegate wrote a research and policy paper" ] },
       { h: "My policy paper", p: [
@@ -100,7 +100,7 @@ export const stories = {
       { h: "Programmes and travel from Sweden", ul: [
         `2nd ASECU Youth Winter School, Kielce, Poland (March 2024): <a href="story.html?s=asecu-kielce">read more</a>`,
         `European Forum of Young Leaders, Warsaw, Poland (April 2024): <a href="story.html?s=efyl-warsaw">read more</a>`,
-        `Sustainable Mindset, Erasmus+ training course, Hungary (May to June 2024): <a href="story.html?s=hungary">read more</a>`,
+        `Sustainable Mindset, Erasmus+ Youthpass training programme, Hungary (May to June 2024): <a href="story.html?s=hungary">read more</a>`,
         "A tour of Europe in February 2024: France, Germany, Austria, Switzerland, the Netherlands, Luxembourg, Denmark and Belgium" ] }
     ],
     facts: [["Programme", "Erasmus+ KA171 International Credit Mobility"], ["Host", "Mälardalen University, Västerås"], ["Credits", "30 ECTS, all transferred to DIU"], ["Funding", "Tuition, stipend and travel"]],
@@ -158,7 +158,7 @@ export const stories = {
         "I led the session \"Communicating with Confidence: Essential Skills for Youth Leadership\"",
         "Funded by an ASEF grant and delivered within budget",
         "Games and group work, including the balloon game, to build trust and teamwork" ] },
-      { h: "Published by ASEFEdu", p: [`The Asia-Europe Foundation's education arm published my article ${A("Bringing the Future into the Present: My ASEFYLS 2026 Journey from Learning to Local Action", "https://medium.com/asefedu/bringing-the-future-into-the-present-my-asefyls-2026-journey-from-learning-to-local-action-f089008f9e19")} on its Medium blog and shared it on its Facebook and Instagram pages. In it I write about what I learned in the online training and the one-day programme we ran in Netrokona.`] }
+      { h: "Published by ASEFEdu", p: [`The Asia-Europe Foundation's education arm published my article ${A("Bringing the Future into the Present: My ASEFYLS 2026 Journey from Learning to Local Action", "https://medium.com/asefedu/bringing-the-future-into-the-present-my-asefyls-2026-journey-from-learning-to-local-action-f089008f9e19")} on its Medium blog and shared it on its Facebook and Instagram pages. In it I write about what I learned in the online training and the 1-day programme we ran in Netrokona.`] }
     ],
     facts: [["Organiser", "Asia-Europe Foundation, with UiT The Arctic University of Norway"], ["Selection", "1 of 100 from 3,600+ applicants"], ["Workshop", "23 Oct 2026, YMCA Birishiri"], ["Certificate", "Dec 2026"]],
     photos: [
@@ -171,10 +171,10 @@ export const stories = {
   },
 
   iris: {
-    kicker: "Odommo '19, 2026", title: "Iris Prize 2026: Global Runner-Up, STEM Prize",
+    kicker: "Odommo '19, 2026", title: "Iris Prize 2026: Global Runner-Up, Stem Prize",
     dates: "Nov 2026", place: "Gafargaon and Mymensingh, Bangladesh", cover: "img/iris/street-drama.jpg",
-    stats: [["1,301", "applications"], ["108", "countries"], ["Runner-Up", "STEM Prize, global"]],
-    lead: `Odommo '19's project "Zero Plastic Movement: City to River" was named Global Runner-Up in the STEM Prize category of the Iris Prize 2026, run by ${L.iris} in the UK, from 1,301 applications in 108 countries.`,
+    stats: [["1,301", "applications"], ["108", "countries"], ["Runner-Up", "Stem Prize, global"]],
+    lead: `Odommo '19's project "Zero Plastic Movement: City to River" was named Global Runner-Up in the Stem Prize category of the Iris Prize 2026, run by ${L.iris} in partnership with the Global Fund for Children, from 1,301 applications in 108 countries.`,
     sections: [
       { h: "The project", p: [`The Zero Plastic Movement works in Gafargaon and Mymensingh to cut single-use plastic before it reaches the rivers. It ran under ${L.taf}'s PERI programme and uses methods people already enjoy.`] },
       { h: "What we did", ul: [
@@ -186,13 +186,13 @@ export const stories = {
         "A citizen survey and case study, \"Threat of plastic pollution and the way forward\"" ] },
       { h: "My role", p: ["As chair of Odommo's executive committee, I led the organisation during this term."] }
     ],
-    facts: [["Award", "Iris Prize 2026, STEM Prize Global Runner-Up"], ["Field", "1,301 applications, 108 countries"], ["Project", "Zero Plastic Movement: City to River"]],
+    facts: [["Award", "Iris Prize 2026, Stem Prize Global Runner-Up"], ["Field", "1,301 applications, 108 countries"], ["Project", "Zero Plastic Movement: City to River"]],
     photos: [
       { h: "Street drama and folk songs", list: ["img/iris/street-drama.jpg", "img/iris/folk-song.jpg", "img/iris/crowd.jpg", "img/iris/gold-market.jpg"] },
       { h: "Plastic-free shops and clean-ups", list: ["img/iris/tea-stall.jpg", "img/iris/grocery.jpg", "img/iris/dustbin.jpg", "img/iris/bhangari-mama.jpg", "img/iris/graffiti.jpg"] },
       { h: "Exhibition, training and advocacy", list: ["img/iris/exhibition.jpg", "img/iris/innovation-winners.jpg", "img/iris/training-dec2025.jpg", "img/iris/human-chain.jpg", "img/iris/manifesto.jpg"] }
     ],
-    links: [["The Iris Project", "https://researchinschools.org/"], ["Odommo '19 announcement", "https://www.facebook.com/odommo.19/posts/1599396082224266"]],
+    links: [["Official list of winners and runners-up, The Iris Project", "https://theirisproject.org/meet-the-winners/"], ["Odommo '19 announcement", "https://www.facebook.com/odommo.19/posts/1599396082224266"]],
     orgs: ["iris", "taf", "odommo"],
     next: ["odommo", "The full Odommo '19 story"]
   },
@@ -250,7 +250,7 @@ export const stories = {
       { h: "Sales Representative, Oct 2024 – Feb 2025", ul: [
         "Handled inbound leads for photo and video shoots across 13 US city phone lines",
         "Averaged about USD 15,000 a month in closed deals",
-        "Promoted to Assistant Sales Manager after four months" ] },
+        "Promoted to Assistant Sales Manager after 4 months" ] },
       { h: "Tools", p: ["HubSpot CRM, GoHighLevel, Thumbtack Pro, OpenPhone (Quo), HoneyBook, Invoice Simple, Slack, Google Workspace and Excel."] }
     ],
     facts: [["Company", "Beige Corporation (beige.app)"], ["Location", "West Hollywood, California (remote)"], ["Dates", "Oct 2024 – Sep 2026"], ["Path", "Sales → Assistant Sales Manager → Operations"]],
@@ -293,7 +293,7 @@ export const stories = {
     lead: odommo.intro,
     sections: [
       { h: "My role", ul: [
-        "Co-founded Odommo '19 on 4 October 2018 with two classmates while in class 10",
+        "Co-founded Odommo '19 on 4 October 2018 with 2 classmates while in class 10",
         "Chair of the executive committee since June 2024, after earlier terms as Chairman in 2019 to 2020 and 2021 to 2023",
         "Kept the first accounts, opened the bank account and wrote the first press releases",
         "Built partnerships: National Youth Partner of ActionAid Bangladesh, and The Asia Foundation's PERI programme",
@@ -313,7 +313,7 @@ export const stories = {
       { h: "Libraries and books", list: ["img/od-mobile-library.jpg", "img/od-library-van.jpg", "img/od-y2022-pathagar.jpg", "img/od-y2023-book-exchange.jpg", "img/od-y2025-rangpur-books.jpg", "img/od-bandarban-library.jpg"] },
       { h: "Community work", list: ["img/od-blanket-2018.jpg", "img/od-winter-clothes.jpg", "img/od-menstrual-health.jpg", "img/od-y2018-street-school.jpg", "img/od-y2024-tree-plantation.jpg", "img/od-y2024-youth-dialogue.jpg", "img/od-training.jpg"] }
     ],
-    links: [["Odommo '19 on Facebook", "https://www.facebook.com/odommo.19"], ["The Iris Project", "https://researchinschools.org/"]],
+    links: [["Odommo '19 on Facebook", "https://www.facebook.com/odommo.19"], ["The Iris Project", "https://theirisproject.org/"]],
     orgs: ["odommo", "actionaid", "taf", "iris", "asef"],
     next: ["iris", "Iris Prize 2026: Global Runner-Up"]
   },
@@ -353,13 +353,13 @@ export const stories = {
     lead: `A full-scholarship virtual academic mobility semester at ${A("Ural State University of Economics (USUE)", "https://www.usue.ru/")}, arranged through DIU. I was accepted on 7 May 2023 and signed the learning agreement in June 2023.`,
     sections: [
       { h: "Courses", ul: [
-        "Intercultural Communications, 3 credits, grade 5 (Excellent)",
+        "Intercultural Communications, 4 ECTS, grade 5 (Excellent)",
         "International Project Management, from 30 October 2023" ] },
       { h: "What the courses covered", ul: [
-        "Cross-cultural communication, with weekly online lectures, slides and activities from October 2023",
+        "Intercultural communication, with weekly online lectures, slides and activities from October 2023",
         "International project management" ] }
     ],
-    facts: [["Duration", "One semester, Fall 2023"], ["Mode", "Online"], ["Funding", "Full scholarship"], ["Result", "Grade 5 (Excellent)"]],
+    facts: [["Duration", "1 semester, Fall 2023"], ["Mode", "Online"], ["Funding", "Full scholarship"], ["Result", "4 ECTS, grade 5 (Excellent)"]],
     links: [["Ural State University of Economics", "https://www.usue.ru/"]],
     orgs: ["usue", "diu"]
   },
@@ -451,23 +451,23 @@ export const stories = {
   "asecu-kielce": {
     kicker: "Poland, 2024", title: "2nd ASECU Youth Winter School",
     dates: "21 – 26 Mar 2024", place: "Kielce, Poland", cover: "img/asecu-collage.jpg",
-    lead: `I was one of three DIU students at the ${A("2nd ASECU Youth Winter School", "https://asecu.gr/2nd-asecu-youth-winter-school/")}, hosted by ${A("Jan Kochanowski University", "https://ujk.edu.pl/")} with the ${A("Nicolaus Copernicus Academy", "https://akademiakopernikanska.gov.pl/international-winter-school-on-the-future-of-the-three-seas-region-english-translation")}.`,
+    lead: `I was one of 3 DIU students at the ${A("2nd ASECU Youth Winter School", "https://asecu.gr/2nd-asecu-youth-winter-school/")}, hosted by ${A("Jan Kochanowski University", "https://ujk.edu.pl/")} with the ${A("Nicolaus Copernicus Academy", "https://akademiakopernikanska.gov.pl/international-winter-school-on-the-future-of-the-three-seas-region-english-translation")}.`,
     sections: [
       { h: "Theme", p: ["\"The Future of Cross-National Cooperation in the Three Seas Region\": the Baltic, the Black Sea and the Mediterranean."] },
       { h: "Topics we discussed", ul: ["Macro-regional economics and cooperation between countries", "Regional security policies"] },
       { h: "Outcome", ul: ["Worked in an international group on a project", "Presented it on stage at the end of the school"] }
     ],
     facts: [["Organisers", "ASECU, Jan Kochanowski University, Nicolaus Copernicus Academy"], ["Length", "6 days"], ["From DIU", "3 students"]],
-    photos: [{ h: "In Kielce", list: ["img/asecu-collage.jpg", "img/g2/poland-winter-school-torches.jpg"] }],
+    photos: [{ h: "In Kielce", list: ["img/asecu-speaking-kielce.jpg", "img/asecu-collage.jpg", "img/g2/poland-winter-school-torches.jpg"] }],
     links: [["ASECU: 2nd Youth Winter School", "https://asecu.gr/2nd-asecu-youth-winter-school/"], ["Nicolaus Copernicus Academy: International Winter School on the Future of the Three Seas Region", "https://akademiakopernikanska.gov.pl/international-winter-school-on-the-future-of-the-three-seas-region-english-translation"]],
     orgs: ["asecu", "ujk", "kopernik", "diu"],
     next: ["efyl-warsaw", "Also in Poland: European Forum of Young Leaders"]
   },
 
   hungary: {
-    kicker: "Hungary, 2024", title: "Sustainable Mindset, Erasmus+ training course",
+    kicker: "Hungary, 2024", title: "Sustainable Mindset, Erasmus+ Youthpass training programme",
     dates: "24 May – 1 Jun 2024", place: "Hollókő, Hungary", cover: "img/r5/covers/hungary.jpg",
-    lead: `An ${A("Erasmus+ training course on sustainability", "https://salto-youth.net/tools/european-training-calendar/training/sustainable-mindset.12182")} for youth workers, held in the UNESCO World Heritage village of Hollókő and recognised with a Youthpass.`,
+    lead: `An ${A("Erasmus+ training programme on sustainability", "https://salto-youth.net/tools/european-training-calendar/training/sustainable-mindset.12182")} for youth workers, held in the UNESCO World Heritage village of Hollókő and recognised with a Youthpass.`,
     sections: [
       { h: "What we learned", ul: [
         "Circular living and sustainable habits in daily life",
@@ -476,7 +476,7 @@ export const stories = {
         "Group reflection and outdoor activities" ] },
       { h: "Outcome", ul: ["Each participant wrote a personal sustainability promise", "Youthpass certificate, June 2024"] }
     ],
-    facts: [["Programme", "Erasmus+ youth training course"], ["Place", "Hollókő, Hungary"], ["Recognition", "Youthpass, Jun 2024"]],
+    facts: [["Programme", "Erasmus+ youth training programme"], ["Place", "Hollókő, Hungary"], ["Recognition", "Youthpass, Jun 2024"]],
     photos: [{ h: "Sessions", list: ["img/g2/hungary-group-work.jpg", "img/g2/hungary-session.jpg", "img/g2/hungary-flipchart-session.jpg", "img/g-work-hungary-print.jpg", "img/g-work-hungary-promise.jpg"] }, { h: "Outdoors and the team", list: ["img/g2/hungary-outdoor-activity.jpg", "img/g2/hungary-team-selfie.jpg", "img/hungary-collage.jpg"] }, { h: "Certificate", list: ["img/cert-youthpass.jpg"] }],
     links: [["SALTO-YOUTH: Sustainable Mindset training course", "https://salto-youth.net/tools/european-training-calendar/training/sustainable-mindset.12182"]],
     orgs: ["erasmus", "salto", "youthpass"]

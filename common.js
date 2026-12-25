@@ -7,6 +7,10 @@ export const expSlug = e => "job-" + slugify(e.role + " " + e.org);
 export const eduSlug = e => "edu-" + slugify(e.school);
 export const storyUrl = slug => "story.html?s=" + encodeURIComponent(slug);
 
+// One "At a glance" number; tools/seo.mjs also writes these into index.html so the page does not jump.
+export const statItem = s =>
+  `<li><b data-n="${s.n}" data-dec="${s.dec || 0}" data-suf="${esc(s.suffix)}">${s.dec ? s.n.toFixed(s.dec) : s.n.toLocaleString("en-US")}${esc(s.suffix)}</b><span>${esc(s.label)}</span><small>${s.noteHtml || esc(s.note)}</small></li>`;
+
 export function initTheme() {
   const btn = $("#themeBtn");
   if (!btn) return;
@@ -21,33 +25,6 @@ export function toast(msg) {
   const t = $("#toast"); if (!t) return;
   t.textContent = msg; t.classList.add("show");
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
-}
-
-// Lightbox: call openLightbox(list, index) where list = [{img, c}]
-let lbList = [], lbI = 0;
-function lbShow() {
-  const it = lbList[lbI]; if (!it) return;
-  $("#lbImg").src = it.img; $("#lbImg").alt = it.c || ""; $("#lbCap").textContent = it.c || "";
-}
-export function openLightbox(list, i) {
-  lbList = list; lbI = i; lbShow();
-  const lb = $("#lightbox"); lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
-}
-export function initLightbox() {
-  const lb = $("#lightbox"); if (!lb) return;
-  const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
-  const step = d => { lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); };
-  $("#lbClose").onclick = close;
-  $("#lbPrev").onclick = () => step(-1);
-  $("#lbNext").onclick = () => step(1);
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  document.addEventListener("keydown", e => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
-  });
-  let x0 = null;
-  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
 }
 
 export function initReveal() {
@@ -69,7 +46,7 @@ export function applyLogos(info, root = document) {
     $$("[data-logo]", root).forEach(el => {
       const k = el.dataset.logo, src = (info[k] && info[k][2]) || logos[k];
       if (!src || el.classList.contains("has-img")) return;
-      const img = new Image(); img.alt = info[k] ? info[k][0] : ""; img.decoding = "async";
+      const img = new Image(); img.alt = el.closest(".lg-chip, .tk") || !info[k] ? "" : info[k][0]; img.decoding = "async";
       img.onload = () => { el.textContent = ""; el.appendChild(img); el.classList.add("has-img"); };
       img.src = src;
     });

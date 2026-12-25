@@ -29,9 +29,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
   (function () {
@@ -102,7 +102,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Md. Shariful Islam, home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#c4a6ff"/><stop offset="1" stop-color="#f4b63f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient></defs><rect class="lm-ring" x="3" y="3" width="58" height="58" rx="16" fill="#1e0b3e" stroke="url(#lgH)" stroke-width="2.5"/><path class="lm-s" d="M42 21.5C40 16.5 23 15.5 23 24c0 8.5 19 6.5 19 16 0 8.5-17.5 8-20 2.5" fill="none" stroke="url(#lgH)" stroke-width="6" stroke-linecap="round"/><g class="lm-orbit"><circle cx="46" cy="15" r="3.2" fill="#f4b63f"/></g></svg><img class="name-art" src="img/brand/name-art-bn.png" alt="শরিফুল ইসলাম (Shariful Islam)" width="482" height="120"></a>
+    <a class="brand" href="#top" aria-label="Md. Shariful Islam, home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#c4a6ff"/><stop offset="1" stop-color="#f4b63f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient></defs><rect class="lm-ring" x="3" y="3" width="58" height="58" rx="16" fill="#1e0b3e" stroke="url(#lgH)" stroke-width="2.5"/><path class="lm-s" d="M42 21.5C40 16.5 23 15.5 23 24c0 8.5 19 6.5 19 16 0 8.5-17.5 8-20 2.5" fill="none" stroke="url(#lgH)" stroke-width="6" stroke-linecap="round"/><g class="lm-orbit"><circle cx="46" cy="15" r="3.2" fill="#f4b63f"/></g></svg><img class="name-art" src="img/brand/name-art-bn.webp" alt="শরিফুল ইসলাম (Shariful Islam)" width="482" height="120"></a>
     <nav class="links" id="links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -111,6 +111,9 @@
       <a href="#odommo">Odommo '19</a>
       <a href="#research">Research</a>
       <a href="#honors">Honours</a>
+      <a class="m-only" href="#certificates">Certificates</a>
+      <a class="m-only" href="#volunteering">Volunteering</a>
+      <a class="m-only" href="#skills">Skills</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -126,20 +129,20 @@
   </div>
 </header>
 
-<main id="main">
+<main class="waking" id="main">
   <section class="hero" id="top">
     <div class="hero-fx" aria-hidden="true"><i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i><div class="hero-grid"></div><canvas id="heroCanvas"></canvas><div class="spot"></div></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="kicker light">Dhaka, Bangladesh</p>
         <h1 id="heroName"><span class="shine">Md. Shariful Islam</span></h1>
-        <p class="typed" aria-live="polite">I am <span class="role-box"><span id="typeWord"></span></span></p>
+        <p class="typed" aria-live="polite">I am <span class="role-box"><span id="typeWord">a university lecturer</span></span></p>
         <p class="lede">Lecturer in <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Information Technology &amp; Management</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>. I work across operations, teaching, climate policy and youth leadership.</p>
         <div class="cta">
           <a class="btn primary" href="#contact">Get in touch</a>
           <a class="btn ghost-light" id="heroLinkedIn" href="https://www.linkedin.com/in/sharif-link" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
         </div>
-        <ul class="hero-chips" id="heroChips"></ul>
+        <ul class="hero-chips"><li><b>Lecturer</b><span>DIU</span></li><li><b>COP30 Simulation</b><span>Head of Delegation</span></li><li><b>Erasmus+</b><span>Sweden</span></li></ul>
       </div>
       <figure class="hero-photo" id="heroPhoto">
         <div class="orbit o1" aria-hidden="true"><div class="orb-flags" id="orbFlags"></div></div>
@@ -151,7 +154,7 @@
   </section>
 
   <section class="statband" aria-label="At a glance">
-    <ul class="wrap stats" id="stats"></ul>
+    <ul class="wrap stats" id="stats"><li><b data-n="4" data-dec="0" data-suf="+">4+</b><span>Years in sales &amp; operations</span><small><a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a></small></li><li><b data-n="1000" data-dec="0" data-suf="+">1,000+</b><span>Hours of community service</span><small>volunteering since 2018</small></li><li><b data-n="8" data-dec="0" data-suf="">8</b><span>Years leading Odommo &#39;19</span><small>co-founded October 2018</small></li><li><b data-n="14" data-dec="0" data-suf="">14</b><span>Countries visited</span><small>USA, Sweden, Hungary, Poland, Egypt &amp; more</small></li><li><b data-n="12" data-dec="0" data-suf="+">12+</b><span>International programmes</span><small>6 in person, the rest virtual</small></li><li><b data-n="3.91" data-dec="2" data-suf="">3.91</b><span>Final CGPA, BSc ITM</span><small>out of 4.00, DIU 2026</small></li></ul><!--/stats-->
   </section>
 
   <section class="sec" id="explore">
@@ -171,7 +174,7 @@
     <div class="wrap">
       <header class="sec-head"><p class="kicker">01</p><h2>About me</h2></header>
       <div class="about">
-        <div class="about-text" id="aboutText"><p>I am a Lecturer in the <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Department of Information Technology &amp; Management (ITM)</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>, where I completed my BSc in ITM with a CGPA of 3.91 out of 4.00 in 2026, on an 85% merit tuition waiver. I teach Software Requirements Analysis and Design, Principles of Marketing, Entrepreneurship in IT, and Database Management Systems.</p><p>My work sits where operations, technology and people meet. For almost two years I worked remotely with <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, a US-based video production company in Los Angeles, moving from Sales Representative to Assistant Sales Manager and then running operations. I wrote sales and operations SOPs, built a lead-routing automation, ran recruitment pipelines and owned accounts receivable and reconciliation. I also advise <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a> as an Operations Consultant. Before that I spent over two years with <a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, Bangladesh's largest EdTech platform, coordinating an affiliate base of 5,500+.</p><p>Outside the classroom I work on climate and youth policy. I was Head of Delegation for Bangladesh at the COP30 Simulation in Cairo (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a> with <a href="https://www.undp.org/egypt" target="_blank" rel="noopener">UNDP Egypt</a>, October 2025, fully funded), where <a href="https://buescholar.bue.edu.eg/cop30/28" target="_blank" rel="noopener">my policy paper on green-jobs education</a> ranked among the top 10 and was published on BUE Scholar. In 2026 I was selected again for the <a href="https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action" target="_blank" rel="noopener">COP31 Simulation</a> and completed the <a href="https://asef.org/" target="_blank" rel="noopener">ASEF Young Leaders Summit</a> capacity training.</p><p>In 2018, as a class 10 student in Gafargaon, Mymensingh, I co-founded <a href="https://www.facebook.com/odommo.19" target="_blank" rel="noopener">Odommo &#39;19 Youth Foundation</a> with two classmates. Today it has 300+ volunteers across 7 districts, and in 2026 its Zero Plastic Movement was a Global Runner-Up of the Iris Prize. I chair its executive committee.</p><p>I studied as an <a href="https://erasmus-plus.ec.europa.eu/" target="_blank" rel="noopener">Erasmus+</a> exchange student at <a href="https://www.mdu.se/en" target="_blank" rel="noopener">Mälardalen University</a> in Sweden (2024) and joined a fully funded <a href="https://www.state.gov/" target="_blank" rel="noopener">U.S. Department of State</a> summer programme at <a href="https://umbc.edu/" target="_blank" rel="noopener">UMBC</a> in the USA (2023), run with the <a href="https://geistfoundation.org/umbc-exchange-program/" target="_blank" rel="noopener">GEIST Foundation</a>.</p></div><!--/about-->
+        <div class="about-text" id="aboutText"><p>I am a Lecturer in the <a href="https://daffodilvarsity.edu.bd/department/itm" target="_blank" rel="noopener">Department of Information Technology &amp; Management (ITM)</a> at <a href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">Daffodil International University</a>, where I completed my BSc in ITM with a CGPA of 3.91 out of 4.00 in 2026, on an 85% merit tuition waiver. I teach Software Requirements Analysis and Design, Principles of Marketing, Entrepreneurship in IT, and Database Management Systems.</p><p>My work sits where operations, technology and people meet. For almost 2 years I worked remotely with <a href="https://beige.app/" target="_blank" rel="noopener">Beige Corporation</a>, a US-based video production company in Los Angeles, moving from Sales Representative to Assistant Sales Manager and then running operations. I wrote sales and operations SOPs, built a lead-routing automation, ran recruitment pipelines and owned accounts receivable and reconciliation. I also advise <a href="https://fredocloud.com/" target="_blank" rel="noopener">FredoCloud</a> as an Operations Consultant. Before that I spent over 2 years with <a href="https://10minuteschool.com/" target="_blank" rel="noopener">10 Minute School</a>, Bangladesh's largest EdTech platform, coordinating an affiliate base of 5,500+.</p><p>Outside the classroom I work on climate and youth policy. I was Head of Delegation for Bangladesh at the COP30 Simulation in Cairo (<a href="https://www.bue.edu.eg/" target="_blank" rel="noopener">The British University in Egypt</a> with <a href="https://www.undp.org/egypt" target="_blank" rel="noopener">UNDP Egypt</a>, October 2025, fully funded), where <a href="https://buescholar.bue.edu.eg/cop30/28" target="_blank" rel="noopener">my policy paper on green-jobs education</a> ranked among the top 10 and was published on BUE Scholar. In 2026 I was selected again for the <a href="https://www.undp.org/egypt/press-releases/undp-and-bue-conclude-cop31-simulation-programme-youth-proposals-climate-action" target="_blank" rel="noopener">COP31 Simulation</a> and completed the <a href="https://asef.org/" target="_blank" rel="noopener">ASEF Young Leaders Summit</a> capacity training.</p><p>In 2018, as a class 10 student in Gafargaon, Mymensingh, I co-founded <a href="https://www.facebook.com/odommo.19" target="_blank" rel="noopener">Odommo &#39;19 Youth Foundation</a> with 2 classmates. Today it has 300+ volunteers across 7 districts, and in 2026 its Zero Plastic Movement was a Global Runner-Up of the Iris Prize. I chair its executive committee.</p><p>I studied as an <a href="https://erasmus-plus.ec.europa.eu/" target="_blank" rel="noopener">Erasmus+</a> exchange student at <a href="https://www.mdu.se/en" target="_blank" rel="noopener">Mälardalen University</a> in Sweden (2024) and joined a fully funded <a href="https://www.state.gov/" target="_blank" rel="noopener">U.S. Department of State</a> summer programme at <a href="https://umbc.edu/" target="_blank" rel="noopener">UMBC</a> in the USA (2023), run with the <a href="https://geistfoundation.org/umbc-exchange-program/" target="_blank" rel="noopener">GEIST Foundation</a>.</p></div><!--/about-->
       </div>
       <h3 class="sub-head">I am a…</h3>
       <div class="iam" id="iam"></div>
@@ -198,7 +201,7 @@
     <div class="wrap">
       <header class="sec-head"><p class="kicker light">04</p><h2>Global journey</h2><p class="sec-sub">Select a country on the map or in the list to see what took me there.</p></header>
       <figure class="map" id="mapFig">
-        <div class="map-scroll" id="mapScroll"><svg id="worldMap" role="img" aria-label="Map of the countries I have visited, with routes from Dhaka"></svg></div>
+        <div class="map-scroll" id="mapScroll"><svg id="worldMap" role="group" aria-label="Map of the countries I have visited, with routes from Dhaka"></svg></div>
         <div class="map-pop" id="mapPop" hidden></div>
       </figure>
       <ul class="country-tags" id="countries"></ul>
@@ -307,9 +310,9 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
-  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next">›</button>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">›</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

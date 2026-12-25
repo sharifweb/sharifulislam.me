@@ -1,12 +1,14 @@
 import {
-  profile, stats, about, facts, iam, highlights, experience, education, journeys, virtualPrograms,
+  profile, stats, about, iam, highlights, experience, education, journeys, virtualPrograms,
   countries, places, odommo, odommoYears, research, honors, admissions, certs, otherCerts,
   volunteering, skills, languages, gallery, galleryTop, orgs, orgInfo, experienceHome, volunteeringHl
 } from "./data.js";
 import { MAP, DOTS } from "./mapdots.js";
 import { initFx, constellation } from "./fx.js";
 import GCROP from "./gcrop.json";
-import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, openLightbox, initLightbox, initReveal, applyLogos, logoTile } from "./common.js";
+import galleryExtra from "./content/gallery-extra.json";
+import { pic, ratio, openLightbox, initLightbox, CARD, TILE } from "./photos.js";
+import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, toast, statItem, initReveal, applyLogos, logoTile } from "./common.js";
 
 const NEW = 'target="_blank" rel="noopener"';
 
@@ -18,8 +20,6 @@ $("#badges").innerHTML = profile.badges.map(b =>
 (() => {
   const flags = [["us", "USA"], ["se", "Sweden"], ["pl", "Poland"], ["hu", "Hungary"], ["eg", "Egypt"], ["my", "Malaysia"], ["ru", "Russia"], ["bd", "Bangladesh"]];
   $("#orbFlags").innerHTML = flags.map(([f, n], i) => `<span class="orb" style="--ang:${(360 / flags.length) * i}deg" title="${n}"><span class="flag" data-flag="${f}"></span></span>`).join("");
-  $("#heroChips").innerHTML = [["Lecturer", "DIU"], ["COP30 Simulation", "Head of Delegation"], ["Erasmus+", "Sweden"]]
-    .map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
   const hero = $(".hero"), photo = $("#heroPhoto");
   const setR = () => { const o = $(".orbit.o1"); if (o) o.style.setProperty("--R", o.clientWidth / 2 + "px"); }; setR(); addEventListener("resize", setR);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +31,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
   constellation(hero, $("#heroCanvas"));
 })();
 
-// Role box: the whole box (frame and words) flips over like a ludo piece, two roles a second.
+// Role box: the whole box (frame and words) flips over like a ludo piece, 1 role a second.
 (() => {
   const box = document.querySelector(".role-box"), el = $("#typeWord"), words = profile.roles;
   el.textContent = words[0];
@@ -49,8 +49,7 @@ $("#badges").innerHTML = profile.badges.map(b =>
 })();
 
 /* ---------- stats ---------- */
-$("#stats").innerHTML = stats.map(s =>
-  `<li><b data-n="${s.n}" data-dec="${s.dec || 0}" data-suf="${esc(s.suffix)}">${s.dec ? s.n.toFixed(s.dec) : s.n.toLocaleString("en-US")}${esc(s.suffix)}</b><span>${esc(s.label)}</span><small>${s.noteHtml || esc(s.note)}</small></li>`).join("");
+if (!$("#stats").children.length) $("#stats").innerHTML = stats.map(statItem).join("");
 (() => {
   const nums = $$("#stats b");
   const run = b => {
@@ -66,9 +65,9 @@ $("#stats").innerHTML = stats.map(s =>
 
 /* ---------- explore ---------- */
 const EXPLORE = [
-  ["about", "About", "Who I am, in six roles and six highlights"],
+  ["about", "About", "Who I am, in 6 roles and 6 highlights"],
   ["experience", "Experience", "Teaching, operations and sales roles"],
-  ["education", "Education", "DIU, Erasmus+ Sweden, UMBC and more"],
+  ["education", "Education", "DIU, Erasmus+ in Sweden, Russia and Malaysia"],
   ["global", "Global journey", "14 countries and 12+ programmes"],
   ["odommo", "Odommo '19", "The youth foundation I co-founded, year by year"],
   ["research", "Research", "Published papers, thesis and ongoing work"],
@@ -104,7 +103,7 @@ const IAM_ICO = [
 const IAM_C = ["#7b3fe4", "#2f6fed", "#e0558a", "#f08c2e", "#2fa36b", "#0e9f8f"];
 $("#iam").innerHTML = iam.map((c, i) => `<article class="card rv" style="--c:${IAM_C[i % 6]}"><span class="iam-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IAM_ICO[i % 6]}</svg></span><h4>${esc(c.t)}</h4><p>${esc(c.x)}</p></article>`).join("");
 $("#highlights").innerHTML = highlights.map(h =>
-  `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}><img src="${h.img}" alt="" loading="lazy" decoding="async"><div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
+  `<a class="card hl rv" href="${storyUrl(h.slug)}" ${NEW}>${pic(h.img, "", CARD)}<div class="in"><span class="tag">${esc(h.tag)}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><span class="more">Read the full story</span></div></a>`).join("");
 
 /* ---------- experience: one minimal card per organisation ---------- */
 $("#timeline").innerHTML = experienceHome.map(h => {
@@ -182,7 +181,7 @@ $("#edu").innerHTML = education.map(e =>
   $("#countries").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(b.dataset.c); fig.scrollIntoView({ behavior: "smooth", block: "center" }); } });
 })();
 $("#journeys").innerHTML = journeys.map(j =>
-  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}><img src="${j.img}" alt="" loading="lazy" decoding="async"><div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)}<i class="sep"></i>${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
+  `<a class="jr rv" href="${storyUrl(j.slug)}" ${NEW}>${pic(j.img, "", CARD)}<div class="in"><span class="where">${esc(j.city)}, ${esc(j.country)}<i class="sep"></i>${esc(j.year)}</span><h3>${esc(j.title)}</h3><span class="host">${esc(j.host)}</span><p>${esc(j.text)}</p><span class="more">Read more</span></div></a>`).join("");
 $("#virtual").innerHTML = virtualPrograms.map(v => `<li>${esc(v)}</li>`).join("");
 
 /* ---------- odommo ---------- */
@@ -190,9 +189,9 @@ $("#odIntro").textContent = odommo.intro;
 $("#odStats").innerHTML = odommo.stats.map(s => `<li><b>${esc(s.n)}</b><span>${esc(s.l)}</span></li>`).join("");
 $("#odMore").href = odommo.page;
 $("#programmes").innerHTML = odommo.programmes.map(p =>
-  `<article class="card prog rv"><img src="${p.img}" alt="" loading="lazy" decoding="async"><div class="in"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div></article>`).join("");
+  `<article class="card prog rv">${pic(p.img, "", CARD)}<div class="in"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div></article>`).join("");
 $("#years").innerHTML = odommoYears.map(y =>
-  `<a class="yr rv" href="${storyUrl("odommo-" + y.y)}" ${NEW}>${y.img ? `<img src="${y.img}" alt="" loading="lazy" decoding="async">` : ""}<div class="in"><b>${y.y}</b><span>${esc(y.c)}</span></div></a>`).join("");
+  `<a class="yr rv" href="${storyUrl("odommo-" + y.y)}" ${NEW}>${y.img ? pic(y.img, "", TILE) : ""}<div class="in"><b>${y.y}</b><span>${esc(y.c)}</span></div></a>`).join("");
 
 /* ---------- research ---------- */
 $("#researchList").innerHTML = research.map(r =>
@@ -213,7 +212,7 @@ const admCard = a =>
 
 /* ---------- certificates ---------- */
 $("#certs").innerHTML = certs.map((c, i) =>
-  `<button class="card cert rv" type="button" data-i="${i}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy" decoding="async"><div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)}<i class="sep"></i>${esc(c.d)}</small></div></button>`).join("");
+  `<button class="card cert rv" type="button" data-i="${i}">${pic(c.img, c.t, TILE)}<div class="in"><b>${esc(c.t)}</b><small>${esc(c.by)}<i class="sep"></i>${esc(c.d)}</small></div></button>`).join("");
 $("#certs").addEventListener("click", e => { const b = e.target.closest(".cert"); if (b) openLightbox(certs.map(c => ({ img: c.img, c: `${c.t}, ${c.by}, ${c.d}` })), +b.dataset.i); });
 $("#otherCerts").innerHTML = `<h3 class="sub-head" style="margin-top:28px">Also</h3><ul class="tick">${otherCerts.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
@@ -257,14 +256,20 @@ function layoutGallery() {
 }
 addEventListener("resize", () => { const g = $("#galleryGrid"); if (g && +g.dataset.k !== galCols(g.clientWidth)) layoutGallery(); });
 
-/* ---------- gallery (curated list + any extra photos in img/g2/manifest.json) ---------- */
+/* ---------- gallery: the curated list in data.js plus content/gallery-extra.json ---------- */
 const CATS = { stage: "On stage", campus: "Campus & teaching", awards: "Awards", community: "Community", workshops: "Workshops", abroad: "Abroad", climate: "Climate & COP30" };
-function renderGallery(list) {
-  $("#galleryGrid").innerHTML = list.map((g, i) =>
-    `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}"><img src="${g.img}" alt="Md. Shariful Islam: ${esc(g.c)}" loading="lazy" decoding="async"${GCROP[g.img] ? ` data-cut="${GCROP[g.img]}" onload="this.style.aspectRatio=this.naturalWidth+'/'+(this.naturalHeight*(1-${GCROP[g.img]}))"` : ""}><figcaption>${esc(g.c)}</figcaption></button>`).join("");
+{
+  const have = new Set(gallery.map(g => g.img)), order = Object.keys(CATS);
+  const rank = g => { const r = galleryTop.indexOf(g.img); return r < 0 ? 999 : r; };
+  const list = gallery.concat(galleryExtra.filter(g => !have.has(g.img) && CATS[g.cat]))
+    .sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || rank(a) - rank(b));
+  $("#galleryGrid").innerHTML = list.map((g, i) => {
+    const cut = GCROP[g.img] || 0; // share of empty space cropped off the top
+    return `<button class="ph" type="button" data-i="${i}" data-cat="${g.cat}">${pic(g.img, "Md. Shariful Islam: " + g.c, TILE, `${cut ? ' data-cut=""' : ""} style="aspect-ratio:${ratio(g.img, cut)}"`)}<figcaption>${esc(g.c)}</figcaption></button>`;
+  }).join("");
   const n = c => list.filter(g => g.cat === c).length;
   $("#galFilters").innerHTML = [`<button class="chip" type="button" data-c="all" aria-pressed="true">All<sup>${list.length}</sup></button>`]
-    .concat(Object.entries(CATS).filter(([c]) => n(c)).map(([c, l]) => `<button class="chip" type="button" data-c="${c}" aria-pressed="false">${l}<sup>${n(c)}</sup></button>`)).join("");
+    .concat(order.filter(n).map(c => `<button class="chip" type="button" data-c="${c}" aria-pressed="false">${CATS[c]}<sup>${n(c)}</sup></button>`)).join("");
   let visible = list;
   $("#galFilters").onclick = e => {
     const b = e.target.closest(".chip"); if (!b) return;
@@ -277,19 +282,9 @@ function renderGallery(list) {
   layoutGallery();
   $("#galleryGrid").onclick = e => {
     const b = e.target.closest(".ph"); if (!b) return;
-    const g = list[+b.dataset.i]; openLightbox(visible, Math.max(0, visible.indexOf(g)));
+    openLightbox(visible, Math.max(0, visible.indexOf(list[+b.dataset.i])));
   };
 }
-renderGallery(gallery);
-Promise.all(["img/g2/manifest.json", "img/r5/gallery/manifest.json", "img/r6/gallery/manifest.json", "img/r7/gallery/manifest.json"].map(u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []))).then(ls => ls.flat()).then(extra => {
-  if (!Array.isArray(extra) || !extra.length) return;
-  const have = new Set(gallery.map(g => g.img));
-  const order = Object.keys(CATS);
-  const all = gallery.concat(extra.filter(g => g && g.img && !have.has(g.img) && CATS[g.cat]));
-  const rank = g => { const r = galleryTop.indexOf(g.img); return r < 0 ? 999 : r; };
-  all.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || rank(a) - rank(b));
-  renderGallery(all);
-}).catch(() => {});
 
 /* ---------- contact ---------- */
 $("#bookBtn").href = profile.booking || `mailto:${profile.email}`;
@@ -307,11 +302,31 @@ $("#footLinks").innerHTML = profile.links.map(l => `<li><a href="${l.url}" ${NEW
 $("#cvBtn").href = profile.cv;
 $("#year").textContent = new Date().getFullYear();
 
+/* ---------- wake the lower sections one at a time, so the first screen is ready sooner ---------- */
+(() => {
+  const main = $("main"), rest = $$("#explore ~ .sec");
+  const done = () => { main.classList.remove("waking"); $$("#explore ~ .sec").forEach(s => { s.style.contentVisibility = ""; }); };
+  if (location.hash.length > 1 || !("requestIdleCallback" in window)) return done();
+  const next = () => {
+    if (!main.classList.contains("waking")) return;
+    const s = rest.shift();
+    if (!s) return done();
+    s.style.contentVisibility = "visible";
+    requestIdleCallback(next, { timeout: 300 });
+  };
+  addEventListener("load", () => requestIdleCallback(next, { timeout: 600 }), { once: true });
+  // someone who jumps or scrolls at once gets the full page straight away
+  ["click", "keydown", "wheel", "touchmove"].forEach(t => addEventListener(t, () => { if (main.classList.contains("waking")) done(); }, { once: true, passive: true, capture: true }));
+})();
+
 /* ---------- nav, back-to-top / back-to-explore ---------- */
 initTheme(); initLightbox(); initReveal(); applyLogos(orgInfo); initFx();
 const menu = $("#menuBtn"), links = $("#links");
-menu.onclick = () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); };
-$$("#links a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); }));
+const setMenu = o => { links.classList.toggle("open", o); menu.setAttribute("aria-expanded", o); menu.setAttribute("aria-label", o ? "Close menu" : "Open menu"); };
+menu.onclick = () => setMenu(!links.classList.contains("open"));
+$$("#links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", e => { if (links.classList.contains("open") && !e.target.closest("#nav")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); menu.focus(); } });
 
 const toTop = $("#toTop"), toLabel = $("#toTopLabel");
 let fromExplore = false;

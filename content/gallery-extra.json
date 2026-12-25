@@ -1,0 +1,402 @@
+[
+ {
+  "img": "img/g2/cop30-presenting.jpg",
+  "cat": "climate",
+  "c": "Presenting at the COP30 Simulation Programme, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/g2/cop30-delegates.jpg",
+  "cat": "climate",
+  "c": "With a fellow delegate at the COP30 Simulation Programme, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/g2/cop30-bue-delegate.jpg",
+  "cat": "climate",
+  "c": "With a fellow delegate at the COP30 Simulation, British University in Egypt, Oct 2025"
+ },
+ {
+  "img": "img/g2/10ms-affiliates-meetup.jpg",
+  "cat": "stage",
+  "c": "Speaking at a 10 Minute School Affiliates meetup, Jun 2023"
+ },
+ {
+  "img": "img/g2/rokomari-book-club-prize.jpg",
+  "cat": "awards",
+  "c": "With a prize from the Rokomari Book Club, Oct 2021"
+ },
+ {
+  "img": "img/g2/boimela-book-2022.jpg",
+  "cat": "community",
+  "c": "With the book Student With Excellency at the Ekushey Boimela, Mar 2022"
+ },
+ {
+  "img": "img/g2/college-farewell-podium.jpg",
+  "cat": "campus",
+  "c": "At the podium, HSC farewell programme, Shaheed Syed Nazrul Islam College, Mar 2022"
+ },
+ {
+  "img": "img/g2/diu-content-fair-ceremony.jpg",
+  "cat": "campus",
+  "c": "At the ITM Content Exhibition Fair award ceremony, DIU, Jun 2023"
+ },
+ {
+  "img": "img/g2/boimela-darikopat-stall.jpg",
+  "cat": "community",
+  "c": "With the book Student With Excellency at the Darikopat stall, Ekushey Boimela, Mar 2022"
+ },
+ {
+  "img": "img/g2/umbc-photo-booth.jpg",
+  "cat": "abroad",
+  "c": "At the photo booth on certificate day with fellow UMBC participants, Aug 2023"
+ },
+ {
+  "img": "img/g2/umbc-certificate.jpg",
+  "cat": "awards",
+  "c": "Holding the UMBC Certificate of Completion, Aug 2023"
+ },
+ {
+  "img": "img/g2/poland-winter-school-torches.jpg",
+  "cat": "abroad",
+  "c": "Torch-lit evening excursion with fellow participants, Poland Winter School, 2024"
+ },
+ {
+  "img": "img/g2/umbc-welcome-event.jpg",
+  "cat": "abroad",
+  "c": "With fellow participants at the UMBC programme welcome event, Jul 2023"
+ },
+ {
+  "img": "img/g2/umbc-cultural-day.jpg",
+  "cat": "abroad",
+  "c": "Cultural day with a fellow participant, UMBC, Jul 2023"
+ },
+ {
+  "img": "img/g2/umbc-classroom.jpg",
+  "cat": "abroad",
+  "c": "In class with an instructor during the UMBC programme, Jul 2023"
+ },
+ {
+  "img": "img/g2/cop30-official.jpg",
+  "cat": "climate",
+  "c": "With an official at the COP30 Simulation Programme, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/g2/diu-itm-podcast-panel.jpg",
+  "cat": "campus",
+  "c": "On the ITM podcast set, DIU, May 2026"
+ },
+ {
+  "img": "img/g2/hungary-group-work.jpg",
+  "cat": "workshops",
+  "c": "Group work at the youth training in Hungary, May 2024"
+ },
+ {
+  "img": "img/g2/hungary-flipchart-session.jpg",
+  "cat": "workshops",
+  "c": "Working on a group flipchart during the youth training in Hungary, May 2024"
+ },
+ {
+  "img": "img/g2/hungary-outdoor-activity.jpg",
+  "cat": "workshops",
+  "c": "Outdoor programme activity with fellow participants, Hungary, May 2024"
+ },
+ {
+  "img": "img/g2/hungary-team-selfie.jpg",
+  "cat": "workshops",
+  "c": "Team selfie during the programme hike, Hungary, May 2024"
+ },
+ {
+  "img": "img/g2/hungary-session.jpg",
+  "cat": "workshops",
+  "c": "Session with fellow participants at the youth training in Hungary, May 2024"
+ },
+ {
+  "img": "img/g2/efyl-warsaw-flipchart.jpg",
+  "cat": "workshops",
+  "c": "Drawing on a flipchart in a workshop, European Forum of Young Leaders, Warsaw, Apr 2024"
+ },
+ {
+  "img": "img/g2/efyl-warsaw-eu-flag.jpg",
+  "cat": "abroad",
+  "c": "With fellow participants and the EU flag, European Forum of Young Leaders, Warsaw, Apr 2024"
+ },
+ {
+  "img": "img/g2/cop30-flags-delegate.jpg",
+  "cat": "climate",
+  "c": "With a fellow delegate in front of the UK and Egypt flags, COP30 Simulation, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/g2/cop30-delegates-outdoor.jpg",
+  "cat": "climate",
+  "c": "With fellow delegates at the COP30 Simulation, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/g2/beige-diu-job-utsob.jpg",
+  "cat": "campus",
+  "c": "With the Beige team at the DIU Job Utsob, Nov 2024"
+ },
+ {
+  "img": "img/g2/climate-strike-dhaka.jpg",
+  "cat": "climate",
+  "c": "At the Global Climate Strike with Odommo '19, Dhaka Press Club, Nov 2025"
+ },
+ {
+  "img": "img/g2/cop30-global-mutirao.jpg",
+  "cat": "climate",
+  "c": "Presenting \"A Global Mutirão in the Classroom\", COP30 Simulation, 2025"
+ },
+ {
+  "img": "img/g2/diu-hackathon-pitch.jpg",
+  "cat": "campus",
+  "c": "Discussing the team's project at the National Hackathon, DIU, Jan 2023"
+ },
+ {
+  "img": "img/g2/diu-research-presentation.jpg",
+  "cat": "campus",
+  "c": "Presenting research on consumer behaviour toward organic food, DIU, Feb 2026"
+ },
+ {
+  "img": "img/g2/diu-mis-presentation.jpg",
+  "cat": "campus",
+  "c": "Presenting an MIS course project on the PeopleDesk HR platform, DIU, Nov 2024"
+ },
+ {
+  "img": "img/r5/gallery/umbc-nasa-goddard-flag.jpg",
+  "cat": "abroad",
+  "c": "UMBC cohort with the Bangladesh flag at NASA Goddard Space Flight Center, Maryland, Aug 2023"
+ },
+ {
+  "img": "img/r5/gallery/umbc-goucher-college.jpg",
+  "cat": "abroad",
+  "c": "Visit to Goucher College, Baltimore, Jul 2023"
+ },
+ {
+  "img": "img/r5/gallery/hungary-hand-viewpoint.jpg",
+  "cat": "abroad",
+  "c": "On the wooden hand viewpoint during the programme hike, Hollókő, Hungary, May 2024"
+ },
+ {
+  "img": "img/r5/gallery/hungary-gazebo-holloko.jpg",
+  "cat": "abroad",
+  "c": "At the training venue above Hollókő, Hungary, Jun 2024"
+ },
+ {
+  "img": "img/r5/gallery/hungary-tent-discussion.jpg",
+  "cat": "workshops",
+  "c": "Group discussion, Sustainable Mindset training, Hollókő, Hungary, May 2024"
+ },
+ {
+  "img": "img/r5/gallery/hungary-recreativity-group.jpg",
+  "cat": "abroad",
+  "c": "Group photo, ReCreativity Sustainable Mindset training course, Hollókő, Hungary, 2024"
+ },
+ {
+  "img": "img/r5/gallery/asecu-certificate-kielce.jpg",
+  "cat": "awards",
+  "c": "Receiving the ASECU Youth Winter School certificate, Kielce, Poland, Mar 2024"
+ },
+ {
+  "img": "img/r5/gallery/asecu-wawel-krakow.jpg",
+  "cat": "abroad",
+  "c": "At Wawel Cathedral, Kraków, during the ASECU Winter School, Poland, Mar 2024"
+ },
+ {
+  "img": "img/r5/gallery/asecu-team-presentation.jpg",
+  "cat": "workshops",
+  "c": "Team presentation at the ASECU Youth Winter School, Kielce, Poland, Mar 2024"
+ },
+ {
+  "img": "img/r5/gallery/asecu-organisers-kielce.jpg",
+  "cat": "abroad",
+  "c": "With ASECU Winter School organisers, Kielce, Poland, Mar 2024"
+ },
+ {
+  "img": "img/r5/gallery/efyl-warsaw-venue.jpg",
+  "cat": "abroad",
+  "c": "At the European Forum of Young Leaders, Warsaw, Poland, Apr 2024"
+ },
+ {
+  "img": "img/r5/gallery/efyl-warsaw-group-presentation.jpg",
+  "cat": "workshops",
+  "c": "Presenting group work at the European Forum of Young Leaders, Warsaw, Apr 2024"
+ },
+ {
+  "img": "img/r5/gallery/efyl-warsaw-dialogue-zone.jpg",
+  "cat": "workshops",
+  "c": "Dialogue Zone session, European Youth Week, Warsaw, Apr 2024"
+ },
+ {
+  "img": "img/r5/gallery/asef-multiplier-birishiri.jpg",
+  "cat": "workshops",
+  "c": "Leading the ASEF multiplier session at YMCA Birishiri, Netrokona, Oct 2026"
+ },
+ {
+  "img": "img/r5/gallery/cop30-delegates-group.jpg",
+  "cat": "climate",
+  "c": "With fellow delegates at the COP30 Simulation Programme, Cairo, Oct 2025"
+ },
+ {
+  "img": "img/r5/gallery/egypt-giza-pyramids.jpg",
+  "cat": "abroad",
+  "c": "At the Giza pyramids after the COP30 Simulation, Egypt, Oct 2025"
+ },
+ {
+  "img": "img/r5/gallery/luxembourg-bd-flag.jpg",
+  "cat": "abroad",
+  "c": "Holding the Bangladesh flag in Luxembourg City, Feb 2024"
+ },
+ {
+  "img": "img/r5/gallery/austria-vienna-centre.jpg",
+  "cat": "abroad",
+  "c": "Exploring central Vienna, Austria, Feb 2024"
+ },
+ {
+  "img": "img/r5/gallery/france-eiffel-bd-flag.jpg",
+  "cat": "abroad",
+  "c": "Holding the Bangladesh flag at Trocadéro with the Eiffel Tower behind, Paris, France, Feb 2024"
+ },
+ {
+  "img": "img/r5/gallery/netherlands-amsterdam-centraal-flag.jpg",
+  "cat": "abroad",
+  "c": "With the Bangladesh flag at Amsterdam Centraal, Netherlands, Feb 2024"
+ },
+ {
+  "img": "img/r5/gallery/austria-stephansdom-flag.jpg",
+  "cat": "abroad",
+  "c": "With friends and the Bangladesh flag at St. Stephen's Cathedral, Vienna, Austria, Feb 2024"
+ },
+ {
+  "img": "img/r5/gallery/10ms-office-presentation.jpg",
+  "cat": "stage",
+  "c": "Presenting at the 10 Minute School office, Dhaka, May 2023"
+ },
+ {
+  "img": "img/r5/gallery/diu-obe-platform-stall.jpg",
+  "cat": "campus",
+  "c": "At the AI-powered OBE Intelligence Platform stall, DIU, Jul 2026"
+ },
+ {
+  "img": "img/r6/gallery/diu-presenting-tiktok-ads.jpg",
+  "cat": "campus",
+  "c": "Presenting 'Impact of TikTok on Advertising', Business English, DIU, May 2023"
+ },
+ {
+  "img": "img/r6/gallery/national-hackathon-team.jpg",
+  "cat": "workshops",
+  "c": "With my team at the National Hackathon on cyber security for fintech, Jan 2023"
+ },
+ {
+  "img": "img/r6/gallery/ndf-mymensingh-programme.jpg",
+  "cat": "community",
+  "c": "NDF BD Mymensingh programme at a government conference room, Oct 2021"
+ },
+ {
+  "img": "img/r6/gallery/ndf-debate-team.jpg",
+  "cat": "workshops",
+  "c": "With my team at an NDF monthly debate session, Mymensingh, Nov 2019"
+ },
+ {
+  "img": "img/r6/gallery/brahmaputra-blood-society.jpg",
+  "cat": "community",
+  "c": "At the Brahmaputra Blood Kalyan Society programme, Mymensingh, Oct 2019"
+ },
+ {
+  "img": "img/r6/gallery/umbc-flag-poster.jpg",
+  "cat": "abroad",
+  "c": "With the Bangladesh flag at the UMBC cultural fair, Jul 2023"
+ },
+ {
+  "img": "img/r6/gallery/umbc-meet-and-greet.jpg",
+  "cat": "abroad",
+  "c": "Meet-and-greet activity, UMBC summer programme, Jul 2023"
+ },
+ {
+  "img": "img/r6/gallery/umbc-bengali-poster.jpg",
+  "cat": "abroad",
+  "c": "Making a Bengali poster for cultural day, UMBC, Jul 2023"
+ },
+ {
+  "img": "img/r7/gallery/vbd-tree-plantation-students.jpg",
+  "cat": "community",
+  "c": "Briefing school students before a tree plantation drive, Jul 2019"
+ },
+ {
+  "img": "img/r7/gallery/odommo-independence-day-speech.jpg",
+  "cat": "stage",
+  "c": "Speaking at an Odommo '19 Independence Day event, 2019"
+ },
+ {
+  "img": "img/r7/gallery/nno-certificate-handover.jpg",
+  "cat": "community",
+  "c": "Handing out certificates at the National Newspaper Olympiad, Mymensingh, 2019"
+ },
+ {
+  "img": "img/r7/gallery/amar-maa-foundation.jpg",
+  "cat": "awards",
+  "c": "Receiving a letter from Amar Maa Foundation, May 2019"
+ },
+ {
+  "img": "img/r7/gallery/blanket-distribution.jpg",
+  "cat": "community",
+  "c": "Handing out blankets to families in need, 2019"
+ },
+ {
+  "img": "img/r7/gallery/neighbourhood-cleanup.jpg",
+  "cat": "community",
+  "c": "Neighbourhood clean-up drive, Jun 2019"
+ },
+ {
+  "img": "img/r7/gallery/vbd-workshop-speaking.jpg",
+  "cat": "workshops",
+  "c": "Speaking at the VBD Mymensingh youth workshop, Jun 2019"
+ },
+ {
+  "img": "img/r7/gallery/vbd-workshop-certificate.jpg",
+  "cat": "awards",
+  "c": "Receiving my certificate at the VBD Mymensingh youth workshop, Jun 2019"
+ },
+ {
+  "img": "img/r7/gallery/odommo-relief-distribution.jpg",
+  "cat": "community",
+  "c": "Distributing relief with Odommo '19, Aug 2019"
+ },
+ {
+  "img": "img/r7/gallery/earth-day-sapling.jpg",
+  "cat": "climate",
+  "c": "Planting a sapling on Earth Day, Apr 2020"
+ },
+ {
+  "img": "img/r7/gallery/odommo-reception-speech.jpg",
+  "cat": "stage",
+  "c": "Speaking at the Odommo '19 volunteers' reception, Oct 2020"
+ },
+ {
+  "img": "img/r7/gallery/prize-day-team.jpg",
+  "cat": "awards",
+  "c": "Prize day with my team, Mymensingh, Dec 2020"
+ },
+ {
+  "img": "img/r7/gallery/10ms-affiliates-meetup.jpg",
+  "cat": "awards",
+  "c": "Proud Performer, 10 Minute School Affiliates Meet-up, Sep 2021"
+ },
+ {
+  "img": "img/r7/gallery/10ms-townhall-question.jpg",
+  "cat": "stage",
+  "c": "Speaking up at the 10 Minute School Townhall, Dec 2023"
+ },
+ {
+  "img": "img/r7/gallery/10ms-recognition.jpg",
+  "cat": "awards",
+  "c": "Certificate of recognition and crest from 10 Minute School, Jan 2024"
+ },
+ {
+  "img": "img/r7/gallery/cop30-flag-wall.jpg",
+  "cat": "climate",
+  "c": "At the COP30 Simulation flag wall, Oct 2025"
+ },
+ {
+  "img": "img/r7/gallery/itm-showcase-award.jpg",
+  "cat": "awards",
+  "c": "Team award at ITM Project Showcase Day, DIU, Dec 2025"
+ }
+]

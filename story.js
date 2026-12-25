@@ -1,15 +1,16 @@
 import { experience, education, odommoYears, countries, orgInfo } from "./data.js";
 import { stories } from "./stories.js";
-import { odommoArchive } from "./odommo-archive.js";
+import storyPhotos from "./content/story-photos.json";
 import { initFx } from "./fx.js";
-import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, initLightbox, openLightbox, applyLogos, logoChips } from "./common.js";
+import { $, $$, esc, expSlug, eduSlug, storyUrl, initTheme, applyLogos, logoChips } from "./common.js";
+import { pic, cover as wide, openLightbox, initLightbox, CARD, TILE } from "./photos.js";
 
 const slug = new URLSearchParams(location.search).get("s") || "";
 const NEW = 'target="_blank" rel="noopener"';
 const root = $("#story");
 
 const hero = (kicker, title, meta, cover, orgs = []) => `
-  <section class="story-hero${cover ? " has-cover" : ""}">${cover ? `<div class="sh-bg" style="background-image:url('${cover}')"></div>` : ""}<div class="wrap">
+  <section class="story-hero${cover ? " has-cover" : ""}">${cover ? `<div class="sh-bg" style="background-image:url('${wide(cover)}')"></div>` : ""}<div class="wrap">
     <p class="crumb"><a href="./">← Md. Shariful Islam</a></p>
     <p class="kicker light">${esc(kicker)}</p>
     <h1>${esc(title)}</h1>
@@ -35,20 +36,8 @@ function photoGroups(photos, title) {
   return photos.map(g => ({ h: g.h, items: g.list.map(p => (typeof p === "string" ? { img: p, c: g.h } : p)) }));
 }
 
-// Extra photos chosen per page: img/r5/story/<slug>/manifest.json → [{img, sec, c}]
-async function extraPhotos(keys) {
-  const out = [];
-  for (const k of keys) {
-    try {
-      const r = await fetch(`img/r5/story/${k}/manifest.json`);
-      if (!r.ok) continue;
-      const j = await r.json();
-      const list = Array.isArray(j) ? j : (j.photos || []);
-      out.push(...list.map(p => ({ img: p.img || p.src, sec: p.sec || p.cat || "More photos", c: p.c || "" })));
-    } catch (e) { /* none */ }
-  }
-  return out;
-}
+// Extra photos chosen per page, from content/story-photos.json
+const extraPhotos = keys => keys.flatMap(k => storyPhotos[k] || []);
 
 function mergeGroups(groups, extra) {
   const seen = new Set(groups.flatMap(g => g.items.map(i => i.img)));
@@ -65,7 +54,7 @@ function mergeGroups(groups, extra) {
 function galleryHtml(groups) {
   if (!groups.length) return "";
   let n = 0;
-  return `<section class="st-photos"><h2>Photos</h2>${groups.filter(g => g.items.length).map(g => `<div class="ph-group">${g.h ? `<h3>${esc(g.h)} <span>${g.items.length}</span></h3>` : ""}<div class="story-photos">${g.items.map(it => `<button class="ph" type="button" data-i="${n++}" aria-label="Open photo"><img src="${it.img}" alt="${esc(it.c)}" loading="lazy"></button>`).join("")}</div></div>`).join("")}</section>`;
+  return `<section class="st-photos"><h2>Photos</h2>${groups.filter(g => g.items.length).map(g => `<div class="ph-group">${g.h ? `<h3>${esc(g.h)} <span>${g.items.length}</span></h3>` : ""}<div class="story-photos">${g.items.map(it => `<button class="ph" type="button" data-i="${n++}" aria-label="Open photo">${pic(it.img, it.c, TILE)}</button>`).join("")}</div></div>`).join("")}</section>`;
 }
 
 function bindPhotos(groups) {
@@ -88,33 +77,27 @@ function setMeta(title, desc) {
   }
 }
 
-async function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys, orgs, next, flat }) {
+function page({ kicker, title, meta, cover, lead, stats, sections, body, facts, links, linksTitle, aside = "", photos, photoKeys = [], orgs, next, flat }) {
   setMeta(title, lead);
-  let groups = photoGroups(photos, title);
-  const draw = () => {
-    root.innerHTML = hero(kicker, title, meta, cover, orgs || []) +
-      `<div class="wrap">${statsRow(stats)}
-      <div class="story"><div class="story-body">
-        ${lead ? `<p class="lead">${lead}</p>` : ""}
-        ${(body || []).map(p => `<p>${p}</p>`).join("")}
-        ${(sections || []).map(sectionHtml).join("")}
-      </div>
-      <aside>${factsBox(facts)}${linksBox(links, linksTitle)}${aside}${next ? `<div class="card"><h3>Related</h3><p style="margin:0"><a href="${storyUrl(next[0])}">${esc(next[1])} →</a></p></div>` : ""}</aside></div>
-      ${galleryHtml(groups)}
-      ${orgStrip(orgs)}</div>`;
-    bindPhotos(groups);
-    applyLogos(orgInfo, root);
-  };
-  draw();
-  const extra = await extraPhotos(photoKeys || []);
-  if (extra.length) groups = mergeGroups(groups, extra);
+  let groups = mergeGroups(photoGroups(photos, title), extraPhotos(photoKeys));
   if (flat && groups.length) groups = [{ h: "", items: groups.flatMap(g => g.items) }];
-  if (extra.length || flat) draw();
+  root.innerHTML = hero(kicker, title, meta, cover, orgs || []) +
+    `<div class="wrap">${statsRow(stats)}
+    <div class="story"><div class="story-body">
+      ${lead ? `<p class="lead">${lead}</p>` : ""}
+      ${(body || []).map(p => `<p>${p}</p>`).join("")}
+      ${(sections || []).map(sectionHtml).join("")}
+    </div>
+    <aside>${factsBox(facts)}${linksBox(links, linksTitle)}${aside}${next ? `<div class="card"><h3>Related</h3><p style="margin:0"><a href="${storyUrl(next[0])}">${esc(next[1])} →</a></p></div>` : ""}</aside></div>
+    ${galleryHtml(groups)}
+    ${orgStrip(orgs)}</div>`;
+  bindPhotos(groups);
+  applyLogos(orgInfo, root);
 }
 
 const TRAVEL_IMG = { France: ["img/paris.jpg"] };
 
-function render() {
+async function render() {
   // 1. Hand-written stories
   if (stories[slug]) {
     const s = stories[slug];
@@ -159,6 +142,7 @@ function render() {
   }
   // 5. Odommo '19 years: top events only
   const m = slug.match(/^odommo-(\d{4})$/);
+  const { odommoArchive } = m ? await import("./odommo-archive.js") : {};
   if (m && odommoArchive[m[1]]) {
     const y = m[1], card = odommoYears.find(o => o.y === y);
     const SKIP = /recruit|council|election|committee (formed|takes)|form launched|registration form|best volunteer|bangabandhu|mujib|junior team|advisory board/i;
@@ -175,13 +159,13 @@ function render() {
           ${i.nums.length ? `<ul class="nums">${i.nums.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("")}</ul>` : ""}
           ${i.partners ? `<p class="partners">Partners: ${esc(i.partners)}</p>` : ""}
           <p><a href="${i.link}" ${NEW}>Original post ↗</a></p>
-        </div>${i.img ? `<img src="${i.img}" alt="" loading="lazy" data-src="${i.img}">` : ""}</article>`).join("")}
+        </div>${i.img ? `<button class="ev-ph" type="button" data-src="${i.img}" aria-label="Open photo: ${esc(i.t)}">${pic(i.img, "", CARD)}</button>` : ""}</article>`).join("")}
       </div><aside>
         <div class="card"><h3>Other years</h3><div class="year-nav">${odommoYears.map(o => `<a href="${storyUrl("odommo-" + o.y)}" class="${o.y === y ? "on" : ""}">${o.y}</a>`).join("")}</div></div>
         <div class="card"><h3>About Odommo '19</h3><p style="margin:0"><a href="${storyUrl("odommo")}">The full Odommo '19 story →</a></p></div>
         ${linksBox([["Odommo '19 on Facebook", "https://www.facebook.com/odommo.19"]], "Source")}
       </aside></div>${orgStrip(["odommo"])}</div>`;
-    $$(".ev img").forEach(img => img.addEventListener("click", () => openLightbox(pics, Math.max(0, pics.findIndex(p => p.img === img.dataset.src)))));
+    $$(".ev-ph").forEach(b => b.addEventListener("click", () => openLightbox(pics, Math.max(0, pics.findIndex(p => p.img === b.dataset.src)))));
     applyLogos(orgInfo, root);
     return;
   }
@@ -189,6 +173,6 @@ function render() {
   root.innerHTML = hero("Not found", "This page does not exist", []) + `<div class="wrap" style="padding:40px 0 80px"><p><a href="./">Go to the main page</a></p></div>`;
 }
 
-render();
-initTheme(); initLightbox(); initFx();
+initTheme(); initLightbox();
+render().then(initFx, () => { root.innerHTML = hero("Something went wrong", "This page could not load", []) + `<div class="wrap" style="padding:40px 0 80px"><p>Please check your connection and reload the page, or <a href="./">go to the main page</a>.</p></div>`; });
 $("#year").textContent = new Date().getFullYear();
