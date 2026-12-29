@@ -1018,22 +1018,3 @@ body { font-size: 14.5px; line-height: 1.62; }
 
 /* first paint: sections further down are laid out just after the page has loaded (app.js wakes them one by one) */
 .waking #explore ~ .sec { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
-
-/* Global journey: the same dark red band as Work experience; map panel, cards and lines follow it */
-#global.sec.navy { background: #3a0a12; }
-#global .sec-fx .aur.a1 { background: #b3202f; }
-#global .sec-fx .aur.a2 { background: #7a1020; opacity: .45; }
-#global .sec-fx .spot { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,120,120,.13), transparent 60%); }
-#global .map { background: #22060b; }
-#global .jr { background: #4d101a; }
-#global .jr .where, #global .jr .more { color: #ffc2c2; }
-#global .jr.rv:hover { border-color: rgba(255,190,190,.55); }
-#worldMap .dots { stroke: #6b2530; }
-#worldMap .arc { stroke: #ff8f8f; filter: drop-shadow(0 0 3px rgba(255,120,120,.65)); }
-#worldMap .pin { fill: #ffd0d0; }
-#worldMap .pin.programme { fill: #fff; filter: drop-shadow(0 0 6px rgba(255,170,170,.9)); }
-#worldMap .pin.home, #worldMap .pin:hover, #worldMap .pin.on { fill: var(--sun); }
-#worldMap .lbl { fill: #ffe3e3; stroke: #22060b; }
-#worldMap .vlbl { fill: #ffc2c2; }
-#worldMap .lead { stroke: rgba(255,190,190,.45); }
-#global .country-tags button { border-color: rgba(255,170,170,.6); }
